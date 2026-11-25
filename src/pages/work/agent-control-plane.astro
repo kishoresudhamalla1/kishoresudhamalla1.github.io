@@ -66,7 +66,7 @@ const ROADMAP = [
 
 const RISKS = [
   { icon: ICONS.flame, color: "#c17a4a", stat: "$12k+", k: "Silent overspend", v: "Bots renew contracts in milliseconds, before finance ever sees the bill." },
-  { icon: ICONS.shieldAlert, color: "#2e63e0", stat: "€20M+", k: "Privacy fines", v: "Sending EU customer data to a US server breaks the law immediately." },
+  { icon: ICONS.shieldAlert, color: "#2e63e0", stat: "Up to 4%", k: "Of global revenue", v: "GDPR's Chapter V caps international transfers without adequacy or safeguards; the maximum fine depends on the infringement category." },
   { icon: ICONS.bellRing, color: "#b8604f", stat: "50+/day", k: "Blind approvals", v: "Flooding leaders with context-free Slack pings forces rubber-stamping." },
 ];
 
@@ -131,7 +131,7 @@ const PRINCIPLES: { n: string; icon: string; title: string; rule: string; tag: P
     icon: ICONS.layers,
     title: "Never ask for a blind \"Approve\"",
     rule: "Always show the dollar impact right next to the legal proof, on one screen.",
-    tag: { kind: "split", parts: ["+$12k Cap", "GDPR §4.2"] },
+    tag: { kind: "split", parts: ["+$12k Cap", "GDPR Ch. V"] },
   },
   {
     n: "03",
@@ -161,7 +161,7 @@ const PINS: Pin[] = [
     x: 24, y: 24,
     tag: "REQ-842",
     title: "Multi-factor risk card",
-    body: "Finance and InfoSec signals live on one object. REQ-842 shows $12k over Q4 budget and a GDPR §4.2 conflict, together.",
+    body: "Finance and InfoSec signals live on one object. REQ-842 shows $12k over Q4 budget and a potential GDPR Chapter V transfer conflict, together.",
     tradeoff: "Most companies split these across two tools. Combining them means one card, not two separate approvals to chase.",
   },
   {
@@ -190,13 +190,16 @@ const PINS: Pin[] = [
   <nav class="aw-rail" aria-label="Case study sections">
     {[
       { id: "s-risk", label: "01 Human stakes" },
-      { id: "s-landscape", label: "02 Why existing tools fail" },
-      { id: "s-systems", label: "03 How I framed it" },
-      { id: "s-craft", label: "04 Interaction craft" },
-      { id: "s-evolution", label: "05 How I steered AI" },
-      { id: "s-product", label: "06 Working product" },
-      { id: "s-patterns", label: "07 Building blocks" },
-      { id: "s-vision", label: "08 Where this goes next" },
+      { id: "s-shift", label: "02 From human ops to autonomy" },
+      { id: "s-landscape", label: "03 Why existing tools fail" },
+      { id: "s-systems", label: "04 How I framed it" },
+      { id: "s-autonomy", label: "05 Autonomy spectrum" },
+      { id: "s-craft", label: "06 Interaction craft" },
+      { id: "s-evolution", label: "07 How I steered AI" },
+      { id: "s-product", label: "08 Working product" },
+      { id: "s-patterns", label: "09 Building blocks" },
+      { id: "s-vision", label: "10 Where this goes next" },
+      { id: "s-research", label: "11 Assumptions & scope" },
     ].map((s) => (
       <a href={`#${s.id}`} class="aw-rail-dot" data-rail-target={s.id} aria-label={s.label}>
         <span class="aw-rail-tip">{s.label}</span>
@@ -220,12 +223,12 @@ const PINS: Pin[] = [
 
     <figure class="aw-hero-shot">
       <div class="aw-hero-frame">
-        <img src={`${IMG}/hero.png`} alt="Agent Control Plane showing REQ-842 (VectorScale AI Enterprise) paused at Human Gate, Budget + GDPR §4.2" />
+        <img src={`${IMG}/hero.png`} alt="Agent Control Plane showing REQ-842 (VectorScale AI Enterprise) paused at Human Gate, Budget + GDPR Chapter V transfer conflict" />
         <span class="aw-hero-live" style="left:42%; top:15%" aria-hidden="true">
           <span class="aw-hero-live-dot" />
         </span>
       </div>
-      <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: $42,000 over budget, GDPR §4.2 conflict.</figcaption>
+      <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: $42,000 over budget, potential GDPR Chapter V transfer conflict.</figcaption>
     </figure>
   </section>
 
@@ -235,7 +238,11 @@ const PINS: Pin[] = [
       <SectionLabel icon="impact">01 &middot; The human stakes</SectionLabel>
       <h2>When software acts on its own, one blind click costs millions.</h2>
       <p class="aw-story">
-        Meet Dana Okafor, VP of Finance. Before lunch, an AI procurement bot asks her to approve a $42,000 VectorScale contract. Hidden in the fine print: it blows her Q4 budget by $12,000 and sends European customer data to a US server. In a normal Slack ping, Dana sees none of this.
+        Meet Dana Okafor, VP of Finance. Before lunch, an AI procurement bot asks her to approve a $42,000 VectorScale contract. Hidden in the fine print: it blows her Q4 budget by $12,000, and the vendor's default hosting region raises a potential GDPR Chapter V international-transfer conflict that needs a lawyer's read, not a guess. In a normal Slack ping, Dana sees none of this.
+      </p>
+
+      <p class="aw-tight">
+        This is an illustrative scenario built to stress-test the design, not a real customer incident.
       </p>
 
       <div class="aw-stat-strip">
@@ -250,9 +257,38 @@ const PINS: Pin[] = [
       </div>
     </section>
 
-    <!-- 02. Competitive landscape -->
+    <!-- 02. The shift to autonomous execution -->
+    <section id="s-shift" class="r-case-section" data-reveal>
+      <SectionLabel icon="context">02 &middot; From human ops to autonomy</SectionLabel>
+      <h2>Autonomous agents break the control model enterprise software was built on.</h2>
+      <div class="aw-shift">
+        <div class="aw-shift-col">
+          <p class="aw-shift-k">Traditional enterprise software</p>
+          <ul class="aw-shift-list">
+            <li>Humans initiate actions.</li>
+            <li>Humans review information.</li>
+            <li>Humans approve transactions.</li>
+            <li>Systems execute predefined instructions.</li>
+          </ul>
+        </div>
+        <div class="aw-shift-col aw-shift-col--agentic">
+          <p class="aw-shift-k">Agentic enterprise software</p>
+          <ul class="aw-shift-list">
+            <li>Agents initiate actions.</li>
+            <li>Agents coordinate with other agents.</li>
+            <li>Agents access business systems.</li>
+            <li>Agents execute workflows autonomously.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aw-tight">
+        Existing enterprise controls were designed around human decision cycles. Autonomous agents operate continuously, which creates a need for policy enforcement, contextual oversight, and a clear way to intervene without stalling the whole workflow. That gap is what Dana Okafor's story below makes concrete.
+      </p>
+    </section>
+
+    <!-- 03. Competitive landscape -->
     <section id="s-landscape" class="r-case-section" data-reveal>
-      <SectionLabel icon="context">02 &middot; Why existing tools fail</SectionLabel>
+      <SectionLabel icon="context">03 &middot; Why existing tools fail</SectionLabel>
       <h2>Existing tools were built for engineers or slow paper trails, not fast-moving AI.</h2>
       <p class="aw-tight">
         Before designing this, I looked at four tool categories companies already use. Every one breaks down once software starts acting on its own.
@@ -294,7 +330,7 @@ const PINS: Pin[] = [
 
     <!-- 03. Systems thinking -->
     <section id="s-systems" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">03 &middot; How I framed the solution</SectionLabel>
+      <SectionLabel icon="systems">04 &middot; How I framed the solution</SectionLabel>
       <h2>Four simple rules, before I drew a single screen.</h2>
 
       <div class="aw-principles">
@@ -368,11 +404,80 @@ const PINS: Pin[] = [
           </div>
         </div>
       </div>
+
+      <p class="aw-tight aw-arch-intro">
+        This is a conceptual architecture for the proposed product, not a diagram of a deployed system. Zoomed out, the interceptor above sits inside five layers:
+      </p>
+      <div class="aw-layers">
+        <div class="aw-layer">
+          <p class="aw-layer-n">01</p>
+          <p class="aw-layer-k">Agent execution</p>
+          <p class="aw-layer-v">Procurement, finance and security agents carry out tasks.</p>
+        </div>
+        <div class="aw-layer">
+          <p class="aw-layer-n">02</p>
+          <p class="aw-layer-k">Interception</p>
+          <p class="aw-layer-v">Captures the requested action, agent identity, intent and execution context.</p>
+        </div>
+        <div class="aw-layer">
+          <p class="aw-layer-n">03</p>
+          <p class="aw-layer-k">Policy &amp; risk evaluation</p>
+          <p class="aw-layer-v">Deterministic checks against budget, data residency, permissions and risk class.</p>
+        </div>
+        <div class="aw-layer">
+          <p class="aw-layer-n">04</p>
+          <p class="aw-layer-k">Decision &amp; intervention</p>
+          <p class="aw-layer-v">Autonomous path executes and logs. Human path pauses, presents evidence, re-evaluates.</p>
+        </div>
+        <div class="aw-layer">
+          <p class="aw-layer-n">05</p>
+          <p class="aw-layer-k">Audit &amp; learning</p>
+          <p class="aw-layer-v">Decision history, policy version, human intervention and outcome, for traceability.</p>
+        </div>
+      </div>
+      <p class="aw-tight">
+        The policy engine, not a language model, enforces budget and residency rules deterministically. An LLM is used only to summarize evidence and draft a plain-English explanation for the human reviewer, never to decide whether a rule was broken. If the policy engine is unavailable, a request holds at Layer 02 instead of executing; an incomplete agent request or a policy conflict routes to human review rather than defaulting to approval.
+      </p>
+    </section>
+
+    <!-- 05. Autonomy spectrum -->
+    <section id="s-autonomy" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">05 &middot; Autonomy spectrum</SectionLabel>
+      <h2>Designing the autonomy spectrum.</h2>
+      <p class="aw-tight">
+        This is a proposed conceptual model, not a claim about an implemented production system. Whether an agent can act alone depends on policy, risk and permissions, not a confidence score.
+      </p>
+      <div class="aw-autonomy">
+        <div class="aw-autolevel aw-autolevel--1">
+          <p class="aw-autolevel-n">Level 1</p>
+          <p class="aw-autolevel-k">Autonomous execution</p>
+          <p class="aw-autolevel-v">Low-risk actions inside approved permissions, budgets and policy boundaries proceed without a human.</p>
+          <p class="aw-autolevel-ex">Example: REQ-843, a renewal within Q4 budget.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--2">
+          <p class="aw-autolevel-n">Level 2</p>
+          <p class="aw-autolevel-k">Supervised execution</p>
+          <p class="aw-autolevel-v">Actions that need extra verification, monitoring or constraints proceed once those safeguards are met.</p>
+          <p class="aw-autolevel-ex">Example: a renewal capped to a 6-month pilot, EU-only scope enforced.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--3">
+          <p class="aw-autolevel-n">Level 3</p>
+          <p class="aw-autolevel-k">Human authorization</p>
+          <p class="aw-autolevel-v">Actions with material financial, privacy or business impact pause and request sign-off from an authorized human.</p>
+          <p class="aw-autolevel-ex">Example: REQ-842, $12k over budget with a transfer conflict.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--4">
+          <p class="aw-autolevel-n">Level 4</p>
+          <p class="aw-autolevel-k">Block and escalate</p>
+          <p class="aw-autolevel-v">Prohibited actions, missing authority, or an unresolved critical risk cannot proceed and are escalated instead.</p>
+          <p class="aw-autolevel-ex">Example: a request outside any approved vendor or budget category.</p>
+        </div>
+      </div>
     </section>
 
     <!-- 04. Interactive UI teardown -->
     <section id="s-craft" class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">04 &middot; Interaction craft</SectionLabel>
+      <SectionLabel icon="craft">06 &middot; Interaction craft</SectionLabel>
       <h2>Anatomy of the decision workspace.</h2>
       <p class="aw-tight">Click a pin to open the decision behind it.</p>
 
@@ -386,8 +491,8 @@ const PINS: Pin[] = [
 
     <!-- 05. Visual evolution: before/after slider -->
     <section id="s-evolution" class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">05 &middot; How I steered Claude Code</SectionLabel>
-      <h2>How I steered AI output from cluttered logs to calm software.</h2>
+      <SectionLabel icon="judgment">07 &middot; Designing with AI</SectionLabel>
+      <h2>From generated UI to intentional product decisions.</h2>
       <p class="aw-tight">AI builds fast, but its first instinct is to dump every piece of data onto the screen. Drag the slider to see how I stripped away 14 rows of engineering clutter, replaced blocking pop-ups with a slide-over drawer, and added live fix toggles.</p>
 
       <BeforeAfterShowcase
@@ -419,8 +524,17 @@ const PINS: Pin[] = [
 
     <!-- 06. Working product: live prototype -->
     <section id="s-product" class="r-case-section" data-reveal>
-      <SectionLabel icon="film">06 &middot; Working product</SectionLabel>
+      <SectionLabel icon="film">08 &middot; Working product</SectionLabel>
       <h2>Test the live Agent Control Plane.</h2>
+      <p class="aw-tight">
+        This is a functional concept prototype built for this case study, not a production deployment. It demonstrates the decision flow end to end, not a connected finance or procurement backend.
+      </p>
+
+      <div class="aw-lifecycle">
+        {["Evaluating", "Policy conflict detected", "Awaiting authorization", "Remediation selected", "Re-evaluating", "Approved", "Blocked", "Escalated"].map((s) => (
+          <span class="aw-lifecycle-state">{s}</span>
+        ))}
+      </div>
 
       <div class="aw-steps">
         <span class="aw-step"><span class="aw-step-n">1</span>Click <code>REQ-842</code> in the queue</span>
@@ -446,7 +560,7 @@ const PINS: Pin[] = [
 
     <!-- 07. Reusable patterns + builder note -->
     <section id="s-patterns" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">07 &middot; Reusable building blocks</SectionLabel>
+      <SectionLabel icon="validated">09 &middot; Reusable building blocks</SectionLabel>
       <h2>Three UI patterns any AI product team can reuse.</h2>
 
       <div class="aw-patterns">
@@ -500,13 +614,38 @@ const PINS: Pin[] = [
           </div>
           <p class="aw-pattern-body">Shows which AI helper triggered a warning, so teams know who to fix.</p>
         </div>
+
+        <div class="aw-pattern">
+          <div class="aw-pattern-head">
+            <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.fileCheck} />
+            <p class="aw-pattern-k">Policy-aware action preview</p>
+          </div>
+          <div class="aw-diff-table">
+            <div class="aw-diff-row">
+              <span class="aw-diff-label">Intent</span>
+              <span class="aw-diff-to">Renew VectorScale, 12 mo.</span>
+            </div>
+            <div class="aw-diff-row">
+              <span class="aw-diff-label">Permissions</span>
+              <span class="aw-diff-to">spend.write, data.export</span>
+            </div>
+            <div class="aw-diff-row">
+              <span class="aw-diff-label">Policies</span>
+              <span class="aw-diff-to">Q4 cap, data residency</span>
+            </div>
+          </div>
+          <p class="aw-pattern-body">Shows what the agent is about to do, which permissions it needs, and which policies constrain it, before it executes, not after.</p>
+        </div>
       </div>
+      <p class="aw-tight aw-pattern-note">
+        Reusable UX patterns, not a finished design system. Each still needs validation against a real backend and real policy engine before reuse elsewhere.
+      </p>
     </section>
 
     <!-- 08. Future vision and roadmap -->
     <section id="s-vision" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">08 &middot; Where this goes next</SectionLabel>
-      <h2>Growing from single approvals to global policy automation.</h2>
+      <SectionLabel icon="systems">10 &middot; Where this goes next</SectionLabel>
+      <h2>From individual agent controls to enterprise-wide governance.</h2>
       <p class="aw-tight">
         Rules that stay fixed in a document don't survive a world where both laws and AI bots change every week. Here's how this grows to keep up.
       </p>
@@ -526,6 +665,44 @@ const PINS: Pin[] = [
           </div>
         ))}
       </div>
+    </section>
+
+    <!-- 11. Research, assumptions, scope -->
+    <section id="s-research" class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">11 &middot; Assumptions &amp; scope</SectionLabel>
+      <h2>Research, assumptions and validation.</h2>
+      <p class="aw-tight">
+        This is an independent concept project with AI-assisted implementation, not a shipped product. No interviews, usability tests or production metrics exist for it; the numbers below are proposed, not measured.
+      </p>
+      <div class="aw-research-grid">
+        <div class="aw-research-col">
+          <p class="aw-research-k">Grounded in</p>
+          <p class="aw-research-v">Established enterprise governance patterns (policy engines, audit trails, approval routing) and public GDPR Chapter V guidance.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Inferred problem</p>
+          <p class="aw-research-v">As agents gain write access to spend and data systems, existing human-cycle approval flows will not keep pace.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Design hypothesis</p>
+          <p class="aw-research-v">Surfacing risk and a pre-calculated fix in one view resolves exceptions faster than a blocking reject.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Still to validate</p>
+          <p class="aw-research-v">All of the above, with real finance and InfoSec reviewers against a connected policy engine.</p>
+        </div>
+      </div>
+      <p class="aw-tight aw-research-metrics-intro">Proposed success metrics, not achieved results:</p>
+      <ul class="aw-metrics">
+        <li>Time to resolve an exception.</li>
+        <li>Share of policy-compliant actions executed autonomously.</li>
+        <li>False-positive intervention rate.</li>
+        <li>Successful remediation rate.</li>
+        <li>Share of decisions with complete audit evidence.</li>
+      </ul>
+      <p class="aw-tight">
+        <b>Role:</b> Product design, end to end &mdash; strategy, problem framing, UX architecture, interaction design, AI-assisted implementation, functional prototyping. This project has no production deployment, customer adoption or measured business outcome to report.
+      </p>
     </section>
 
     <!-- 7. Builder note -->
@@ -683,7 +860,62 @@ const PINS: Pin[] = [
   .aw-stat-k { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); margin: 0 0 0.5rem; }
   .aw-stat-v { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
 
-  /* 02. Competitive landscape grid + core problem callout */
+  /* 02. The shift to autonomous execution: a plain two-column comparison,
+     deliberately simpler than the bordered grids around it. */
+  .aw-shift { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: none; margin-bottom: 1.5rem; }
+  @media (min-width: 640px) { .aw-shift { grid-template-columns: 1fr 1fr; } }
+  .aw-shift-col { padding: 1.25rem 1.4rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .aw-shift-col--agentic { border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); background: color-mix(in srgb, #2e63e0 5%, var(--color-surface)); }
+  .aw-shift-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.9rem; }
+  .aw-shift-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .aw-shift-list li { font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); padding-left: 1.1rem; position: relative; }
+  .aw-shift-list li::before { content: "\2192"; position: absolute; left: 0; color: var(--color-ink-3); }
+  .aw-shift-col--agentic .aw-shift-list li::before { color: #2e63e0; }
+
+  /* 04. Five-layer architecture summary beneath the interceptor diagram */
+  .aw-layers { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  @media (min-width: 640px) { .aw-layers { grid-template-columns: repeat(5, 1fr); } }
+  .aw-layer { background: var(--color-bg); padding: 1.1rem 1.1rem; }
+  .aw-layer-n { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-layer-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .aw-layer-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  /* 05. Autonomy spectrum: four levels, escalating left to right */
+  .aw-autonomy { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; }
+  @media (min-width: 760px) { .aw-autonomy { grid-template-columns: repeat(4, 1fr); } }
+  .aw-autolevel { background: var(--color-bg); padding: 1.3rem 1.3rem; border-top: 2px solid var(--color-border); }
+  .aw-autolevel-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-autolevel-k { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
+  .aw-autolevel-v { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0 0 0.75rem; }
+  .aw-autolevel-ex { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-3); margin: 0; }
+  .aw-autolevel--1 { border-top-color: #4f8a7c; }
+  .aw-autolevel--2 { border-top-color: #2e63e0; }
+  .aw-autolevel--3 { border-top-color: #c17a4a; }
+  .aw-autolevel--4 { border-top-color: #b8604f; }
+
+  /* 08. Lifecycle state chips, above the walkthrough steps */
+  .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
+  .aw-lifecycle-state {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em;
+    padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
+  }
+
+  /* 09. Note under the reusable pattern grid */
+  .aw-pattern-note { margin-top: 1.25rem !important; }
+
+  /* 11. Research, assumptions, scope */
+  .aw-research-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: none; margin-bottom: 1.5rem; }
+  @media (min-width: 640px) { .aw-research-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .aw-research-grid { grid-template-columns: repeat(4, 1fr); } }
+  .aw-research-col { padding: 1.1rem 1.2rem; border-left: 2px solid var(--color-border); }
+  .aw-research-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-research-v { font-size: 0.8125rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+  .aw-research-metrics-intro { margin-bottom: 0.75rem !important; }
+  .aw-metrics { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 34rem; }
+  .aw-metrics li { font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); padding-left: 1.1rem; position: relative; }
+  .aw-metrics li::before { content: "\2192"; position: absolute; left: 0; color: var(--color-ink-3); }
+
+  /* 03. Competitive landscape grid + core problem callout */
   .aw-compete { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin-bottom: 1.5rem; }
   @media (min-width: 560px) { .aw-compete { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 960px) { .aw-compete { grid-template-columns: repeat(4, 1fr); } }
