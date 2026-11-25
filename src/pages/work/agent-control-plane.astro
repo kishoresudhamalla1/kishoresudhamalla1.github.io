@@ -971,14 +971,17 @@ const PINS: Pin[] = [
     padding: 0.3rem 0.5rem; border-radius: 0.35rem; border: 1px solid var(--color-border);
     color: var(--color-ink-3); background: var(--color-surface); line-height: 1;
   }
-  /* Fixed to two lines' worth of height so a category label that wraps
-     (e.g. "Procurement & compliance") doesn't push "What it does" down
-     and break the shared baseline across the row (the misalignment the
-     review flagged). */
+  /* The category is this card's title, not another eyebrow label, so it
+     needs to outrank "What it does" / "Why it fails" instead of matching
+     their small grey mono caps (the flat hierarchy the review flagged).
+     Same display-font treatment as the architecture layers and autonomy
+     levels below on this page. Fixed to two lines' worth of height so a
+     label that wraps (e.g. "Procurement & compliance") doesn't push
+     "What it does" down and break the shared baseline across the row. */
   .aw-compete-cat {
-    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--color-ink-3); margin: 0;
-    line-height: 1.45; min-height: calc(1.45em * 2); display: flex; align-items: flex-end;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em;
+    color: var(--color-ink); margin: 0;
+    line-height: 1.3; min-height: calc(1.3em * 2); display: flex; align-items: flex-end;
   }
   /* height (not min-height), and no margin-top: auto on the divider below:
      that auto margin was bottom-anchoring "Why it fails" to the card's
