@@ -980,12 +980,18 @@ const PINS: Pin[] = [
     text-transform: uppercase; color: var(--color-ink-3); margin: 0;
     line-height: 1.45; min-height: calc(1.45em * 2); display: flex; align-items: flex-end;
   }
-  /* Fixed height, not line-clamped text: keeps the blind-spot divider at
-     the same shelf in every card regardless of how many lines "does"
-     wraps to (the actual cause of the uneven row the review flagged). */
+  /* height (not min-height), and no margin-top: auto on the divider below:
+     that auto margin was bottom-anchoring "Why it fails" to the card's
+     own full height, so a SHORT blind-spot line pushed its own header
+     further down (more empty space above it) while a long one pulled its
+     header up - the header's position tracked that card's own footer
+     text, not a shared baseline. Giving "does" a true fixed height and
+     letting "Why it fails" sit in normal flow right after it means every
+     card's header lands at the same fixed offset regardless of either
+     text's length. */
   .aw-compete-does-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
-  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; min-height: 3.6rem; }
-  .aw-compete-blind { padding-top: 0.7rem; border-top: 1px dashed var(--color-border); margin-top: auto; }
+  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; height: calc(1.5em * 3 + 1px); overflow: hidden; }
+  .aw-compete-blind { padding-top: 0.7rem; border-top: 1px dashed var(--color-border); margin-top: 0; }
   .aw-compete-blind-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b8604f; margin: 0 0 0.35rem; }
   .aw-compete-blind-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
 
