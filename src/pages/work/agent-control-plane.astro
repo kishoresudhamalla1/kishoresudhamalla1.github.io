@@ -300,9 +300,9 @@ const PINS: Pin[] = [
             <p class="aw-compete-n">{c.n}</p>
             <div class="aw-compete-logos">
               {c.logos.map((l) => (
-                <span class="aw-compete-logo">
+                <span class="aw-compete-logo" title={l.name}>
                   <svg class="aw-compete-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
-                  {l.name}
+                  <span class="sr-only">{l.name}</span>
                 </span>
               ))}
             </div>
@@ -926,15 +926,29 @@ const PINS: Pin[] = [
   }
   .aw-compete-card:hover { background: var(--color-surface); z-index: 2; }
   .aw-compete-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; color: var(--color-ink-3); margin: 0; }
-  .aw-compete-logos { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .aw-compete-logo {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; letter-spacing: -0.01em;
-    padding: 0.3rem 0.6rem; border-radius: 0.4rem; border: 1px solid var(--color-border);
-    color: var(--color-ink-3); background: var(--color-surface); filter: grayscale(1);
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  .aw-compete-logo-icon { width: 0.875rem; height: 0.875rem; flex-shrink: 0; color: var(--color-ink-3); }
-  .aw-compete-cat { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0; }
+  /* Icon-only, greyscale: the product's mark is enough to recognise it and
+     reads as a quiet reference instead of a row of branded pill buttons.
+     Full name still reaches assistive tech via the sr-only span + title. */
+  .aw-compete-logos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .aw-compete-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.9rem; height: 1.9rem; border-radius: 0.5rem; border: 1px solid var(--color-border);
+    background: var(--color-surface); color: var(--color-ink-3); flex-shrink: 0;
+  }
+  .aw-compete-logo-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
+  /* Fixed to two lines' worth of height so a category label that wraps
+     (e.g. "Procurement & compliance") doesn't push "What it does" down
+     and break the shared baseline across the row (the misalignment the
+     review flagged). */
+  .aw-compete-cat {
+    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--color-ink-3); margin: 0;
+    line-height: 1.45; min-height: calc(1.45em * 2); display: flex; align-items: flex-end;
+  }
   /* Fixed height, not line-clamped text: keeps the blind-spot divider at
      the same shelf in every card regardless of how many lines "does"
      wraps to (the actual cause of the uneven row the review flagged). */
