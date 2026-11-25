@@ -282,7 +282,7 @@ const PINS: Pin[] = [
         </div>
       </div>
       <p class="aw-tight">
-        Existing enterprise controls were designed around human decision cycles. Autonomous agents operate continuously, which creates a need for policy enforcement, contextual oversight, and a clear way to intervene without stalling the whole workflow. That gap is what Dana Okafor's story below makes concrete.
+        Every control enterprise software has today assumes a human is the one pulling the trigger. Take that assumption away and you need something new: policy that enforces itself, oversight that doesn't wait for a human to notice, and a way to step in that doesn't grind the whole workflow to a halt. Dana Okafor's story below is what that gap looks like in practice.
       </p>
     </section>
 
@@ -406,7 +406,7 @@ const PINS: Pin[] = [
       </div>
 
       <p class="aw-tight aw-arch-intro">
-        This is a conceptual architecture for the proposed product, not a diagram of a deployed system. Zoomed out, the interceptor above sits inside five layers:
+        This is how I'd architect the system, not a diagram of something already running in production. Zoom out from the interceptor above and it sits inside five layers:
       </p>
       <div class="aw-layers">
         <div class="aw-layer">
@@ -436,7 +436,7 @@ const PINS: Pin[] = [
         </div>
       </div>
       <p class="aw-tight">
-        The policy engine, not a language model, enforces budget and residency rules deterministically. An LLM is used only to summarize evidence and draft a plain-English explanation for the human reviewer, never to decide whether a rule was broken. If the policy engine is unavailable, a request holds at Layer 02 instead of executing; an incomplete agent request or a policy conflict routes to human review rather than defaulting to approval.
+        The policy engine decides whether a rule was broken, not the language model. The LLM's job stops at summarizing evidence and drafting a plain-English explanation for whoever has to review it. And when something doesn't fit cleanly, say the policy engine is down, or an agent's request is missing context, or two policies disagree, the system doesn't guess. It holds the request and sends it to a human instead of defaulting to approval.
       </p>
     </section>
 
@@ -445,7 +445,7 @@ const PINS: Pin[] = [
       <SectionLabel icon="judgment">05 &middot; Autonomy spectrum</SectionLabel>
       <h2>Designing the autonomy spectrum.</h2>
       <p class="aw-tight">
-        This is a proposed conceptual model, not a claim about an implemented production system. Whether an agent can act alone depends on policy, risk and permissions, not a confidence score.
+        This is a model I designed, not something I've shipped and watched run in production. The point is that "can this agent act alone" should never come down to how confident the model sounds. It comes down to policy, risk and permissions.
       </p>
       <div class="aw-autonomy">
         <div class="aw-autolevel aw-autolevel--1">
@@ -672,36 +672,36 @@ const PINS: Pin[] = [
       <SectionLabel icon="validated">11 &middot; Assumptions &amp; scope</SectionLabel>
       <h2>Research, assumptions and validation.</h2>
       <p class="aw-tight">
-        This is an independent concept project with AI-assisted implementation, not a shipped product. No interviews, usability tests or production metrics exist for it; the numbers below are proposed, not measured.
+        I built this on my own, with AI helping me move faster. There was no research team, no usability lab, no production dashboard to pull numbers from. So I'm being upfront about what's actually behind this project versus what's a guess I'm making:
       </p>
       <div class="aw-research-grid">
         <div class="aw-research-col">
           <p class="aw-research-k">Grounded in</p>
-          <p class="aw-research-v">Established enterprise governance patterns (policy engines, audit trails, approval routing) and public GDPR Chapter V guidance.</p>
+          <p class="aw-research-v">How enterprise governance already works elsewhere: policy engines, audit trails, approval routing, plus public GDPR Chapter V guidance.</p>
         </div>
         <div class="aw-research-col">
           <p class="aw-research-k">Inferred problem</p>
-          <p class="aw-research-v">As agents gain write access to spend and data systems, existing human-cycle approval flows will not keep pace.</p>
+          <p class="aw-research-v">Once agents can actually spend money and move data, the old approval flow built for a human's pace stops working.</p>
         </div>
         <div class="aw-research-col">
           <p class="aw-research-k">Design hypothesis</p>
-          <p class="aw-research-v">Surfacing risk and a pre-calculated fix in one view resolves exceptions faster than a blocking reject.</p>
+          <p class="aw-research-v">Show someone the risk and a fix already worked out, and they'll resolve it faster than if you just blocked them and said no.</p>
         </div>
         <div class="aw-research-col">
           <p class="aw-research-k">Still to validate</p>
-          <p class="aw-research-v">All of the above, with real finance and InfoSec reviewers against a connected policy engine.</p>
+          <p class="aw-research-v">Every bit of this, in front of real finance and InfoSec reviewers, wired to a policy engine that's actually live.</p>
         </div>
       </div>
-      <p class="aw-tight aw-research-metrics-intro">Proposed success metrics, not achieved results:</p>
+      <p class="aw-tight aw-research-metrics-intro">What I'd want to measure, if this ever got there. None of this has happened yet:</p>
       <ul class="aw-metrics">
-        <li>Time to resolve an exception.</li>
-        <li>Share of policy-compliant actions executed autonomously.</li>
-        <li>False-positive intervention rate.</li>
-        <li>Successful remediation rate.</li>
-        <li>Share of decisions with complete audit evidence.</li>
+        <li>How long it takes to resolve an exception.</li>
+        <li>What share of policy-compliant actions get through without a human.</li>
+        <li>How often the system flags something that turns out fine (false positives).</li>
+        <li>How often a suggested fix actually gets used.</li>
+        <li>How many decisions end up with a complete audit trail.</li>
       </ul>
       <p class="aw-tight">
-        <b>Role:</b> Product design, end to end &mdash; strategy, problem framing, UX architecture, interaction design, AI-assisted implementation, functional prototyping. This project has no production deployment, customer adoption or measured business outcome to report.
+        <b>My role:</b> I owned this end to end. Strategy, framing the problem, the UX architecture, interaction design, and building the working prototype with AI assistance. No part of it has shipped to a real customer, so there's no adoption number or business outcome to report yet.
       </p>
     </section>
 
