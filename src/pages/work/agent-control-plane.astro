@@ -506,7 +506,7 @@ const PINS: Pin[] = [
       <SectionLabel icon="systems">06 &middot; Decision model</SectionLabel>
       <h2>One deterministic engine decides. The model only explains.</h2>
       <p class="aw-tight">
-        The autonomy level above is an output, not an input. What actually produces it is a policy engine checking a fixed set of conditions, the same conditions every time, in this order: is the action inside the agent's granted permissions, does it fit an organizational policy (budget, data residency, vendor allowlist), and does it clear the risk threshold for its category. A language model never makes this call. It only reads the policy engine's output and writes the plain-English explanation a human sees in the evidence drawer.
+        The autonomy level above is an output, not an input. What actually produces it is a policy engine checking a fixed set of conditions, the same conditions every time, in this order: is the action inside the agent's granted permissions, does it fit an organizational policy (budget, data residency, vendor allowlist), and does it clear the risk threshold for its category. The engine returns a structured decision: a status, a reason code, and the evidence behind it. A language model never makes the call and never invents a reason. It only reads that structured output and writes the plain-English version a human sees in the evidence drawer. The prototype's drawer text is authored copy, not something generated live by a connected model. This section describes the intended boundary, not a mechanism the prototype demonstrates end to end.
       </p>
       <div class="aw-decision">
         <div class="aw-decision-row aw-decision-row--1">
@@ -516,13 +516,20 @@ const PINS: Pin[] = [
         </div>
         <div class="aw-decision-row aw-decision-row--2">
           <p class="aw-decision-cond"><b>If</b> a minor risk has a known safeguard, like a shorter contract term or a narrower data scope</p>
-          <p class="aw-decision-out">Proceeds once the safeguard is applied</p>
-          <p class="aw-decision-why">The policy engine re-checks after the constraint is set and clears it on its own.</p>
+          <p class="aw-decision-out">The agent applies the safeguard, then proceeds</p>
+          <p class="aw-decision-why">The agent sets the constraint itself, inside limits the policy already allows. The policy engine re-evaluates the modified request before execution, not after, and never takes the agent's word that the constraint was actually applied.</p>
         </div>
         <div class="aw-decision-row aw-decision-row--3">
-          <p class="aw-decision-cond"><b>If</b> the budget is exceeded, or a data-residency conflict is raised, but the agent and vendor are otherwise permitted</p>
-          <p class="aw-decision-out">Pauses for a named human</p>
-          <p class="aw-decision-why">Above a threshold, financial or legal exposure needs a person's name attached to the call, not just a log line.</p>
+          <p class="aw-decision-tag">Adjustable by approval</p>
+          <p class="aw-decision-cond"><b>If</b> a budget threshold is exceeded, but the vendor, category and data handling are otherwise permitted</p>
+          <p class="aw-decision-out">Pauses for a named human to approve or adjust</p>
+          <p class="aw-decision-why">This is a spending limit, not a legal rule. A person with the right authority can approve the number as it stands, or send it back lower.</p>
+        </div>
+        <div class="aw-decision-row aw-decision-row--3b">
+          <p class="aw-decision-tag">Hard rule, not approvable as-is</p>
+          <p class="aw-decision-cond"><b>If</b> a hard policy is violated, such as a cross-border data-transfer conflict with no adequacy decision or safeguard in place</p>
+          <p class="aw-decision-out">Pauses, but cannot be approved as written</p>
+          <p class="aw-decision-why">Approving this request would mean approving the violation itself, not just the spend. The only way through is a remediation that removes the conflict, like restricting the vendor to EU-only hosting. No one signs off on the violation as it stands.</p>
         </div>
         <div class="aw-decision-row aw-decision-row--4">
           <p class="aw-decision-cond"><b>If</b> the action falls outside the agent's granted permissions, outside any approved vendor or budget category, or carries an unresolved critical risk</p>
@@ -536,7 +543,13 @@ const PINS: Pin[] = [
         </div>
       </div>
       <p class="aw-tight">
-        The decision reaches the user three ways: the queue status (REQ-842 showing "Awaiting authorization," not a generic "pending"), the evidence drawer citing the exact policy and clause that triggered the pause, and the lifecycle chip on the request itself. REQ-842 and the illustrative $12,000 overage from the opening scenario run through this exact table at Level 3: budget exceeded, vendor otherwise approved, so it pauses for Dana rather than blocking outright or proceeding unseen.
+        What's missing from this table: a formally authorized exception path, someone with legal authority who could override a hard policy outright and put their name on that specific call. I haven't designed who that person would be, what would stop the exception from quietly becoming the default, or how it would be audited differently from an ordinary approval. That's an open design question, not a built capability, and I'd rather say so than imply the table above already handles it.
+      </p>
+      <p class="aw-tight">
+        The decision reaches the user three ways: the queue status (REQ-842 showing "Awaiting authorization," not a generic "pending"), the evidence drawer citing the exact policy and clause that triggered the pause, and the lifecycle chip on the request itself. REQ-842 and the illustrative $12,000 overage from the opening scenario run through the budget row above, not the hard-policy row: the amount is over cap but still adjustable by approval, so it pauses for Dana rather than blocking outright or proceeding unseen. The data-residency conflict named in the same request is the hard-policy case: no approval clears it, only the EU-only hosting remediation in the steering panel does.
+      </p>
+      <p class="aw-tight">
+        One more gap worth naming here: approval authorizes an action, it doesn't prove the action executed as approved. Nothing today compares what Dana actually signed off on, vendor, amount and contract terms, against what the system actually executed once the request left the queue. That check, a verification step after execution, isn't designed. It stays an open problem, the same as the exception path above, not something this table or the prototype already covers.
       </p>
     </section>
 
@@ -628,7 +641,7 @@ const PINS: Pin[] = [
       <SectionLabel icon="validated">10 &middot; Scenario coverage</SectionLabel>
       <h2>What the prototype actually proves, and what it doesn't yet.</h2>
       <p class="aw-tight">
-        Nine interaction scenarios matter for a system like this. Three are fully demonstrated, either in the live prototype or in a specific, named example above. Three more are described in the design (the autonomy spectrum names them) but have no concrete walkthrough built. Two are gaps I haven't designed yet.
+        Nine interaction scenarios matter for a system like this, but the table below has eight rows. Execution failure and the recovery that follows it are the same open gap here, not two separate ones, so they share one row rather than being listed twice to round the count up. Three scenarios are fully demonstrated, either in the live prototype or in a specific, named example above. Three more are described in the design (the autonomy spectrum names them) but have no concrete walkthrough built. The last row covers the two I haven't designed yet.
       </p>
       <div class="aw-scenarios">
         <div class="aw-scenario aw-scenario--yes">
@@ -1027,9 +1040,19 @@ const PINS: Pin[] = [
   .aw-decision-cond b { color: var(--color-ink); font-weight: 700; }
   .aw-decision-out { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
   .aw-decision-why { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
+  /* The budget-overage and hard-policy rows look alike (both "pause for a
+     human") unless the kind of rule is named up front: one a person can
+     approve as written, the other only clears via a remediation that
+     removes the conflict. This tag is the distinction, read before the
+     condition itself. */
+  .aw-decision-tag {
+    grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0;
+  }
   .aw-decision-row--1 { border-left-color: #4f8a7c; }
   .aw-decision-row--2 { border-left-color: #2e63e0; }
   .aw-decision-row--3 { border-left-color: #c17a4a; }
+  .aw-decision-row--3b { border-left-color: #8a6a9e; }
   .aw-decision-row--4 { border-left-color: #b8604f; }
   .aw-decision-row--5 { border-left-color: var(--color-ink-3); }
 
