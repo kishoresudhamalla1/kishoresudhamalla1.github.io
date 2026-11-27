@@ -9,16 +9,15 @@
  * Every fact, figure and quote here is the same verified material already
  * in time-management.astro (team, timeline, Gartner trend with its
  * non-causal caveat, roadshow cities and client quotes, the two shipped
- * layout decisions). Nothing new was invented to fill the brief's 10-section
- * structure; where the brief asks for something this project has no
- * evidence for (persona demographics, specific edge-case screens beyond
- * what the manager dashboard already surfaces, a mobile screenshot), that
- * gap is flagged with <ContentNeeded> instead of being filled with a
- * plausible-sounding guess. See the implementation report for the full list.
+ * layout decisions), plus the pattern-reuse assets showing Journeys sharing
+ * the same two-panel structure. Iteration 2 (this pass) removed the two
+ * sections that had no supporting evidence (edge-case screens beyond what
+ * the manager dashboard already shows, and a mobile screenshot) rather than
+ * leaving a visible <ContentNeeded> marker on the page - those gaps are
+ * named instead in the implementation report, not shown to visitors.
  */
 import Base from "../../layouts/Base.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
-import ContentNeeded from "../../components/ContentNeeded.astro";
 import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 const IMG = "/images/work/time-management";
@@ -32,9 +31,10 @@ const IMG = "/images/work/time-management";
   <!-- 01 — Opening -->
   <section class="container-pg td-hero" data-reveal>
     <p class="td-hero-eyebrow">Case study &middot; Darwinbox &middot; Time Management</p>
-    <h1 class="td-hero-title">Eight years of enterprise complexity. One screen had to hold all of it.</h1>
+    <h1 class="td-hero-title">Eight years of enterprise complexity. One system had to make sense of it.</h1>
+    <p class="td-hero-dek">Rethinking workforce management for the people who manage time, attendance and everything that follows.</p>
     <p class="td-hero-lede">
-      Time, attendance and payroll-adjacent data, for a platform running in 120+ countries, where no two customers configure it the same way. This is the system behind that screen, and the decisions that kept it from collapsing under its own flexibility.
+      Time, attendance and payroll-adjacent data, for a platform running in 120+ countries, where no two customers configure it the same way. A screen is where that shows up. The system is where it actually gets solved, and that's what this case study is about: the decisions that kept this one from collapsing under its own flexibility.
     </p>
     <div class="td-hero-meta">
       <div><p class="td-hero-meta-k">Role</p><p class="td-hero-meta-v">Senior Manager, UX</p></div>
@@ -101,7 +101,7 @@ const IMG = "/images/work/time-management";
           <p class="td-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
         </div>
       </div>
-      <ContentNeeded note="This project had no dedicated persona research deliverable with demographics or interview counts per role, only the three Indian enterprise clients and four competitor products referenced below. If a formal persona artifact exists, it would strengthen this section; I'm not inventing one here." />
+      <p class="td-note">These are role-based decision contexts observed in the product and in client conversations, not a formal persona study with demographics attached. The research behind them is named below: two client types and a competitor scan, not survey data.</p>
       <p class="td-sub-label">What research said</p>
       <ul class="td-point-list">
         <li><b>Primary research:</b> three Indian enterprise clients, across manufacturing, e-grocery and food retail.</li>
@@ -120,10 +120,34 @@ const IMG = "/images/work/time-management";
       <p class="td-lead">
         Every customer configures their own compliance rules, shift structures and approval chains. That flexibility is the product. But flexibility at the data layer doesn't mean flexibility at the layout layer, and conflating the two was part of what made the old module feel bespoke-built for nobody in particular.
       </p>
+      <p class="td-sub-label">The configuration boundary</p>
+      <div class="td-boundary">
+        <div class="td-boundary-col">
+          <p class="td-boundary-k">Customer-specific business rules</p>
+          <p class="td-boundary-sub">Configurable, because no two customers run time the same way</p>
+          <ul class="td-point-list td-point-list--tight">
+            <li>Compliance rules, by country and by entity</li>
+            <li>Shift structures and rostering logic</li>
+            <li>Approval chains and sign-off hierarchy</li>
+          </ul>
+        </div>
+        <div class="td-boundary-col td-boundary-col--fixed">
+          <p class="td-boundary-k">Consistent experience architecture</p>
+          <p class="td-boundary-sub">Fixed, because every role still needs to find the same thing in the same place</p>
+          <ul class="td-point-list td-point-list--tight">
+            <li>The 2-column dashboard structure (below)</li>
+            <li>One framework across employee, manager and HRBP roles</li>
+            <li>Where exceptions and approvals surface on screen</li>
+          </ul>
+        </div>
+      </div>
+      <p>
+        The rule underneath this split: a customer's business logic changes what data they see. It shouldn't change where they have to look for it. Conflating those two is what let a module with eight years of legitimate configuration also end up feeling inconsistent screen to screen. The column decision below is one concrete instance of the right-hand side holding firm.
+      </p>
       <div class="td-decisions">
         <div class="td-decision">
           <p class="td-decision-tag">Decision 1 &middot; Columns</p>
-          <p class="td-decision-body">A dashboard needed primary time data plus context, schedule, team comparison, exceptions, without splitting a manager's attention across the screen.</p>
+          <p class="td-decision-body">A dashboard needed primary time data plus context, schedule, team comparison, exceptions, without splitting a manager's attention across the screen. Underneath the column count was really a data-hierarchy question: what does a manager need first, and what can wait for a second look.</p>
           <ul class="td-point-list td-point-list--tight">
             <li><b>Considered:</b> a 3-column layout, one column per concern. Flexible on paper, but it meant scanning three places to answer one question.</li>
             <li><b>Shipped:</b> 2 columns, one primary view and one context panel. Less on screen at once, with a clear order of what to look at first.</li>
@@ -150,12 +174,23 @@ const IMG = "/images/work/time-management";
       <SectionLabel icon="validated">04 &middot; One pattern, reused everywhere</SectionLabel>
       <h2>The layout decision outlived the module it was built for.</h2>
       <p class="td-lead">
-        This was also the platform's first ground-up revamp, a pivot from building to listening, so the layout study was never scoped to Time Management alone. It was run to settle a pattern every module could reuse. The 2-column structure, one workspace plus one context panel, is now the standard for manager views elsewhere on the platform.
+        This was also the platform's first ground-up revamp, a pivot from building to listening, so the layout study was never scoped to Time Management alone. It was run to settle a pattern every module could reuse. The 2-column structure, a reportee roster on one side and a context panel on the other, is the same structure Journeys later shipped with, for a manager view that has nothing to do with time or attendance.
       </p>
       <div class="td-pattern-grid">
         <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/time-management-pattern.webp`} alt="Time Management manager view: reportee roster on the left, a summary of present days, leaves and overtime plus insights on the right" loading="lazy" /></div><figcaption>Time Management &middot; Reportee Analysis</figcaption></figure>
         <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/journeys-pattern.webp`} alt="Journeys manager view reusing the same two-panel structure: reportee roster on the left, ongoing and assignable journeys on the right" loading="lazy" /></div><figcaption>Journeys &middot; Reportee Journey Status</figcaption></figure>
       </div>
+      <div class="td-pattern-diff">
+        <div>
+          <p class="td-sub-label" style="margin-top: 0;">What stayed the same</p>
+          <p>Roster on the left, one row per reportee. A context panel on the right that answers "what does this person need from me." The order a manager reads the screen in, left to right, roster to decision.</p>
+        </div>
+        <div>
+          <p class="td-sub-label" style="margin-top: 0;">What changed between modules</p>
+          <p>Only the content inside the right panel. Time Management fills it with attendance, leave and overtime. Journeys fills the same slot with assignment and progress status. The structure didn't need to know which module was using it.</p>
+        </div>
+      </div>
+      <p class="td-note">That's the actual test of a reusable pattern: whether a second team, solving an unrelated problem, could put their content inside it without redesigning the frame.</p>
     </section>
 
     <!-- 06 — The decisions people make every day (centrepiece) -->
@@ -163,7 +198,7 @@ const IMG = "/images/work/time-management";
       <SectionLabel icon="impact">05 &middot; The decisions people make every day</SectionLabel>
       <h2>Designed around what a manager has to decide, not what the system has to display.</h2>
       <p class="td-lead">
-        Before this, a manager's view of their team's time wasn't a dashboard. It was a report they built by hand: pull attendance, cross-reference leave, scan rows for anything that needed attention. The redesign puts that synthesis on the screen instead of on the manager, system-detected rather than manager-derived.
+        Before this, a manager's view of their team's time wasn't a dashboard. It was a report they built by hand: pull attendance, cross-reference leave, scan rows for anything that needed attention. The redesign puts that synthesis on the screen instead of on the manager, system-detected rather than manager-derived. A clean dashboard for a clean day was never the hard part. Items 3 and 4 below, exceptions and overdue patterns, are system-detected rather than a static table because exceptions are the entire reason a manager opens this screen. One who only sees people who are fine hasn't been told anything they needed to know.
       </p>
       <figure class="td-impact" data-td-impact>
         <div class="td-impact-img">
@@ -175,11 +210,36 @@ const IMG = "/images/work/time-management";
           <button type="button" class="td-impact-dot" data-idx="5" style="--x: 44%; --y: 78%;" aria-label="A full reportee record, on demand"><span>5</span></button>
         </div>
         <ol class="td-impact-legend">
-          <li data-idx="1"><b>Approvals, with context.</b> Every leave request shows when it was applied for, so a manager isn't approving blind.</li>
-          <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not a manual cross-check against a roster.</li>
-          <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same view as everyone present. No separate report to pull.</li>
-          <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> Employees overdue for time off, or repeatedly clocking in late, surfaced automatically instead of depending on a manager noticing.</li>
-          <li data-idx="5"><b>A full reportee record, on demand.</b> One click surfaces a report's rolling-month attendance, average work duration and the system's own notes, lateness, leave, or someone consistently overworking, in one glance.</li>
+          <li data-idx="1">
+            <b>Approvals, with context.</b>
+            <span class="td-impact-beat"><i>Problem:</i> a bare "Approve / Reject" forces a manager to go find the context themselves before deciding.</span>
+            <span class="td-impact-beat"><i>Decision:</i> show when the request was applied for, next to the action.</span>
+            <span class="td-impact-beat"><i>Benefit:</i> no manager approves blind, and no request gets left pending while someone hunts for context.</span>
+          </li>
+          <li data-idx="2">
+            <b>Who still needs a nudge.</b>
+            <span class="td-impact-beat"><i>Problem:</i> "who hasn't logged in yet" meant reading every row of a roster by hand.</span>
+            <span class="td-impact-beat"><i>Decision:</i> turn it into a filtered list the system maintains, not a manual cross-check.</span>
+            <span class="td-impact-beat"><i>Benefit:</i> a manager sees the gap, not the roster they'd have to build it from.</span>
+          </li>
+          <li data-idx="3">
+            <b>Exceptions visible at a glance.</b>
+            <span class="td-impact-beat"><i>Problem:</i> absences and anomalies lived in a separate report, pulled only when someone remembered to.</span>
+            <span class="td-impact-beat"><i>Decision:</i> put exceptions in the same view as everyone who's present, not a side report.</span>
+            <span class="td-impact-beat"><i>Benefit:</i> the thing that needs a decision is never one click removed from the thing that doesn't.</span>
+          </li>
+          <li data-idx="4">
+            <b>Patterns the manager didn't have to look for.</b>
+            <span class="td-impact-beat"><i>Problem:</i> someone overdue for time off, or repeatedly late, only surfaced if a manager happened to notice the trend themselves.</span>
+            <span class="td-impact-beat"><i>Decision:</i> detect the pattern in the data and surface it automatically.</span>
+            <span class="td-impact-beat"><i>Benefit:</i> the system notices what used to depend on a manager's memory.</span>
+          </li>
+          <li data-idx="5">
+            <b>A full reportee record, on demand.</b>
+            <span class="td-impact-beat"><i>Problem:</i> a deeper look at one person's record meant leaving the dashboard for a separate screen.</span>
+            <span class="td-impact-beat"><i>Decision:</i> surface rolling-month attendance, average work duration and system notes in one click, without navigating away.</span>
+            <span class="td-impact-beat"><i>Benefit:</i> lateness, leave, or overwork shows up in one glance instead of a multi-screen lookup.</span>
+          </li>
         </ol>
       </figure>
       <p class="td-sub-label">Across all three roles</p>
@@ -211,33 +271,14 @@ const IMG = "/images/work/time-management";
       </div>
     </section>
 
-    <!-- 07 — Where the obvious answer breaks down -->
-    <section class="td-section" data-reveal>
-      <SectionLabel icon="judgment">06 &middot; Where the obvious answer breaks down</SectionLabel>
-      <h2>The dashboard only matters when something's actually wrong.</h2>
-      <p class="td-lead">
-        A clean dashboard for a clean day isn't the hard part. The reason items 3 and 4 above, exceptions and overdue patterns, got built as system-detected signals rather than a static table is that exceptions are the entire point of a manager opening this screen. A manager who only sees people who are fine hasn't been told anything they needed to know.
-      </p>
-      <ContentNeeded note="The brief asks for specific edge-case walkthroughs (missed punches, policy conflicts, approval dependencies, leave-balance scenarios). The two concrete, evidence-backed examples are the exception-surfacing and pattern-detection behavior already documented in Section 05 above (items 3 and 4). I don't have specific screens, copy or flow diagrams for the other named edge cases, so I'm not fabricating them here. If you can point me to the actual exception-state designs, this section should expand to walk through two or three of them in the same before-decision-after structure as Section 03." />
-    </section>
-
-    <!-- 08 — Off the desktop -->
-    <section class="td-section" data-reveal>
-      <SectionLabel icon="film">07 &middot; Off the desktop</SectionLabel>
-      <h2>A field employee doesn't clock in from a desk.</h2>
-      <p class="td-lead">
-        This product reaches frontline and field employees across 120+ countries, most of whom are on mobile, not desktop, for day-to-day attendance and leave actions. The dashboards shown above are the desktop views; the same information architecture carries to mobile, but this case study doesn't yet have a mobile screenshot to show that directly.
-      </p>
-      <ContentNeeded note="No mobile-specific screenshot or recording is currently in this project's asset set, only the one line already in the live case study confirming desktop and mobile usage. If you have mobile screens for Time Management, this section should show the same employee/manager flows on a phone viewport side by side with the desktop version, not just assert that they exist." />
-    </section>
-
-    <!-- 09 — What actually moved -->
+    <!-- 06 — What actually moved -->
     <section class="td-section td-section--wide" data-reveal>
-      <SectionLabel icon="validated">08 &middot; What actually moved</SectionLabel>
+      <SectionLabel icon="validated">06 &middot; What actually moved</SectionLabel>
       <h2>Taken to clients before rollout, not just shipped and assumed.</h2>
       <p class="td-lead">
         Delivered over roughly a year, with a staff designer and myself hands-on. Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, collecting reactions in the room rather than waiting for adoption data to tell the story later.
       </p>
+      <p class="td-sub-label" style="margin-top: 0;">Third-party rating</p>
       <div class="td-stat-card">
         <div class="td-stat-head">
           <span class="td-stat-icon" aria-hidden="true">G</span>
@@ -260,6 +301,7 @@ const IMG = "/images/work/time-management";
         </div>
         <p class="td-stat-note">Flat at 2.9 for two years, then up every year this redesign has been live, alongside other platform investment, not solely because of it. 2026 figure: Gartner Critical Capabilities for HCM Suites, Aug 2026.</p>
       </div>
+      <p class="td-sub-label">Client feedback</p>
       <blockquote class="td-quote">
         "Now everything's in one place, and we look forward to enabling this."
         <cite>Manufacturing client, Philippines &middot; post-release review</cite>
@@ -271,10 +313,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 10 — Closing reflection -->
     <section class="td-section" data-reveal>
-      <SectionLabel icon="judgment">09 &middot; What I'd lock in earlier</SectionLabel>
+      <SectionLabel icon="judgment">07 &middot; What I'd lock in earlier</SectionLabel>
       <h2>The real transformation wasn't the screens. It was agreeing on the data model before anyone drew one.</h2>
       <p class="td-lead">
-        The three-column layout took weeks to let go of, not because the data was unclear, but because flexibility on paper is seductive even after the data hierarchy has already answered the question. The clients who saw the roadshow prototype gave us our best validation of the entire project, and it arrived too late to change anything beyond a backlog ticket, because the screens were already close to final by then.
+        Section 03 named the column decision as a data-hierarchy question underneath a layout question. That's true, and it's also the thing that took longest to act on. The three-column layout took weeks to let go of, not because the data was unclear, but because flexibility on paper stays seductive even after the hierarchy has already answered the question. The clients who saw the roadshow prototype gave us our best validation of the entire project, and it arrived too late to change anything beyond a backlog ticket, because the screens were already close to final by then.
       </p>
       <ul class="td-point-list">
         <li><b>Commit to the data model earlier.</b> The structural answer was available before the three-column exploration started; we spent time proving it anyway.</li>
@@ -328,6 +370,10 @@ const IMG = "/images/work/time-management";
     font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
     font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.05; color: var(--color-ink);
     max-width: 44rem; margin: 0 0 1.5rem;
+  }
+  .td-hero-dek {
+    font-family: var(--font-display); font-weight: 500; font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 1.5rem;
   }
   .td-hero-lede { font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 2rem; }
   .td-hero-meta {
@@ -401,6 +447,19 @@ const IMG = "/images/work/time-management";
   .td-role-q { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
   .td-role-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
 
+  /* Configuration boundary diagram: two plain columns, no card chrome
+     beyond a top rule, so it reads as a framework rather than another
+     bordered-pill grid competing with the role grid above it. The right
+     column gets a quiet accent border to mark it as the fixed side. */
+  .td-boundary { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 1.25rem 0 2rem; max-width: var(--measure-head); }
+  @media (min-width: 700px) { .td-boundary { grid-template-columns: repeat(2, 1fr); } }
+  .td-boundary-col { padding-top: 1rem; border-top: 2px solid var(--color-border); }
+  .td-boundary-col--fixed { border-top-color: #e8604a; }
+  .td-boundary-k { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.4rem; }
+  .td-boundary-sub { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-3); margin: 0 0 1rem; }
+  .td-boundary .td-point-list { gap: 0.6rem; margin-bottom: 0; }
+  .td-boundary .td-point-list li { font-size: 0.9375rem; }
+
   .td-decisions { display: flex; flex-direction: column; gap: 2rem; margin: 1.75rem 0; }
   .td-decision-tag { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
   .td-decision-body { font-size: 1rem !important; color: var(--color-ink) !important; }
@@ -411,6 +470,9 @@ const IMG = "/images/work/time-management";
   .td-pattern-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.75rem; }
   @media (min-width: 760px) { .td-pattern-grid { grid-template-columns: repeat(2, 1fr); } }
   .td-pattern-grid figure { margin: 0; }
+  .td-pattern-diff { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--color-border); max-width: var(--measure-head); }
+  @media (min-width: 700px) { .td-pattern-diff { grid-template-columns: repeat(2, 1fr); } }
+  .td-pattern-diff p:not(.td-sub-label) { font-size: 0.9375rem; margin: 0; }
 
   /* 05 — Centrepiece: full-bleed hotspot + legend, same interaction model
      as the live page's impact figure, independent markup so this page has
@@ -430,11 +492,13 @@ const IMG = "/images/work/time-management";
   .td-impact-dot span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: #fdfdfb; pointer-events: none; }
   .td-impact-dot:hover, .td-impact-dot:focus-visible, .td-impact-dot.is-active { transform: scale(1.18); background: #e8604a; box-shadow: 0 2px 10px rgba(232,96,74,0.5); }
   .td-impact-legend { margin: 0; padding: 0; list-style: none; counter-reset: impact; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; max-width: none !important; }
-  .td-impact-legend li { counter-increment: impact; position: relative; padding: 0.4rem 0 0.4rem 2rem; font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); border-radius: 0.75rem; cursor: pointer; transition: background-color 220ms ease; }
+  .td-impact-legend li { counter-increment: impact; position: relative; padding: 0.4rem 0.6rem 0.75rem 2rem; font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); border-radius: 0.75rem; cursor: pointer; transition: background-color 220ms ease; display: flex; flex-direction: column; gap: 0.3rem; }
   .td-impact-legend li::before { content: counter(impact); position: absolute; left: 0; top: 0.45rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: transparent; border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent); color: var(--color-ink-3); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
   .td-impact-legend li:hover, .td-impact-legend li.is-active { background: color-mix(in srgb, var(--color-ink) 5%, transparent); }
   .td-impact-legend li:hover::before, .td-impact-legend li.is-active::before { background: #e8604a; border-color: #e8604a; color: #fdfdfb; }
   .td-impact-legend b { color: var(--color-ink); font-weight: 600; }
+  .td-impact-beat { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-3); }
+  .td-impact-beat i { font-style: normal; color: var(--color-ink-2); font-weight: 600; }
 
   .td-craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
   @media (max-width: 760px) { .td-craft-grid { grid-template-columns: 1fr; } }
