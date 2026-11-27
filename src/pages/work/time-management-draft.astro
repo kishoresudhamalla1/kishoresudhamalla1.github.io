@@ -10,11 +10,15 @@
  * in time-management.astro (team, timeline, Gartner trend with its
  * non-causal caveat, roadshow cities and client quotes, the two shipped
  * layout decisions), plus the pattern-reuse assets showing Journeys sharing
- * the same two-panel structure. Iteration 2 (this pass) removed the two
- * sections that had no supporting evidence (edge-case screens beyond what
- * the manager dashboard already shows, and a mobile screenshot) rather than
- * leaving a visible <ContentNeeded> marker on the page - those gaps are
- * named instead in the implementation report, not shown to visitors.
+ * the same two-panel structure. Iteration 2 removed the two sections that
+ * had no supporting evidence (edge-case screens beyond what the manager
+ * dashboard already shows, and a mobile screenshot) rather than leaving a
+ * visible <ContentNeeded> marker on the page - those gaps are named in the
+ * implementation report instead, not shown to visitors. Iteration 4 (this
+ * pass) rewrote the prose to editorial length (1-3 sentence paragraphs, one
+ * idea per section) and restored the SEA/MENA roadshow as its own visual
+ * section with Live's real photos and quotes, which the first three passes
+ * had only ever referenced in a single sentence.
  */
 import Base from "../../layouts/Base.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
@@ -40,7 +44,7 @@ const IMG = "/images/work/time-management";
       </video>
     </div>
     <p class="td-hero-lede">
-      Time, attendance and payroll-adjacent data, where no two customers configure it the same way. A screen is where that shows up. The system is where it actually gets solved, and that's what this case study is about: the decisions that kept this one from collapsing under its own flexibility.
+      A screen is where complexity shows up. The system is where it gets solved. This is about the decisions that kept one from collapsing under its own flexibility.
     </p>
     <div class="td-hero-meta">
       <div><p class="td-hero-meta-k">Role</p><p class="td-hero-meta-v">Senior Manager, UX</p></div>
@@ -54,12 +58,9 @@ const IMG = "/images/work/time-management";
     <!-- 02 — The weight of eight years -->
     <section class="td-section" data-reveal>
       <SectionLabel icon="context">01 &middot; The weight of eight years</SectionLabel>
-      <h2>A module that had never said no to a feature request.</h2>
+      <h2>Eight years of complexity. One system to rethink.</h2>
       <p class="td-lead">
-        Time Management had gone eight years without a dedicated redesign. Not neglect: the opposite. Every one of those years added a compliance rule, a shift structure, an approval chain some customer needed. None of it was wrong on its own. Stacked together, it became a module that was powerful and almost unreadable at the same time.
-      </p>
-      <p>
-        Attendance, leave and payroll aren't three separate concerns here, they're upstream and downstream of each other. A missed clock-in isn't just a missed clock-in: it's a gap that reaches a payroll run if nobody catches it first. The module had the data to catch it. It had no layer that told anyone it needed catching.
+        Eight years of reasonable feature requests built a module that was powerful and nearly unreadable. A missed clock-in here becomes a payroll problem if nobody catches it. The system had the data. It had no layer that said so.
       </p>
       <div class="td-compare">
         <figure>
@@ -76,13 +77,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 03 — One system, three different jobs -->
     <section class="td-section" data-reveal>
-      <SectionLabel icon="systems">02 &middot; One system, three different jobs</SectionLabel>
-      <h2>The employee, the manager and the HRBP were never looking for the same thing.</h2>
+      <SectionLabel icon="systems">02 &middot; Three roles, three different needs</SectionLabel>
+      <h2>Three roles. Three different needs.</h2>
       <p class="td-lead">
-        Three roles touch this module every day, and none of them need the same screen. An employee wants to know where their own leave and attendance stand. A manager needs to know which of their reports needs a decision right now. An HRBP needs the pattern across an entire org, not any one person's record.
-      </p>
-      <p>
-        Before this project, the module answered all three with variations of the same transactional screens. Nobody had a dashboard built around what their role actually had to decide, which meant everybody was doing the same manual synthesis in their head, just with a different scope.
+        An employee wants to know where they stand. A manager wants to know who needs a decision today. An HRBP wants the pattern across the org. Before this, all three got variations of the same transactional screens.
       </p>
       <div class="td-roles">
         <div class="td-role">
@@ -101,7 +99,7 @@ const IMG = "/images/work/time-management";
           <p class="td-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
         </div>
       </div>
-      <p class="td-note">All three sit on one underlying Time Management data foundation, employee records, attendance events and leave balances, just opened into a different decision context per role rather than three separate systems. These are role-based decision contexts observed in the product and in client conversations, not a formal persona study with demographics attached. The research behind them is named below: three enterprise clients and a competitor scan, not survey data.</p>
+      <p class="td-note">One data foundation, three decision contexts, not three systems. These are role-based patterns observed in the product and in client conversations, not a formal persona study.</p>
       <p class="td-sub-label">What research said</p>
       <ul class="td-point-list">
         <li><b>Primary research:</b> three Indian enterprise clients, across manufacturing, e-grocery and food retail.</li>
@@ -115,10 +113,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 04 — What we chose not to make configurable -->
     <section class="td-section" data-reveal>
-      <SectionLabel icon="craft">03 &middot; What we chose not to make configurable</SectionLabel>
-      <h2>A platform this flexible needed a few decisions that weren't up for negotiation.</h2>
+      <SectionLabel icon="craft">03 &middot; Flexibility where it matters</SectionLabel>
+      <h2>Flexibility where it matters. Consistency where it counts.</h2>
       <p class="td-lead">
-        Every customer configures their own compliance rules, shift structures and approval chains. That flexibility is the product. But flexibility at the data layer doesn't mean flexibility at the layout layer, and conflating the two was part of what made the old module feel bespoke-built for nobody in particular.
+        Every customer configures their own compliance rules, shift structures and approval chains. That's the product. But flexibility at the data layer doesn't have to mean flexibility at the layout layer.
       </p>
       <p class="td-sub-label">The configuration boundary</p>
       <div class="td-boundary">
@@ -142,12 +140,12 @@ const IMG = "/images/work/time-management";
         </div>
       </div>
       <p>
-        The rule underneath this split: a customer's business logic changes what data they see. It shouldn't change where they have to look for it. Conflating those two is what let a module with eight years of legitimate configuration also end up feeling inconsistent screen to screen. The column decision below is one concrete instance of the right-hand side holding firm.
+        A customer's business logic changes what data they see. It shouldn't change where they have to look for it. The column decision below is one place that rule held firm.
       </p>
       <div class="td-decisions">
         <div class="td-decision">
           <p class="td-decision-tag">Decision 1 &middot; Columns</p>
-          <p class="td-decision-body">A dashboard needed primary time data plus context, schedule, team comparison, exceptions, without splitting a manager's attention across the screen. Underneath the column count was really a data-hierarchy question: what does a manager need first, and what can wait for a second look.</p>
+          <p class="td-decision-body">A dashboard needed primary time data plus context, without splitting a manager's attention. The column count was really a data-hierarchy question: what does a manager need first.</p>
           <ul class="td-point-list td-point-list--tight">
             <li><b>Considered:</b> a 3-column layout, one column per concern. Flexible on paper, but it meant scanning three places to answer one question.</li>
             <li><b>Shipped:</b> 2 columns, one primary view and one context panel. Less on screen at once, with a clear order of what to look at first.</li>
@@ -171,10 +169,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 05 — One pattern, reused everywhere -->
     <section class="td-section td-section--wide" data-reveal>
-      <SectionLabel icon="validated">04 &middot; One pattern, reused everywhere</SectionLabel>
-      <h2>The layout decision outlived the module it was built for.</h2>
+      <SectionLabel icon="validated">04 &middot; A pattern that travelled</SectionLabel>
+      <h2>A pattern that travelled beyond Time Management.</h2>
       <p class="td-lead">
-        This was also the platform's first ground-up revamp, a pivot from building to listening, so the layout study was never scoped to Time Management alone. It was run to settle a pattern every module could reuse. The 2-column structure, a reportee roster on one side and a context panel on the other, is the same structure Journeys later shipped with, for a manager view that has nothing to do with time or attendance.
+        This wasn't scoped to Time Management alone. It was built as a pattern any module could reuse: a reportee roster on one side, context on the other. Journeys later shipped the same structure for an unrelated manager view.
       </p>
       <div class="td-pattern-grid">
         <figure>
@@ -196,26 +194,25 @@ const IMG = "/images/work/time-management";
           <figcaption>Journeys &middot; Reportee Journey Status</figcaption>
         </figure>
       </div>
-      <p class="td-note">Measured against the actual screens: the roster column sits at roughly the same fraction of the frame in both, around a fifth to a quarter of the width, which is what "the same structure" means here, not just a visual resemblance.</p>
+      <p class="td-note">The roster column sits at the same fraction of the frame in both, measured against the real screens, not just a visual resemblance.</p>
       <div class="td-pattern-diff">
         <div>
           <p class="td-sub-label" style="margin-top: 0;">What stayed the same</p>
-          <p>Roster on the left, one row per reportee. A context panel on the right that answers "what does this person need from me." The order a manager reads the screen in, left to right, roster to decision.</p>
+          <p>Roster on the left, one row per reportee. A context panel on the right, answering what this person needs.</p>
         </div>
         <div>
           <p class="td-sub-label" style="margin-top: 0;">What changed between modules</p>
-          <p>Only the content inside the right panel. Time Management fills it with attendance, leave and overtime. Journeys fills the same slot with assignment and progress status. The structure didn't need to know which module was using it.</p>
+          <p>Only the content inside the right panel: attendance and leave here, assignment and progress in Journeys.</p>
         </div>
       </div>
-      <p class="td-note">That's the actual test of a reusable pattern: whether a second team, solving an unrelated problem, could put their content inside it without redesigning the frame.</p>
     </section>
 
     <!-- 06 — The decisions people make every day (centrepiece) -->
     <section class="td-section td-section--wide" data-reveal>
-      <SectionLabel icon="impact">05 &middot; The decisions people make every day</SectionLabel>
-      <h2>Designed around what a manager has to decide, not what the system has to display.</h2>
+      <SectionLabel icon="impact">05 &middot; From overload to action</SectionLabel>
+      <h2>From information overload to actionable insights.</h2>
       <p class="td-lead">
-        Before this, a manager's view of their team's time wasn't a dashboard. It was a report they built by hand: pull attendance, cross-reference leave, scan rows for anything that needed attention. The redesign puts that synthesis on the screen instead of on the manager, system-detected rather than manager-derived. A clean dashboard for a clean day was never the hard part. Items 3 and 4 below, exceptions and overdue patterns, are system-detected rather than a static table because exceptions are the entire reason a manager opens this screen. One who only sees people who are fine hasn't been told anything they needed to know.
+        Before this, a manager's view of their team was a report they built by hand. The redesign puts that synthesis on the screen instead, system-detected rather than manager-derived.
       </p>
       <figure class="td-impact" data-td-impact>
         <div class="td-impact-img">
@@ -288,13 +285,40 @@ const IMG = "/images/work/time-management";
       </div>
     </section>
 
-    <!-- 06 — What actually moved -->
+    <!-- 06 — Taking the experience to the market (restored from Live) -->
     <section class="td-section td-section--wide" data-reveal>
-      <SectionLabel icon="validated">06 &middot; What actually moved</SectionLabel>
-      <h2>Taken to clients before rollout, not just shipped and assumed.</h2>
+      <SectionLabel icon="validated">06 &middot; Taking it to the market</SectionLabel>
+      <h2>Taking the experience to the market.</h2>
       <p class="td-lead">
-        Delivered over roughly a year, with a staff designer and myself hands-on. Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, trading it for reactions in the room instead of waiting months for adoption data to say the same thing after the fact. That's the role it played here: a validation step before rollout, not a marketing tour after it.
+        Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, trading assumptions for reactions in the room.
       </p>
+      <div class="td-roadshow-locations">
+        <span>Singapore</span><span>Philippines</span><span>Indonesia</span><span>Dubai, UAE</span>
+      </div>
+      <div class="td-roadshow-grid">
+        <figure class="td-roadshow-hero">
+          <img src={`${IMG}/roadshow/session-studio-tiered.webp`} alt="Presenting the redesigned time dashboard to a client team in a tiered studio space" loading="lazy" style="object-position: 68% center;" />
+        </figure>
+        <figure>
+          <img src={`${IMG}/roadshow/session-boardroom-dashboard.webp`} alt="Walking a client team through the manager dashboard in a boardroom" loading="lazy" />
+        </figure>
+        <figure>
+          <img src={`${IMG}/roadshow/busy-bees-team.webp`} alt="The team at Busy Bees International after a roadshow session" loading="lazy" />
+        </figure>
+        <figure>
+          <img src={`${IMG}/roadshow/toyota-team.webp`} alt="The team with client stakeholders at Toyota" loading="lazy" />
+        </figure>
+      </div>
+      <blockquote class="td-quote">
+        "Time dashboard with only leave data, what would it look like?"
+        <cite>Education client, Singapore &middot; roadshow session</cite>
+      </blockquote>
+    </section>
+
+    <!-- 07 — What changed -->
+    <section class="td-section td-section--wide" data-reveal>
+      <SectionLabel icon="validated">07 &middot; What changed</SectionLabel>
+      <h2>What changed.</h2>
       <p class="td-sub-label" style="margin-top: 0;">Product releases</p>
       <p>Time Management mobile and Timesheets web have shipped from this redesign, with the design targeted at the US market.</p>
       <p class="td-sub-label">Third-party rating</p>
@@ -333,10 +357,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 10 — Closing reflection -->
     <section class="td-section" data-reveal>
-      <SectionLabel icon="judgment">07 &middot; What I'd lock in earlier</SectionLabel>
+      <SectionLabel icon="judgment">08 &middot; What I learned</SectionLabel>
       <h2>The hardest decisions should happen before the first screen is drawn.</h2>
       <p class="td-lead">
-        Section 03 named the column decision as a data-hierarchy question underneath a layout question: what does a manager need first, what can wait. That answer was available before a single screen existed. We drew the three-column layout anyway, and spent weeks proving in pixels what the hierarchy had already settled on paper. The roadshow told the same story from the other direction: the clients who saw that prototype gave us the best validation of the entire project, and it arrived after the screens were already close to final, so the feedback went into a backlog ticket instead of the architecture. Both mistakes have the same shape. We let the screen answer a question the system should have answered first.
+        The column decision was a data-hierarchy question: what does a manager need first. That answer existed before a single screen did, yet we drew three columns anyway and spent weeks proving in pixels what was already settled on paper. The roadshow repeated the lesson from the other side: the best validation of the project arrived after the screens were already final, so it went into a backlog ticket instead of the architecture.
       </p>
       <ul class="td-point-list">
         <li><b>Commit to the data model earlier.</b> The structural answer was available before the three-column exploration started; we spent time proving it anyway.</li>
@@ -544,6 +568,21 @@ const IMG = "/images/work/time-management";
   @media (max-width: 760px) { .td-craft-grid { grid-template-columns: 1fr; } }
   .td-craft-grid figure { margin: 0; }
   .td-craft-grid video { aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+
+  /* 06 — Roadshow: a visual moment, not a long paragraph. A plain location
+     strip, then real photos from the actual trip, carrying the story
+     instead of prose explaining it. */
+  .td-roadshow-locations { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+  .td-roadshow-locations span {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em;
+    padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2);
+  }
+  .td-roadshow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 0 0 1.75rem; }
+  @media (min-width: 700px) { .td-roadshow-grid { grid-template-columns: repeat(4, 1fr); } }
+  .td-roadshow-grid figure { margin: 0; border-radius: 0.875rem; overflow: hidden; aspect-ratio: 3 / 4; }
+  .td-roadshow-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .td-roadshow-hero { grid-column: span 2; aspect-ratio: 3 / 2 !important; }
+  @media (max-width: 699px) { .td-roadshow-hero { grid-column: span 2; } }
 
   /* 08 — Impact: same stat-bar treatment as the live page, independent
      markup, no shared class names between the two files. */
