@@ -1,0 +1,461 @@
+---
+/**
+ * DRAFT — editorial rewrite of the Time Management case study, built
+ * alongside time-management.astro (the published version) rather than in
+ * place of it, per the 2026-11-27 request for a Live/Draft comparison.
+ * Not in main nav or the homepage work grid; reachable only via direct URL
+ * and the LiveDraftSwitch at the top of both pages.
+ *
+ * Every fact, figure and quote here is the same verified material already
+ * in time-management.astro (team, timeline, Gartner trend with its
+ * non-causal caveat, roadshow cities and client quotes, the two shipped
+ * layout decisions). Nothing new was invented to fill the brief's 10-section
+ * structure; where the brief asks for something this project has no
+ * evidence for (persona demographics, specific edge-case screens beyond
+ * what the manager dashboard already surfaces, a mobile screenshot), that
+ * gap is flagged with <ContentNeeded> instead of being filled with a
+ * plausible-sounding guess. See the implementation report for the full list.
+ */
+import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import ContentNeeded from "../../components/ContentNeeded.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+
+const IMG = "/images/work/time-management";
+---
+
+<Base title="Redesigning Global Time Management (Draft) | Kishore Sudhamalla" description="Draft rewrite: an eight-year-old enterprise time management experience, rebuilt around what each role actually needs to decide.">
+  <div class="container-pg r-version-row">
+    <LiveDraftSwitch active="draft" liveHref="/work/time-management" draftHref="/work/time-management-draft" />
+  </div>
+
+  <!-- 01 — Opening -->
+  <section class="container-pg td-hero" data-reveal>
+    <p class="td-hero-eyebrow">Case study &middot; Darwinbox &middot; Time Management</p>
+    <h1 class="td-hero-title">Eight years of enterprise complexity. One screen had to hold all of it.</h1>
+    <p class="td-hero-lede">
+      Time, attendance and payroll-adjacent data, for a platform running in 120+ countries, where no two customers configure it the same way. This is the system behind that screen, and the decisions that kept it from collapsing under its own flexibility.
+    </p>
+    <div class="td-hero-meta">
+      <div><p class="td-hero-meta-k">Role</p><p class="td-hero-meta-v">Senior Manager, UX</p></div>
+      <div><p class="td-hero-meta-k">Team</p><p class="td-hero-meta-v">2 designers &middot; 2 PMs &middot; 2 frontend devs</p></div>
+      <div><p class="td-hero-meta-k">Timeline</p><p class="td-hero-meta-v">2023, through Q3 2024</p></div>
+      <div><p class="td-hero-meta-k">Scale</p><p class="td-hero-meta-v">Darwinbox HCM &middot; 120+ countries</p></div>
+    </div>
+    <div class="td-hero-frame">
+      <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-manager-dashboard-poster.jpg`}>
+        <source src={`${IMG}/tm-manager-dashboard.webm`} type="video/webm" />
+        <source src={`${IMG}/tm-manager-dashboard.mp4`} type="video/mp4" />
+      </video>
+    </div>
+  </section>
+
+  <article class="container-pg td-case">
+    <!-- 02 — The weight of eight years -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="context">01 &middot; The weight of eight years</SectionLabel>
+      <h2>A module that had never said no to a feature request.</h2>
+      <p class="td-lead">
+        Time Management had gone eight years without a dedicated redesign. Not neglect: the opposite. Every one of those years added a compliance rule, a shift structure, an approval chain some customer needed. None of it was wrong on its own. Stacked together, it became a module that was powerful and almost unreadable at the same time.
+      </p>
+      <p>
+        Attendance, leave and payroll aren't three separate concerns here, they're upstream and downstream of each other. A missed clock-in isn't just a missed clock-in: it's a gap that reaches a payroll run if nobody catches it first. The module had the data to catch it. It had no layer that told anyone it needed catching.
+      </p>
+      <div class="td-compare">
+        <figure>
+          <div class="td-media-frame"><img src={`${IMG}/before/old-attendance.webp`} alt="Attendance module before the redesign: a transactional table with no synthesis above it" loading="lazy" /></div>
+          <figcaption>Attendance, before. Every row is correct. Nothing tells you which one needs you.</figcaption>
+        </figure>
+        <figure>
+          <div class="td-media-frame"><img src={`${IMG}/before/old-roster.webp`} alt="Roster view before the redesign, carrying the same density problem" loading="lazy" /></div>
+          <figcaption>The roster view, same problem. Density was never the issue. The missing layer above it was.</figcaption>
+        </figure>
+      </div>
+      <p class="td-note">120+ countries, 8 years since the last ground-up redesign, no central view of time data for any of the three roles who depend on it daily.</p>
+    </section>
+
+    <!-- 03 — One system, three different jobs -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="systems">02 &middot; One system, three different jobs</SectionLabel>
+      <h2>The employee, the manager and the HRBP were never looking for the same thing.</h2>
+      <p class="td-lead">
+        Three roles touch this module every day, and none of them need the same screen. An employee wants to know where their own leave and attendance stand. A manager needs to know which of their reports needs a decision right now. An HRBP needs the pattern across an entire org, not any one person's record.
+      </p>
+      <p>
+        Before this project, the module answered all three with variations of the same transactional screens. Nobody had a dashboard built around what their role actually had to decide, which meant everybody was doing the same manual synthesis in their head, just with a different scope.
+      </p>
+      <div class="td-roles">
+        <div class="td-role">
+          <p class="td-role-n">Employee</p>
+          <p class="td-role-q">Where do I stand?</p>
+          <p class="td-role-v">My own leave balance, attendance record and pending requests, in one place instead of per-task screens.</p>
+        </div>
+        <div class="td-role">
+          <p class="td-role-n">Manager</p>
+          <p class="td-role-q">Who needs me today?</p>
+          <p class="td-role-v">Exceptions and approvals for their reports, surfaced rather than re-derived from a roster by hand.</p>
+        </div>
+        <div class="td-role">
+          <p class="td-role-n">HRBP</p>
+          <p class="td-role-q">What's true across the org?</p>
+          <p class="td-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
+        </div>
+      </div>
+      <ContentNeeded note="This project had no dedicated persona research deliverable with demographics or interview counts per role, only the three Indian enterprise clients and four competitor products referenced below. If a formal persona artifact exists, it would strengthen this section; I'm not inventing one here." />
+      <p class="td-sub-label">What research said</p>
+      <ul class="td-point-list">
+        <li><b>Primary research:</b> three Indian enterprise clients, across manufacturing, e-grocery and food retail.</li>
+        <li><b>Secondary analysis:</b> Kronos, Workday, BambooHR and ZingHR.</li>
+      </ul>
+      <blockquote>
+        "If I had a magic wand to change one thing about the Time module, I'd add dashboards for employees and managers."
+        <cite>Enterprise manager, primary research</cite>
+      </blockquote>
+    </section>
+
+    <!-- 04 — What we chose not to make configurable -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="craft">03 &middot; What we chose not to make configurable</SectionLabel>
+      <h2>A platform this flexible needed a few decisions that weren't up for negotiation.</h2>
+      <p class="td-lead">
+        Every customer configures their own compliance rules, shift structures and approval chains. That flexibility is the product. But flexibility at the data layer doesn't mean flexibility at the layout layer, and conflating the two was part of what made the old module feel bespoke-built for nobody in particular.
+      </p>
+      <div class="td-decisions">
+        <div class="td-decision">
+          <p class="td-decision-tag">Decision 1 &middot; Columns</p>
+          <p class="td-decision-body">A dashboard needed primary time data plus context, schedule, team comparison, exceptions, without splitting a manager's attention across the screen.</p>
+          <ul class="td-point-list td-point-list--tight">
+            <li><b>Considered:</b> a 3-column layout, one column per concern. Flexible on paper, but it meant scanning three places to answer one question.</li>
+            <li><b>Shipped:</b> 2 columns, one primary view and one context panel. Less on screen at once, with a clear order of what to look at first.</li>
+          </ul>
+          <div class="td-decision-visual">
+            <figure><div class="td-media-frame"><img src={`${IMG}/image-1783857502682.png`} alt="3-column dashboard layout, exploration pulled from global layout research" loading="lazy" /></div><figcaption>Considered: 3 columns</figcaption></figure>
+            <figure><div class="td-media-frame"><img src={`${IMG}/image-1783857498993.png`} alt="2-column dashboard layout, exploration pulled from global layout research" loading="lazy" /></div><figcaption>Shipped: 2 columns</figcaption></figure>
+          </div>
+        </div>
+        <div class="td-decision">
+          <p class="td-decision-tag">Decision 2 &middot; One framework, three roles</p>
+          <p class="td-decision-body">Employees, managers and HRBPs each needed a different view of the same time data, not three different products.</p>
+          <ul class="td-point-list td-point-list--tight">
+            <li><b>Before:</b> separate, inconsistent screens per role.</li>
+            <li><b>Shipped:</b> one dashboard framework, configured per role and permission set. More expensive upfront than shipping one role first, but left one information model to maintain instead of three.</li>
+            <li><b>Result:</b> all three dashboards shipped from the same framework, with zero module switching.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — One pattern, reused everywhere -->
+    <section class="td-section td-section--wide" data-reveal>
+      <SectionLabel icon="validated">04 &middot; One pattern, reused everywhere</SectionLabel>
+      <h2>The layout decision outlived the module it was built for.</h2>
+      <p class="td-lead">
+        This was also the platform's first ground-up revamp, a pivot from building to listening, so the layout study was never scoped to Time Management alone. It was run to settle a pattern every module could reuse. The 2-column structure, one workspace plus one context panel, is now the standard for manager views elsewhere on the platform.
+      </p>
+      <div class="td-pattern-grid">
+        <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/time-management-pattern.webp`} alt="Time Management manager view: reportee roster on the left, a summary of present days, leaves and overtime plus insights on the right" loading="lazy" /></div><figcaption>Time Management &middot; Reportee Analysis</figcaption></figure>
+        <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/journeys-pattern.webp`} alt="Journeys manager view reusing the same two-panel structure: reportee roster on the left, ongoing and assignable journeys on the right" loading="lazy" /></div><figcaption>Journeys &middot; Reportee Journey Status</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 06 — The decisions people make every day (centrepiece) -->
+    <section class="td-section td-section--wide" data-reveal>
+      <SectionLabel icon="impact">05 &middot; The decisions people make every day</SectionLabel>
+      <h2>Designed around what a manager has to decide, not what the system has to display.</h2>
+      <p class="td-lead">
+        Before this, a manager's view of their team's time wasn't a dashboard. It was a report they built by hand: pull attendance, cross-reference leave, scan rows for anything that needed attention. The redesign puts that synthesis on the screen instead of on the manager, system-detected rather than manager-derived.
+      </p>
+      <figure class="td-impact" data-td-impact>
+        <div class="td-impact-img">
+          <img src={`${IMG}/tm-manager-overview-full.webp`} alt="Manager Time Management overview: pending requests, today's logged-in status, team attendance chart, upcoming time off, team insights, my team vs org, and reportee analysis" loading="lazy" />
+          <button type="button" class="td-impact-dot" data-idx="1" style="--x: 45%; --y: 13%;" aria-label="Approvals, with context"><span>1</span></button>
+          <button type="button" class="td-impact-dot" data-idx="2" style="--x: 92%; --y: 12%;" aria-label="Who still needs a nudge"><span>2</span></button>
+          <button type="button" class="td-impact-dot" data-idx="3" style="--x: 45%; --y: 32%;" aria-label="Exceptions visible at a glance"><span>3</span></button>
+          <button type="button" class="td-impact-dot" data-idx="4" style="--x: 86%; --y: 40%;" aria-label="Patterns the manager didn't have to look for"><span>4</span></button>
+          <button type="button" class="td-impact-dot" data-idx="5" style="--x: 44%; --y: 78%;" aria-label="A full reportee record, on demand"><span>5</span></button>
+        </div>
+        <ol class="td-impact-legend">
+          <li data-idx="1"><b>Approvals, with context.</b> Every leave request shows when it was applied for, so a manager isn't approving blind.</li>
+          <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not a manual cross-check against a roster.</li>
+          <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same view as everyone present. No separate report to pull.</li>
+          <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> Employees overdue for time off, or repeatedly clocking in late, surfaced automatically instead of depending on a manager noticing.</li>
+          <li data-idx="5"><b>A full reportee record, on demand.</b> One click surfaces a report's rolling-month attendance, average work duration and the system's own notes, lateness, leave, or someone consistently overworking, in one glance.</li>
+        </ol>
+      </figure>
+      <p class="td-sub-label">Across all three roles</p>
+      <div class="td-craft-grid">
+        <figure>
+          <div class="td-media-frame">
+            <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-employee-poster.jpg`}>
+              <source src={`${IMG}/tm-employee.webm`} type="video/webm" /><source src={`${IMG}/tm-employee.mp4`} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption>Employee: one view instead of per-task screens.</figcaption>
+        </figure>
+        <figure>
+          <div class="td-media-frame">
+            <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-manager-poster.jpg`}>
+              <source src={`${IMG}/tm-manager.webm`} type="video/webm" /><source src={`${IMG}/tm-manager.mp4`} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption>Manager: exceptions and team context surface automatically.</figcaption>
+        </figure>
+        <figure>
+          <div class="td-media-frame">
+            <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-hrbp-poster.jpg`}>
+              <source src={`${IMG}/tm-hrbp.webm`} type="video/webm" /><source src={`${IMG}/tm-hrbp.mp4`} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption>HRBP: org-level patterns, replacing a manually assembled report.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 07 — Where the obvious answer breaks down -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="judgment">06 &middot; Where the obvious answer breaks down</SectionLabel>
+      <h2>The dashboard only matters when something's actually wrong.</h2>
+      <p class="td-lead">
+        A clean dashboard for a clean day isn't the hard part. The reason items 3 and 4 above, exceptions and overdue patterns, got built as system-detected signals rather than a static table is that exceptions are the entire point of a manager opening this screen. A manager who only sees people who are fine hasn't been told anything they needed to know.
+      </p>
+      <ContentNeeded note="The brief asks for specific edge-case walkthroughs (missed punches, policy conflicts, approval dependencies, leave-balance scenarios). The two concrete, evidence-backed examples are the exception-surfacing and pattern-detection behavior already documented in Section 05 above (items 3 and 4). I don't have specific screens, copy or flow diagrams for the other named edge cases, so I'm not fabricating them here. If you can point me to the actual exception-state designs, this section should expand to walk through two or three of them in the same before-decision-after structure as Section 03." />
+    </section>
+
+    <!-- 08 — Off the desktop -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="film">07 &middot; Off the desktop</SectionLabel>
+      <h2>A field employee doesn't clock in from a desk.</h2>
+      <p class="td-lead">
+        This product reaches frontline and field employees across 120+ countries, most of whom are on mobile, not desktop, for day-to-day attendance and leave actions. The dashboards shown above are the desktop views; the same information architecture carries to mobile, but this case study doesn't yet have a mobile screenshot to show that directly.
+      </p>
+      <ContentNeeded note="No mobile-specific screenshot or recording is currently in this project's asset set, only the one line already in the live case study confirming desktop and mobile usage. If you have mobile screens for Time Management, this section should show the same employee/manager flows on a phone viewport side by side with the desktop version, not just assert that they exist." />
+    </section>
+
+    <!-- 09 — What actually moved -->
+    <section class="td-section td-section--wide" data-reveal>
+      <SectionLabel icon="validated">08 &middot; What actually moved</SectionLabel>
+      <h2>Taken to clients before rollout, not just shipped and assumed.</h2>
+      <p class="td-lead">
+        Delivered over roughly a year, with a staff designer and myself hands-on. Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, collecting reactions in the room rather than waiting for adoption data to tell the story later.
+      </p>
+      <div class="td-stat-card">
+        <div class="td-stat-head">
+          <span class="td-stat-icon" aria-hidden="true">G</span>
+          <div><p class="td-stat-brand">Gartner</p><p class="td-stat-l">Workforce Management score, out of 5</p></div>
+        </div>
+        <div class="td-stat-bars">
+          {[
+            { y: "2022", v: "2.9", pct: 58, after: false },
+            { y: "2023", v: "2.9", pct: 58, after: false },
+            { y: "2024", v: "3.2", pct: 64, after: true },
+            { y: "2025", v: "3.5", pct: 70, after: true },
+            { y: "2026", v: "3.7", pct: 74, after: true, current: true },
+          ].map((r) => (
+            <div class={`td-stat-bar-item${r.current ? " td-stat-bar-item--current" : ""}`}>
+              <span class="td-stat-bar-label">{r.y}</span>
+              <div class="td-stat-bar-track"><div class={`td-stat-bar-fill${r.after ? " td-stat-bar-fill--after" : ""}`} style={`--pct: ${r.pct}%;`}></div></div>
+              <span class="td-stat-bar-val">{r.v}</span>
+            </div>
+          ))}
+        </div>
+        <p class="td-stat-note">Flat at 2.9 for two years, then up every year this redesign has been live, alongside other platform investment, not solely because of it. 2026 figure: Gartner Critical Capabilities for HCM Suites, Aug 2026.</p>
+      </div>
+      <blockquote class="td-quote">
+        "Now everything's in one place, and we look forward to enabling this."
+        <cite>Manufacturing client, Philippines &middot; post-release review</cite>
+      </blockquote>
+      <p class="td-lead" style="margin-top: 1.5rem;">
+        Mobile and Timesheets web have since gone live, with the design targeted at the US market. Adoption is still developing, in part because of the change-management work any customer takes on when a system they've run for eight years changes under them, not a one-time switch that completes at launch.
+      </p>
+    </section>
+
+    <!-- 10 — Closing reflection -->
+    <section class="td-section" data-reveal>
+      <SectionLabel icon="judgment">09 &middot; What I'd lock in earlier</SectionLabel>
+      <h2>The real transformation wasn't the screens. It was agreeing on the data model before anyone drew one.</h2>
+      <p class="td-lead">
+        The three-column layout took weeks to let go of, not because the data was unclear, but because flexibility on paper is seductive even after the data hierarchy has already answered the question. The clients who saw the roadshow prototype gave us our best validation of the entire project, and it arrived too late to change anything beyond a backlog ticket, because the screens were already close to final by then.
+      </p>
+      <ul class="td-point-list">
+        <li><b>Commit to the data model earlier.</b> The structural answer was available before the three-column exploration started; we spent time proving it anyway.</li>
+        <li><b>Show rougher concepts sooner.</b> Taking wireframes on the road instead of near-final screens would have let the market steer the build, not just applaud it at the end.</li>
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<script>
+  function initImpactLinks() {
+    const figure = document.querySelector<HTMLElement>("[data-td-impact]");
+    if (!figure || figure.dataset.wired) return;
+    figure.dataset.wired = "1";
+    const dots = Array.from(figure.querySelectorAll<HTMLElement>(".td-impact-dot"));
+    const items = Array.from(figure.querySelectorAll<HTMLElement>(".td-impact-legend li"));
+    const setActive = (idx: string | null) => {
+      dots.forEach((d) => d.classList.toggle("is-active", d.dataset.idx === idx));
+      items.forEach((i) => i.classList.toggle("is-active", i.dataset.idx === idx));
+    };
+    dots.forEach((d) => {
+      d.addEventListener("pointerenter", () => setActive(d.dataset.idx ?? null));
+      d.addEventListener("focus", () => setActive(d.dataset.idx ?? null));
+      d.addEventListener("click", () => {
+        const item = items.find((i) => i.dataset.idx === d.dataset.idx);
+        item?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+    items.forEach((i) => {
+      i.addEventListener("pointerenter", () => setActive(i.dataset.idx ?? null));
+      i.addEventListener("focus", () => setActive(i.dataset.idx ?? null));
+    });
+    figure.addEventListener("pointerleave", () => setActive(null));
+  }
+  initImpactLinks();
+  document.addEventListener("astro:page-load", initImpactLinks);
+</script>
+
+<style>
+  .r-version-row { padding-top: clamp(1rem, 3vw, 1.5rem); display: flex; justify-content: flex-end; }
+
+  /* 01 — Opening: a plain editorial masthead, no card chrome, so the page
+     opens on type and the product film rather than a metadata strip. */
+  .td-hero { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+  .td-hero-eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 0 0 1.25rem;
+  }
+  .td-hero-title {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
+    font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.05; color: var(--color-ink);
+    max-width: 44rem; margin: 0 0 1.5rem;
+  }
+  .td-hero-lede { font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 2rem; }
+  .td-hero-meta {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem;
+    padding: 1.5rem 0; margin: 0 0 2rem;
+    border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 700px) { .td-hero-meta { grid-template-columns: repeat(4, 1fr); } }
+  .td-hero-meta-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
+  .td-hero-meta-v { font-size: 0.875rem; color: var(--color-ink); margin: 0; font-weight: 500; }
+  .td-hero-frame { border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--color-border); background: #000; }
+  .td-hero-frame video { display: block; width: 100%; height: auto; }
+
+  .td-case { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem); }
+  .td-section { margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .td-section > :is(p, h2, ul, blockquote, .td-roles, .td-decisions, .cn, .td-sub-label) { max-width: var(--measure); }
+  .td-section--wide > :is(h2, p.td-lead) { max-width: var(--measure-head); }
+  .td-section h2 {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em;
+    font-size: clamp(1.5rem, 3vw, 2.125rem); color: var(--color-ink); margin: 0 0 1.25rem; max-width: var(--measure-head);
+  }
+  .td-section p { font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem; }
+  .td-lead { font-size: 1.125rem !important; color: var(--color-ink) !important; }
+  .td-note { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; }
+  .td-sub-label {
+    font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-ink-3); margin: 2rem 0 1rem !important;
+  }
+
+  .td-point-list { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+  .td-point-list li { position: relative; font-size: 1rem; line-height: 1.65; color: var(--color-ink-2); padding-left: 1.4rem; }
+  .td-point-list li::before { content: "\2013"; position: absolute; left: 0; top: 0; color: var(--color-ink-3); }
+  .td-point-list li b { color: var(--color-ink); font-weight: 600; }
+  .td-point-list--tight li { font-size: 0.9375rem; }
+
+  .td-section blockquote {
+    margin: 0 0 1.5rem; padding: 1.5rem 1.75rem; border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    font-size: 1.0625rem; line-height: 1.6; font-style: italic; color: var(--color-ink);
+    max-width: var(--measure);
+  }
+  .td-section blockquote cite { display: block; margin-top: 0.75rem; font-size: 0.8125rem; font-style: normal; color: var(--color-ink-3); }
+
+  /* Media frame, shared across before/after, decisions and pattern reuse. */
+  .td-media-frame {
+    padding: 0.5rem; border-radius: 1.25rem; overflow: hidden;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
+    transition: background-color var(--dur-slow) var(--ease-enter), border-color var(--dur-slow) var(--ease-enter);
+  }
+  @media (hover: hover) {
+    .td-media-frame:hover { background: color-mix(in srgb, var(--color-ink) 6%, var(--color-bg)); border-color: color-mix(in srgb, var(--color-ink) 16%, transparent); }
+  }
+  .td-media-frame img, .td-media-frame video { width: 100%; display: block; border-radius: 0.75rem; }
+  .td-media-frame--wide { aspect-ratio: 8 / 5; }
+  .td-media-frame--wide img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+  .td-compare { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 2rem 0; max-width: var(--measure-head); }
+  @media (min-width: 700px) { .td-compare { grid-template-columns: repeat(2, 1fr); } }
+  .td-compare figure { margin: 0; }
+  .td-compare figcaption, .td-pattern-grid figcaption, .td-decision-visual figcaption, .td-craft-grid figcaption {
+    margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-3);
+  }
+
+  /* 03 — Three role cards, flat and type-led, deliberately not another
+     bordered-pill grid like the sections around it. */
+  .td-roles { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.75rem 0; }
+  @media (min-width: 700px) { .td-roles { grid-template-columns: repeat(3, 1fr); } }
+  .td-role { background: var(--color-bg); padding: 1.5rem 1.4rem; }
+  .td-role-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .td-role-q { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
+  .td-role-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  .td-decisions { display: flex; flex-direction: column; gap: 2rem; margin: 1.75rem 0; }
+  .td-decision-tag { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .td-decision-body { font-size: 1rem !important; color: var(--color-ink) !important; }
+  .td-decision-visual { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 46rem; margin-top: 1.25rem; }
+  .td-decision-visual figure { margin: 0; }
+  @media (max-width: 640px) { .td-decision-visual { grid-template-columns: 1fr; } }
+
+  .td-pattern-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.75rem; }
+  @media (min-width: 760px) { .td-pattern-grid { grid-template-columns: repeat(2, 1fr); } }
+  .td-pattern-grid figure { margin: 0; }
+
+  /* 05 — Centrepiece: full-bleed hotspot + legend, same interaction model
+     as the live page's impact figure, independent markup so this page has
+     no dependency on the other file. */
+  .td-impact { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 1.75rem 0 2.5rem; max-width: none; }
+  @media (min-width: 900px) { .td-impact { grid-template-columns: repeat(4, 1fr); align-items: stretch; } .td-impact-img { grid-column: span 2; } .td-impact-legend { grid-column: span 2; } }
+  .td-impact-img { position: relative; line-height: 0; padding: 0.5rem; border-radius: 1.25rem; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent); }
+  .td-impact-img img { width: 100%; display: block; border-radius: 0.75rem; }
+  .td-impact-dot {
+    position: absolute; left: var(--x); top: var(--y);
+    width: 1.625rem; height: 1.625rem; margin: -0.8125rem 0 0 -0.8125rem;
+    border-radius: 50%; background: #121210; border: 1.5px solid rgba(255,255,255,0.65);
+    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; appearance: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    transition: transform 220ms var(--ease-enter), background-color 220ms ease, box-shadow 220ms ease;
+  }
+  .td-impact-dot span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: #fdfdfb; pointer-events: none; }
+  .td-impact-dot:hover, .td-impact-dot:focus-visible, .td-impact-dot.is-active { transform: scale(1.18); background: #e8604a; box-shadow: 0 2px 10px rgba(232,96,74,0.5); }
+  .td-impact-legend { margin: 0; padding: 0; list-style: none; counter-reset: impact; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; max-width: none !important; }
+  .td-impact-legend li { counter-increment: impact; position: relative; padding: 0.4rem 0 0.4rem 2rem; font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); border-radius: 0.75rem; cursor: pointer; transition: background-color 220ms ease; }
+  .td-impact-legend li::before { content: counter(impact); position: absolute; left: 0; top: 0.45rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: transparent; border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent); color: var(--color-ink-3); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+  .td-impact-legend li:hover, .td-impact-legend li.is-active { background: color-mix(in srgb, var(--color-ink) 5%, transparent); }
+  .td-impact-legend li:hover::before, .td-impact-legend li.is-active::before { background: #e8604a; border-color: #e8604a; color: #fdfdfb; }
+  .td-impact-legend b { color: var(--color-ink); font-weight: 600; }
+
+  .td-craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 760px) { .td-craft-grid { grid-template-columns: 1fr; } }
+  .td-craft-grid figure { margin: 0; }
+  .td-craft-grid video { aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+
+  /* 08 — Impact: same stat-bar treatment as the live page, independent
+     markup, no shared class names between the two files. */
+  .td-stat-card { padding: 1.75rem 2rem; border-radius: 1.25rem; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent); max-width: 34rem; margin: 1.75rem 0; }
+  .td-stat-head { display: flex; align-items: flex-start; gap: 0.875rem; margin: 0 0 1.75rem; }
+  .td-stat-icon { flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-ink) 8%, transparent); color: var(--color-ink); font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; }
+  .td-stat-brand { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; color: var(--color-ink); margin: 0 0 0.15rem; letter-spacing: -0.01em; }
+  .td-stat-l { font-size: 0.75rem; color: var(--color-ink-3); margin: 0; }
+  .td-stat-bars { display: flex; flex-direction: column; gap: 0.85rem; }
+  .td-stat-bar-item { display: grid; grid-template-columns: 3rem 1fr 2.75rem; align-items: center; gap: 0.75rem; }
+  .td-stat-bar-label { font-size: 0.75rem; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+  .td-stat-bar-track { height: 0.5rem; border-radius: 100px; background: color-mix(in srgb, var(--color-ink) 8%, transparent); overflow: hidden; }
+  .td-stat-bar-fill { height: 100%; width: var(--pct); border-radius: 100px; background: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+  .td-stat-bar-fill--after { background: linear-gradient(90deg, #e8604a, #f08a6f); box-shadow: 0 0 10px color-mix(in srgb, #e8604a 50%, transparent); }
+  .td-stat-bar-val { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--color-ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .td-stat-bar-item--current .td-stat-bar-label, .td-stat-bar-item--current .td-stat-bar-val { color: var(--color-ink); font-weight: 700; }
+  .td-stat-note { font-size: 0.8125rem !important; line-height: 1.5 !important; color: var(--color-ink-3) !important; margin: 1.5rem 0 0 !important; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent); max-width: none !important; }
+  .td-quote { max-width: 34rem !important; }
+</style>
