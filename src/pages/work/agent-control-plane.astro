@@ -641,7 +641,7 @@ const PINS: Pin[] = [
       <SectionLabel icon="validated">10 &middot; Scenario coverage</SectionLabel>
       <h2>What the prototype actually proves, and what it doesn't yet.</h2>
       <p class="aw-tight">
-        Nine interaction scenarios matter for a system like this, but the table below has eight rows. Execution failure and the recovery that follows it are the same open gap here, not two separate ones, so they share one row rather than being listed twice to round the count up. Three scenarios are fully demonstrated, either in the live prototype or in a specific, named example above. Three more are described in the design (the autonomy spectrum names them) but have no concrete walkthrough built. The last row covers the two I haven't designed yet.
+        Nine interaction scenarios matter for a system like this, but the table below has eight rows. Execution failure and the recovery that follows it are the same open gap here, not two separate ones, so they share one row rather than being listed twice to round the count up. Three scenarios are fully demonstrated, either in the live prototype or in a specific, named example above. Three more are described in the design (the autonomy spectrum names them) but have no concrete walkthrough built. One is worked through below in full, as a designed scenario rather than a live prototype state. The last row is the one gap I haven't designed at all yet.
       </p>
       <div class="aw-scenarios">
         <div class="aw-scenario aw-scenario--yes">
@@ -674,10 +674,10 @@ const PINS: Pin[] = [
           <p class="aw-scenario-k">Escalation to a higher-authority approver</p>
           <p class="aw-scenario-v">Named in Level 4 ("escalated"). No second-approver handoff is shown anywhere in the case study.</p>
         </div>
-        <div class="aw-scenario aw-scenario--no">
-          <span class="aw-scenario-status">Not yet covered</span>
+        <div class="aw-scenario aw-scenario--designed">
+          <span class="aw-scenario-status">Designed, not built</span>
           <p class="aw-scenario-k">Permission denied: agent exceeds its own authority</p>
-          <p class="aw-scenario-v">No scenario exists today for an agent attempting something it was never granted permission to do.</p>
+          <p class="aw-scenario-v">Worked through below as REQ-845. Not in the live prototype, which has no permission-denied state to click through.</p>
         </div>
         <div class="aw-scenario aw-scenario--no">
           <span class="aw-scenario-status">Not yet covered</span>
@@ -685,8 +685,41 @@ const PINS: Pin[] = [
           <p class="aw-scenario-v">Nothing in the design addresses what happens if an approved action fails partway, or how the user would recover from it.</p>
         </div>
       </div>
+
+      <div class="aw-walkthrough">
+        <p class="aw-walkthrough-kicker">Worked through, not built: REQ-845</p>
+        <h3 class="aw-walkthrough-title">An agent asks for something it was never granted.</h3>
+        <p class="aw-tight">
+          This is a scenario I designed to specify the behavior, not a state you can click through in the embedded prototype above. I'm keeping that distinction explicit rather than letting a well-written walkthrough read as a built feature.
+        </p>
+        <div class="aw-steps">
+          <span class="aw-step"><span class="aw-step-n">1</span>Procurement Agent requests <code>payments.update_routing</code> for VectorScale AI's bank details</span>
+          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+          <span class="aw-step"><span class="aw-step-n">2</span>Interception layer checks the agent's permission set, before risk or policy evaluation runs</span>
+          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+          <span class="aw-step"><span class="aw-step-n">3</span>Capability absent. Blocked, with no approval state offered</span>
+        </div>
+        <div class="aw-decision aw-decision--compact">
+          <div class="aw-decision-row aw-decision-row--4">
+            <p class="aw-decision-cond"><b>What the agent asked for</b><br />Change the payment routing and bank account on file for an approved vendor, VectorScale AI Enterprise.</p>
+            <p class="aw-decision-out">Blocked outright</p>
+            <p class="aw-decision-why"><b>Missing permission:</b> <code>payments.update_routing</code>, a Treasury-tier capability. Procurement Agent's granted scope covers requesting and renewing contracts, not changing where money is sent. <b>This is not a threshold to raise.</b> No amount of budget headroom or vendor trust changes a role boundary, which is why this never reaches the approval drawer REQ-842 uses.</p>
+          </div>
+        </div>
+        <p class="aw-tight">
+          The legitimate next step is shown in the block itself, not implied: <b>request the capability</b>, routed to the identity administrator who manages agent permissions, as its own separate request. Nothing is granted by that request landing. It only starts a review that a person, not this agent and not an approval click, has to decide. An LLM never enters this path at all, since the permission check is a lookup against a role-scoped list, not a judgment call for it to weigh in on.
+        </p>
+        <p class="aw-tight aw-walkthrough-log-intro">
+          The attempt itself still gets a permanent record, the same way an approved action would:
+        </p>
+        <span class="aw-mtag aw-mtag--mono">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>
+        <p class="aw-tight aw-walkthrough-log-note">
+          A blocked attempt is evidence of the boundary holding, not a dead end that disappears once the request is refused.
+        </p>
+      </div>
+
       <p class="aw-tight">
-        If I extended this project, permission denied is the one I'd design first. It's the scenario that tests whether the agent's authority is actually enforced rather than assumed, which is the trust question everything else depends on. Execution failure and recovery would follow together, since they're really one gap: right now nothing happens after a request reaches "Approved."
+        With permission denied now specified, execution failure and recovery is the gap I'd design next. It's really one problem: right now nothing happens after a request reaches "Approved," and there's no way for a user to know whether execution actually matched what they signed off on.
       </p>
     </section>
 
@@ -1071,6 +1104,29 @@ const PINS: Pin[] = [
   .aw-scenario--yes .aw-scenario-status { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 35%, var(--color-border)); }
   .aw-scenario--partial .aw-scenario-status { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); }
   .aw-scenario--no .aw-scenario-status { color: #b8604f; border-color: color-mix(in srgb, #b8604f 35%, var(--color-border)); }
+  /* A fourth status, distinct from both "Demonstrated" (live in the
+     prototype) and "Described only" (named in passing): this one has a
+     full worked-through spec below it, just not a clickable state in the
+     embedded app. Plum keeps it visually apart from the other three. */
+  .aw-scenario--designed .aw-scenario-status { color: #8a6a9e; border-color: color-mix(in srgb, #8a6a9e 35%, var(--color-border)); }
+
+  /* Permission-denied walkthrough: reuses the step-chip and decision-row
+     patterns from the Decision model and Working product sections above,
+     set inside a bordered card so it reads as a distinct, self-contained
+     worked example rather than a continuation of the matrix rows. */
+  .aw-walkthrough {
+    margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-surface);
+  }
+  .aw-walkthrough-kicker {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #8a6a9e; margin: 0 0 0.6rem;
+  }
+  .aw-walkthrough-title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.85rem; }
+  .aw-walkthrough .aw-steps { margin: 1.25rem 0; }
+  .aw-walkthrough .aw-decision--compact { margin: 1.25rem 0; }
+  .aw-walkthrough-log-intro { margin-bottom: 0.75rem; }
+  .aw-walkthrough-log-note { margin-top: 0.85rem; }
 
   /* 08. Lifecycle state chips, above the walkthrough steps */
   .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
