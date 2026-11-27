@@ -321,7 +321,7 @@ const PINS: Pin[] = [
                   {l.brand ? (
                     <svg class="aw-compete-logo-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={l.brand} />
                   ) : (
-                    <span class="aw-compete-logo-word" aria-hidden="true">{l.name}</span>
+                    <span class="aw-compete-logo-mono" aria-hidden="true">{l.name[0]}</span>
                   )}
                   <span class="sr-only">{l.name}</span>
                 </span>
@@ -957,7 +957,10 @@ const PINS: Pin[] = [
      wordmark and Okta's circle have very different aspect ratios; height
      is fixed so the row still lines up. Full name still reaches assistive
      tech via the sr-only span + title. Coupa and Vanta have no public
-     icon mark, so they fall back to a plain uppercase wordmark chip. */
+     icon mark in any catalog (checked), so rather than guess at a logo
+     that might be wrong, they get a plain circular monogram in the same
+     icon slot - visually consistent with the row, honest about not being
+     their real mark. */
   .aw-compete-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
   .aw-compete-logo {
     display: inline-flex; align-items: center; justify-content: center;
@@ -966,10 +969,11 @@ const PINS: Pin[] = [
   }
   .aw-compete-card:hover .aw-compete-logo { opacity: 1; }
   .aw-compete-logo-mark { height: 100%; width: auto; max-width: 3.5rem; flex-shrink: 0; }
-  .aw-compete-logo-word {
-    font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; letter-spacing: 0.02em;
-    padding: 0.3rem 0.5rem; border-radius: 0.35rem; border: 1px solid var(--color-border);
-    color: var(--color-ink-3); background: var(--color-surface); line-height: 1;
+  .aw-compete-logo-mono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--color-border);
+    background: var(--color-surface); color: var(--color-ink-3);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; line-height: 1;
   }
   /* The category is this card's title, not another eyebrow label, so it
      needs to outrank "What it does" / "Why it fails" instead of matching
