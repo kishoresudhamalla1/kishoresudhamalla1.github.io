@@ -43,9 +43,6 @@ const IMG = "/images/work/time-management";
         <source src={`${IMG}/tm-manager-dashboard.mp4`} type="video/mp4" />
       </video>
     </div>
-    <p class="td-hero-lede">
-      A screen is where complexity shows up. The system is where it gets solved. This is about the decisions that kept one from collapsing under its own flexibility.
-    </p>
     <div class="td-hero-meta">
       <div><p class="td-hero-meta-k">Role</p><p class="td-hero-meta-v">Senior Manager, UX</p></div>
       <div><p class="td-hero-meta-k">Team</p><p class="td-hero-meta-v">2 designers &middot; 2 PMs &middot; 2 frontend devs</p></div>
@@ -58,7 +55,7 @@ const IMG = "/images/work/time-management";
     <!-- 02 — The weight of eight years -->
     <section class="td-section" data-reveal>
       <SectionLabel icon="context">01 &middot; The weight of eight years</SectionLabel>
-      <h2>Eight years of complexity. One system to rethink.</h2>
+      <h2>What eight years of feature requests looked like.</h2>
       <p class="td-lead">
         Eight years of reasonable feature requests built a module that was powerful and nearly unreadable. A missed clock-in here becomes a payroll problem if nobody catches it. The system had the data. It had no layer that said so.
       </p>
@@ -113,10 +110,10 @@ const IMG = "/images/work/time-management";
 
     <!-- 04 — What we chose not to make configurable -->
     <section class="td-section" data-reveal>
-      <SectionLabel icon="craft">03 &middot; Flexibility where it matters</SectionLabel>
+      <SectionLabel icon="craft">03 &middot; Where the line gets drawn</SectionLabel>
       <h2>Flexibility where it matters. Consistency where it counts.</h2>
       <p class="td-lead">
-        Every customer configures their own compliance rules, shift structures and approval chains. That's the product. But flexibility at the data layer doesn't have to mean flexibility at the layout layer.
+        Every customer configures their own compliance rules, shift structures and approval chains. That's the product. None of that means the dashboard should look different customer to customer.
       </p>
       <p class="td-sub-label">The configuration boundary</p>
       <div class="td-boundary">
@@ -134,7 +131,7 @@ const IMG = "/images/work/time-management";
           <p class="td-boundary-sub">Fixed, because every role still needs to find the same thing in the same place</p>
           <ul class="td-point-list td-point-list--tight">
             <li>The 2-column dashboard structure (below)</li>
-            <li>One framework across employee, manager and HRBP roles</li>
+            <li>One structure, shared by employee, manager and HRBP roles</li>
             <li>Where exceptions and approvals surface on screen</li>
           </ul>
         </div>
@@ -156,12 +153,12 @@ const IMG = "/images/work/time-management";
           </div>
         </div>
         <div class="td-decision">
-          <p class="td-decision-tag">Decision 2 &middot; One framework, three roles</p>
+          <p class="td-decision-tag">Decision 2 &middot; One build, three roles</p>
           <p class="td-decision-body">Employees, managers and HRBPs each needed a different view of the same time data, not three different products.</p>
           <ul class="td-point-list td-point-list--tight">
             <li><b>Before:</b> separate, inconsistent screens per role.</li>
-            <li><b>Shipped:</b> one dashboard framework, configured per role and permission set. More expensive upfront than shipping one role first, but left one information model to maintain instead of three.</li>
-            <li><b>Result:</b> all three dashboards shipped from the same framework, with zero module switching.</li>
+            <li><b>Shipped:</b> one dashboard, configured per role and permission set. More expensive upfront than shipping one role first, but left one information model to maintain instead of three.</li>
+            <li><b>Result:</b> all three dashboards shipped from the same build, with zero module switching.</li>
           </ul>
         </div>
       </div>
@@ -209,8 +206,8 @@ const IMG = "/images/work/time-management";
 
     <!-- 06 — The decisions people make every day (centrepiece) -->
     <section class="td-section td-section--wide" data-reveal>
-      <SectionLabel icon="impact">05 &middot; From overload to action</SectionLabel>
-      <h2>From information overload to actionable insights.</h2>
+      <SectionLabel icon="impact">05 &middot; What the system notices now</SectionLabel>
+      <h2>What a manager used to have to notice themselves.</h2>
       <p class="td-lead">
         Before this, a manager's view of their team was a report they built by hand. The redesign puts that synthesis on the screen instead, system-detected rather than manager-derived.
       </p>
@@ -226,33 +223,23 @@ const IMG = "/images/work/time-management";
         <ol class="td-impact-legend">
           <li data-idx="1">
             <b>Approvals, with context.</b>
-            <span class="td-impact-beat"><i>Problem:</i> a bare "Approve / Reject" forces a manager to go find the context themselves before deciding.</span>
-            <span class="td-impact-beat"><i>Decision:</i> show when the request was applied for, next to the action.</span>
-            <span class="td-impact-beat"><i>Benefit:</i> no manager approves blind, and no request gets left pending while someone hunts for context.</span>
+            <span class="td-impact-beat">A bare Approve / Reject button used to send a manager looking for context on their own. Now the date the request was applied for sits right next to the button, so nobody approves blind.</span>
           </li>
           <li data-idx="2">
             <b>Who still needs a nudge.</b>
-            <span class="td-impact-beat"><i>Problem:</i> "who hasn't logged in yet" meant reading every row of a roster by hand.</span>
-            <span class="td-impact-beat"><i>Decision:</i> turn it into a filtered list the system maintains, not a manual cross-check.</span>
-            <span class="td-impact-beat"><i>Benefit:</i> a manager sees the gap, not the roster they'd have to build it from.</span>
+            <span class="td-impact-beat">Knowing who hadn't logged in meant reading every row of a roster by hand. It's a filtered list the system keeps now, not a manual cross-check.</span>
           </li>
           <li data-idx="3">
             <b>Exceptions visible at a glance.</b>
-            <span class="td-impact-beat"><i>Problem:</i> absences and anomalies lived in a separate report, pulled only when someone remembered to.</span>
-            <span class="td-impact-beat"><i>Decision:</i> put exceptions in the same view as everyone who's present, not a side report.</span>
-            <span class="td-impact-beat"><i>Benefit:</i> the thing that needs a decision is never one click removed from the thing that doesn't.</span>
+            <span class="td-impact-beat">Absences and anomalies used to live in a separate report, pulled only when someone remembered to. They sit in the same view as everyone who's present now.</span>
           </li>
           <li data-idx="4">
             <b>Patterns the manager didn't have to look for.</b>
-            <span class="td-impact-beat"><i>Problem:</i> someone overdue for time off, or repeatedly late, only surfaced if a manager happened to notice the trend themselves.</span>
-            <span class="td-impact-beat"><i>Decision:</i> detect the pattern in the data and surface it automatically.</span>
-            <span class="td-impact-beat"><i>Benefit:</i> the system notices what used to depend on a manager's memory.</span>
+            <span class="td-impact-beat">Someone overdue for leave, or repeatedly late, used to surface only if a manager happened to notice. The system catches the pattern instead and puts it on screen.</span>
           </li>
           <li data-idx="5">
             <b>A full reportee record, on demand.</b>
-            <span class="td-impact-beat"><i>Problem:</i> a deeper look at one person's record meant leaving the dashboard for a separate screen.</span>
-            <span class="td-impact-beat"><i>Decision:</i> surface rolling-month attendance, average work duration and system notes in one click, without navigating away.</span>
-            <span class="td-impact-beat"><i>Benefit:</i> lateness, leave, or overwork shows up in one glance instead of a multi-screen lookup.</span>
+            <span class="td-impact-beat">A deeper look at one person used to mean leaving the dashboard for a separate screen. Rolling-month attendance, average hours and system notes are one click away now, no navigation required.</span>
           </li>
         </ol>
       </figure>
@@ -290,7 +277,7 @@ const IMG = "/images/work/time-management";
       <SectionLabel icon="validated">06 &middot; Taking it to the market</SectionLabel>
       <h2>Taking the experience to the market.</h2>
       <p class="td-lead">
-        Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, trading assumptions for reactions in the room.
+        Before global rollout, I took the shipped design on the road to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai. Reactions in the room, not assumptions back at the desk.
       </p>
       <div class="td-roadshow-locations">
         <span>Singapore</span><span>Philippines</span><span>Indonesia</span><span>Dubai, UAE</span>
