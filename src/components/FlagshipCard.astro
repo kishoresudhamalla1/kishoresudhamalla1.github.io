@@ -54,55 +54,6 @@ const { title, description, tags, href, prototypeHref, shotSrc } = Astro.props;
     padding: 1.5rem; margin-bottom: 1.5rem;
     border: 1px solid var(--color-border); border-radius: 1.25rem;
     background: var(--color-surface);
-    box-shadow: 0 0 0 0 transparent;
-  }
-  /* Signature entrance: the parent "Selected work" section already fades
-     and lifts as one block via [data-reveal] (--dur-normal, --ease-enter) -
-     that group-level reveal stays untouched, per the site's own rule that
-     scroll entrance belongs on a section, not each child. This adds a
-     second, slightly slower spring settle to the flagship card specifically,
-     riding on the same .revealed toggle instead of a second observer, so the
-     card arrives with a touch more physicality than its neighbors without
-     re-introducing per-element staggering across the page. */
-  .js [data-reveal]:not(.revealed) .fc {
-    opacity: 0;
-    transform: translateY(var(--dist-medium)) scale(0.97);
-  }
-  :global([data-reveal].revealed) .fc {
-    transition:
-      opacity var(--dur-spring) var(--ease-spring),
-      transform var(--dur-spring) var(--ease-spring),
-      box-shadow var(--dur-fast) var(--ease-emphasized),
-      border-color var(--dur-fast) var(--ease-emphasized);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js [data-reveal]:not(.revealed) .fc { opacity: 1; transform: none; }
-    :global([data-reveal].revealed) .fc { transition: none; }
-  }
-  /* Hover lift: fast, functional easing (--ease-emphasized), not the
-     entrance spring - a card shouldn't overshoot on every mouse pass, only
-     on arrival. :hover re-targets transform's own transition to the fast
-     curve so the lift-up is snappy; letting go falls back to the spring
-     transition above for a slightly softer settle back down, which reads
-     as intentional rather than inconsistent. */
-  @media (hover: hover) {
-    .fc:hover {
-      transition:
-        transform var(--dur-fast) var(--ease-emphasized),
-        box-shadow var(--dur-fast) var(--ease-emphasized),
-        border-color var(--dur-fast) var(--ease-emphasized);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.22);
-      border-color: var(--color-ink-3);
-    }
-    /* Same specificity as the dark resting-state rule below (two classes
-       each), and that rule comes later in the file, so it would otherwise
-       win the cascade and silently cancel the hover border/shadow in dark
-       mode. Restating both here, not relying on source order. */
-    :global(.dark) .fc:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
   }
   /* In dark mode, pick up the same dark-glass treatment as the paper cards
      below (PaperCards.astro's .wp-sheet) instead of the plain flat surface

@@ -114,24 +114,11 @@
   --dur-normal: 280ms;     /* content entrance                        */
   --dur-slow: 420ms;       /* card expansion, hero entrance           */
   --dur-narrative: 600ms;  /* concept diagram transformations only    */
-  --dur-spring: 520ms;     /* the one signature spring moment below   */
 
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);        /* arriving       */
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);         /* leaving        */
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);        /* A to B         */
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);  /* spatial change */
-  /* Real spring physics (slight overshoot, soft settle), not a cubic-bezier
-     approximation. Reserved for the homepage Flagship card's entrance and
-     hover only - the one element on the site deliberately called out as
-     "flagship" earns a more physical arrival than the rest of the page.
-     Everything else keeps the four curves above; this is not a general
-     replacement for --ease-enter. */
-  --ease-spring: linear(
-    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%,
-    0.938 16.7%, 1.017 19.4%, 1.067 22.5%, 1.089 26.0%,
-    1.079 30.3%, 1.049 36.0%, 1.024 42.6%, 1.011 50.3%,
-    1.004 59.2%, 1.001 69.3%, 1
-  );
 
   /* Reading measures: every page uses these two, so text columns share one
      width everywhere. Media and diagrams may run wider than the text. */
