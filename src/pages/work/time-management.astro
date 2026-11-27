@@ -32,11 +32,15 @@ import Base from "../../layouts/Base.astro";
 import CaseHero from "../../components/CaseHero.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 const IMG = "/images/work/time-management";
 ---
 
 <Base title="Redesigning Global Time Management | Kishore Sudhamalla" description="Time, attendance and payroll-adjacent infrastructure for a platform operating in 120+ countries, redesigned with zero dedicated investment in eight years behind it.">
+  <div class="container-pg r-version-row">
+    <LiveDraftSwitch active="live" liveHref="/work/time-management" draftHref="/work/time-management-draft" />
+  </div>
   <CaseHero
     eyebrow="Case study 01 · Darwinbox"
     title="Redesigning Global Time Management."
@@ -561,6 +565,7 @@ const IMG = "/images/work/time-management";
 </script>
 
 <style>
+  .r-version-row { padding-top: clamp(1rem, 3vw, 1.5rem); display: flex; justify-content: flex-end; }
   /* ── Shared calm-card tokens: flat 3%-ink-tint surface, hairline 7%-ink
        border, no shadows, 420ms hover to 6% / 16%. ── */
   .r-exec { padding-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
