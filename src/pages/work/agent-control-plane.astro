@@ -211,12 +211,14 @@ const PINS: Pin[] = [
       { id: "s-landscape", label: "03 Why existing tools fail" },
       { id: "s-systems", label: "04 How I framed it" },
       { id: "s-autonomy", label: "05 Autonomy spectrum" },
-      { id: "s-craft", label: "06 Interaction craft" },
-      { id: "s-evolution", label: "07 How I steered AI" },
-      { id: "s-product", label: "08 Working product" },
-      { id: "s-patterns", label: "09 Building blocks" },
-      { id: "s-vision", label: "10 Where this goes next" },
-      { id: "s-research", label: "11 Assumptions & scope" },
+      { id: "s-decision", label: "06 Decision model" },
+      { id: "s-craft", label: "07 Interaction craft" },
+      { id: "s-evolution", label: "08 How I steered AI" },
+      { id: "s-product", label: "09 Working product" },
+      { id: "s-scenarios", label: "10 Scenario coverage" },
+      { id: "s-patterns", label: "11 Building blocks" },
+      { id: "s-vision", label: "12 Where this goes next" },
+      { id: "s-research", label: "13 Assumptions & scope" },
     ].map((s) => (
       <a href={`#${s.id}`} class="aw-rail-dot" data-rail-target={s.id} aria-label={s.label}>
         <span class="aw-rail-tip">{s.label}</span>
@@ -459,6 +461,9 @@ const PINS: Pin[] = [
       <p class="aw-tight">
         The policy engine decides whether a rule was broken, not the language model. The LLM's job stops at summarizing evidence and drafting a plain-English explanation for whoever has to review it. And when something doesn't fit cleanly, say the policy engine is down, or an agent's request is missing context, or two policies disagree, the system doesn't guess. It holds the request and sends it to a human instead of defaulting to approval.
       </p>
+      <p class="aw-tight">
+        Two layers this design doesn't fully solve yet: delegated authority (who granted this specific agent its permissions, and for how long) lives inside Layer 03's policy checks rather than as its own layer, and there's no verification step that confirms an approved action actually executed the way it was approved. Both are honest gaps, not implemented and described as finished.
+      </p>
     </section>
 
     <!-- 05. Autonomy spectrum -->
@@ -496,9 +501,48 @@ const PINS: Pin[] = [
       </div>
     </section>
 
+    <!-- 06. Decision model -->
+    <section id="s-decision" class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">06 &middot; Decision model</SectionLabel>
+      <h2>One deterministic engine decides. The model only explains.</h2>
+      <p class="aw-tight">
+        The autonomy level above is an output, not an input. What actually produces it is a policy engine checking a fixed set of conditions, the same conditions every time, in this order: is the action inside the agent's granted permissions, does it fit an organizational policy (budget, data residency, vendor allowlist), and does it clear the risk threshold for its category. A language model never makes this call. It only reads the policy engine's output and writes the plain-English explanation a human sees in the evidence drawer.
+      </p>
+      <div class="aw-decision">
+        <div class="aw-decision-row aw-decision-row--1">
+          <p class="aw-decision-cond"><b>If</b> the action is within budget, the vendor is on the approved list, and no policy is flagged</p>
+          <p class="aw-decision-out">Proceeds automatically</p>
+          <p class="aw-decision-why">Nothing crossed a threshold. There is nothing for a human to review.</p>
+        </div>
+        <div class="aw-decision-row aw-decision-row--2">
+          <p class="aw-decision-cond"><b>If</b> a minor risk has a known safeguard, like a shorter contract term or a narrower data scope</p>
+          <p class="aw-decision-out">Proceeds once the safeguard is applied</p>
+          <p class="aw-decision-why">The policy engine re-checks after the constraint is set and clears it on its own.</p>
+        </div>
+        <div class="aw-decision-row aw-decision-row--3">
+          <p class="aw-decision-cond"><b>If</b> the budget is exceeded, or a data-residency conflict is raised, but the agent and vendor are otherwise permitted</p>
+          <p class="aw-decision-out">Pauses for a named human</p>
+          <p class="aw-decision-why">Above a threshold, financial or legal exposure needs a person's name attached to the call, not just a log line.</p>
+        </div>
+        <div class="aw-decision-row aw-decision-row--4">
+          <p class="aw-decision-cond"><b>If</b> the action falls outside the agent's granted permissions, outside any approved vendor or budget category, or carries an unresolved critical risk</p>
+          <p class="aw-decision-out">Blocked and escalated</p>
+          <p class="aw-decision-why">No policy path allows it. It goes to someone with more authority than the original approver, not back to the agent.</p>
+        </div>
+        <div class="aw-decision-row aw-decision-row--5">
+          <p class="aw-decision-cond"><b>If</b> the policy engine is unreachable, the agent's request is missing required fields, or two policies conflict</p>
+          <p class="aw-decision-out">Held, routed to a human</p>
+          <p class="aw-decision-why">The system doesn't guess when it can't resolve something itself. It defaults to a person, never to approval.</p>
+        </div>
+      </div>
+      <p class="aw-tight">
+        The decision reaches the user three ways: the queue status (REQ-842 showing "Awaiting authorization," not a generic "pending"), the evidence drawer citing the exact policy and clause that triggered the pause, and the lifecycle chip on the request itself. REQ-842 and the illustrative $12,000 overage from the opening scenario run through this exact table at Level 3: budget exceeded, vendor otherwise approved, so it pauses for Dana rather than blocking outright or proceeding unseen.
+      </p>
+    </section>
+
     <!-- 04. Interactive UI teardown -->
     <section id="s-craft" class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">06 &middot; Interaction craft</SectionLabel>
+      <SectionLabel icon="craft">07 &middot; Interaction craft</SectionLabel>
       <h2>Anatomy of the decision workspace.</h2>
       <p class="aw-tight">Click a pin to open the decision behind it.</p>
 
@@ -512,7 +556,7 @@ const PINS: Pin[] = [
 
     <!-- 05. Visual evolution: before/after slider -->
     <section id="s-evolution" class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">07 &middot; Designing with AI</SectionLabel>
+      <SectionLabel icon="judgment">08 &middot; Designing with AI</SectionLabel>
       <h2>From generated UI to intentional product decisions.</h2>
       <p class="aw-tight">AI builds fast, but its first instinct is to dump every piece of data onto the screen. Drag the slider to see how I stripped away 14 rows of engineering clutter, replaced blocking pop-ups with a slide-over drawer, and added live fix toggles.</p>
 
@@ -545,7 +589,7 @@ const PINS: Pin[] = [
 
     <!-- 06. Working product: live prototype -->
     <section id="s-product" class="r-case-section" data-reveal>
-      <SectionLabel icon="film">08 &middot; Working product</SectionLabel>
+      <SectionLabel icon="film">09 &middot; Working product</SectionLabel>
       <h2>Test the live Agent Control Plane.</h2>
       <p class="aw-tight">
         This is a functional concept prototype built for this case study, not a production deployment. It demonstrates the decision flow end to end, not a connected finance or procurement backend.
@@ -579,9 +623,63 @@ const PINS: Pin[] = [
       </div>
     </section>
 
+    <!-- 10. Scenario coverage -->
+    <section id="s-scenarios" class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">10 &middot; Scenario coverage</SectionLabel>
+      <h2>What the prototype actually proves, and what it doesn't yet.</h2>
+      <p class="aw-tight">
+        Nine interaction scenarios matter for a system like this. Three are fully demonstrated, either in the live prototype or in a specific, named example above. Three more are described in the design (the autonomy spectrum names them) but have no concrete walkthrough built. Two are gaps I haven't designed yet.
+      </p>
+      <div class="aw-scenarios">
+        <div class="aw-scenario aw-scenario--yes">
+          <span class="aw-scenario-status">Demonstrated</span>
+          <p class="aw-scenario-k">Safe action proceeds without interruption</p>
+          <p class="aw-scenario-v">REQ-843 renews within budget and runs automatically. See Principle 01 and Level 1 of the autonomy spectrum.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--yes">
+          <span class="aw-scenario-status">Demonstrated</span>
+          <p class="aw-scenario-k">Approval required, with a clear reason</p>
+          <p class="aw-scenario-v">The whole live prototype walkthrough: REQ-842 pauses, the evidence drawer names the exact budget and policy conflict.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--yes">
+          <span class="aw-scenario-status">Demonstrated</span>
+          <p class="aw-scenario-k">Remediation offers a fix, not a dead end</p>
+          <p class="aw-scenario-v">The steering panel's EU-only scope and 6-month pilot cap toggles, live in the prototype.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--partial">
+          <span class="aw-scenario-status">Described only</span>
+          <p class="aw-scenario-k">Policy violation is blocked and explained</p>
+          <p class="aw-scenario-v">Named as Level 4 of the autonomy spectrum. No concrete blocked-and-explained example is built into the prototype itself.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--partial">
+          <span class="aw-scenario-status">Described only</span>
+          <p class="aw-scenario-k">Agent attempts to share restricted data</p>
+          <p class="aw-scenario-v">Framed today as a data-residency policy conflict inside REQ-842, not as its own standalone scenario.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--partial">
+          <span class="aw-scenario-status">Described only</span>
+          <p class="aw-scenario-k">Escalation to a higher-authority approver</p>
+          <p class="aw-scenario-v">Named in Level 4 ("escalated"). No second-approver handoff is shown anywhere in the case study.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--no">
+          <span class="aw-scenario-status">Not yet covered</span>
+          <p class="aw-scenario-k">Permission denied: agent exceeds its own authority</p>
+          <p class="aw-scenario-v">No scenario exists today for an agent attempting something it was never granted permission to do.</p>
+        </div>
+        <div class="aw-scenario aw-scenario--no">
+          <span class="aw-scenario-status">Not yet covered</span>
+          <p class="aw-scenario-k">Execution failure after approval, and recovery</p>
+          <p class="aw-scenario-v">Nothing in the design addresses what happens if an approved action fails partway, or how the user would recover from it.</p>
+        </div>
+      </div>
+      <p class="aw-tight">
+        If I extended this project, permission denied is the one I'd design first. It's the scenario that tests whether the agent's authority is actually enforced rather than assumed, which is the trust question everything else depends on. Execution failure and recovery would follow together, since they're really one gap: right now nothing happens after a request reaches "Approved."
+      </p>
+    </section>
+
     <!-- 07. Reusable patterns + builder note -->
     <section id="s-patterns" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">09 &middot; Reusable building blocks</SectionLabel>
+      <SectionLabel icon="validated">11 &middot; Reusable building blocks</SectionLabel>
       <h2>Three UI patterns any AI product team can reuse.</h2>
 
       <div class="aw-patterns">
@@ -665,7 +763,7 @@ const PINS: Pin[] = [
 
     <!-- 08. Future vision and roadmap -->
     <section id="s-vision" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">10 &middot; Where this goes next</SectionLabel>
+      <SectionLabel icon="systems">12 &middot; Where this goes next</SectionLabel>
       <h2>From individual agent controls to enterprise-wide governance.</h2>
       <p class="aw-tight">
         Rules that stay fixed in a document don't survive a world where both laws and AI bots change every week. Here's how this grows to keep up.
@@ -690,7 +788,7 @@ const PINS: Pin[] = [
 
     <!-- 11. Research, assumptions, scope -->
     <section id="s-research" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">11 &middot; Assumptions &amp; scope</SectionLabel>
+      <SectionLabel icon="validated">13 &middot; Assumptions &amp; scope</SectionLabel>
       <h2>Research, assumptions and validation.</h2>
       <p class="aw-tight">
         I built this on my own, with AI helping me move faster. There was no research team, no usability lab, no production dashboard to pull numbers from. So I'm being upfront about what's actually behind this project versus what's a guess I'm making:
@@ -913,6 +1011,43 @@ const PINS: Pin[] = [
   .aw-autolevel--2 { border-top-color: #2e63e0; }
   .aw-autolevel--3 { border-top-color: #c17a4a; }
   .aw-autolevel--4 { border-top-color: #b8604f; }
+
+  /* Decision model: one row per branch of the table, left border color
+     reusing the same four autonomy-level colors plus a fifth neutral tone
+     for the "system can't resolve this itself" fallback row, so the table
+     reads as a continuation of the spectrum above rather than a new
+     visual language. */
+  .aw-decision { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  .aw-decision-row {
+    background: var(--color-bg); padding: 1rem 1.25rem; border-left: 3px solid var(--color-ink-3);
+    display: grid; grid-template-columns: 1fr; gap: 0.3rem;
+  }
+  @media (min-width: 760px) { .aw-decision-row { grid-template-columns: 2fr 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
+  .aw-decision-cond { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+  .aw-decision-cond b { color: var(--color-ink); font-weight: 700; }
+  .aw-decision-out { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
+  .aw-decision-why { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
+  .aw-decision-row--1 { border-left-color: #4f8a7c; }
+  .aw-decision-row--2 { border-left-color: #2e63e0; }
+  .aw-decision-row--3 { border-left-color: #c17a4a; }
+  .aw-decision-row--4 { border-left-color: #b8604f; }
+  .aw-decision-row--5 { border-left-color: var(--color-ink-3); }
+
+  /* Scenario coverage: same row-list shape as the decision model, status
+     pill instead of a left border, so the two "ledger" sections read as a
+     family without introducing a third table style. */
+  .aw-scenarios { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  .aw-scenario { background: var(--color-bg); padding: 1rem 1.25rem; display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
+  @media (min-width: 760px) { .aw-scenario { grid-template-columns: 9rem 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
+  .aw-scenario-status {
+    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.6rem; border-radius: 999px; width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
+  }
+  .aw-scenario-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
+  .aw-scenario-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
+  .aw-scenario--yes .aw-scenario-status { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 35%, var(--color-border)); }
+  .aw-scenario--partial .aw-scenario-status { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); }
+  .aw-scenario--no .aw-scenario-status { color: #b8604f; border-color: color-mix(in srgb, #b8604f 35%, var(--color-border)); }
 
   /* 08. Lifecycle state chips, above the walkthrough steps */
   .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
