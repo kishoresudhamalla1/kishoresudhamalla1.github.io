@@ -30,17 +30,18 @@ src/
       flows-journeys-playbooks.astro
       chatbot-to-agentic.astro   ← stub, content needed
       design-ops.astro           ← linked from the AI Lab
-  ai-labs/          ← 12 simulated agent-UX demos (React); shared harness in _shared/, shell index.tsx, registry.ts
+  ai-labs/          ← 22 simulated agent-UX demos (React); shared harness in _shared/, shell index.tsx, registry.ts
   styles/
     global.css      ← Tailwind v4 @import + @theme + @variant dark
 ```
 Old case-study URLs redirect to the new pages (see `redirects` in astro.config.mjs).
 
 ## Adding real content
-All `🔴 PLACEHOLDER` sections are marked inline. Typical replacements:
-- **Testimonial quotes**: edit `src/components/Testimonials.astro`
-- **About lists**: edit `src/components/About.astro`
-- **Case study details**: each `src/pages/work/*.astro` file has inline `TODO:` comments
+No live page currently has a `🔴 PLACEHOLDER` marker; the one page still awaiting real
+content (`src/pages/work/chatbot-to-agentic.astro`) uses explicit inline `TODO:` strings
+instead, and its own intro says so. Typical replacements:
+- **About content**: edit directly in `src/pages/about.astro` (no separate component)
+- **Case study details**: each `src/pages/work/*.astro` file has inline `TODO:` comments where content is still missing
 - **Screenshots**: place `.png` or `.jpg` files in `public/images/work/` and update `src` attributes
 
 ## Custom domain
