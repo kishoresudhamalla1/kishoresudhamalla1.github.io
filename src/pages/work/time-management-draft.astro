@@ -32,21 +32,21 @@ const IMG = "/images/work/time-management";
   <section class="container-pg td-hero" data-reveal>
     <p class="td-hero-eyebrow">Case study &middot; Darwinbox &middot; Time Management</p>
     <h1 class="td-hero-title">Eight years of enterprise complexity. One system had to make sense of it.</h1>
-    <p class="td-hero-dek">Rethinking workforce management for the people who manage time, attendance and everything that follows.</p>
+    <p class="td-hero-dek">The goal was never to remove the complexity. A platform in 120+ countries can't opt out of that. It was to make sure the right information and the right action were clear to whichever role was looking: an employee, a manager or an HRBP.</p>
+    <div class="td-hero-frame">
+      <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-manager-dashboard-poster.jpg`}>
+        <source src={`${IMG}/tm-manager-dashboard.webm`} type="video/webm" />
+        <source src={`${IMG}/tm-manager-dashboard.mp4`} type="video/mp4" />
+      </video>
+    </div>
     <p class="td-hero-lede">
-      Time, attendance and payroll-adjacent data, for a platform running in 120+ countries, where no two customers configure it the same way. A screen is where that shows up. The system is where it actually gets solved, and that's what this case study is about: the decisions that kept this one from collapsing under its own flexibility.
+      Time, attendance and payroll-adjacent data, where no two customers configure it the same way. A screen is where that shows up. The system is where it actually gets solved, and that's what this case study is about: the decisions that kept this one from collapsing under its own flexibility.
     </p>
     <div class="td-hero-meta">
       <div><p class="td-hero-meta-k">Role</p><p class="td-hero-meta-v">Senior Manager, UX</p></div>
       <div><p class="td-hero-meta-k">Team</p><p class="td-hero-meta-v">2 designers &middot; 2 PMs &middot; 2 frontend devs</p></div>
       <div><p class="td-hero-meta-k">Timeline</p><p class="td-hero-meta-v">2023, through Q3 2024</p></div>
       <div><p class="td-hero-meta-k">Scale</p><p class="td-hero-meta-v">Darwinbox HCM &middot; 120+ countries</p></div>
-    </div>
-    <div class="td-hero-frame">
-      <video autoplay loop muted playsinline preload="metadata" poster={`${IMG}/tm-manager-dashboard-poster.jpg`}>
-        <source src={`${IMG}/tm-manager-dashboard.webm`} type="video/webm" />
-        <source src={`${IMG}/tm-manager-dashboard.mp4`} type="video/mp4" />
-      </video>
     </div>
   </section>
 
@@ -101,7 +101,7 @@ const IMG = "/images/work/time-management";
           <p class="td-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
         </div>
       </div>
-      <p class="td-note">These are role-based decision contexts observed in the product and in client conversations, not a formal persona study with demographics attached. The research behind them is named below: two client types and a competitor scan, not survey data.</p>
+      <p class="td-note">All three sit on one underlying Time Management data foundation, employee records, attendance events and leave balances, just opened into a different decision context per role rather than three separate systems. These are role-based decision contexts observed in the product and in client conversations, not a formal persona study with demographics attached. The research behind them is named below: three enterprise clients and a competitor scan, not survey data.</p>
       <p class="td-sub-label">What research said</p>
       <ul class="td-point-list">
         <li><b>Primary research:</b> three Indian enterprise clients, across manufacturing, e-grocery and food retail.</li>
@@ -177,9 +177,26 @@ const IMG = "/images/work/time-management";
         This was also the platform's first ground-up revamp, a pivot from building to listening, so the layout study was never scoped to Time Management alone. It was run to settle a pattern every module could reuse. The 2-column structure, a reportee roster on one side and a context panel on the other, is the same structure Journeys later shipped with, for a manager view that has nothing to do with time or attendance.
       </p>
       <div class="td-pattern-grid">
-        <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/time-management-pattern.webp`} alt="Time Management manager view: reportee roster on the left, a summary of present days, leaves and overtime plus insights on the right" loading="lazy" /></div><figcaption>Time Management &middot; Reportee Analysis</figcaption></figure>
-        <figure><div class="td-media-frame td-media-frame--wide"><img src={`${IMG}/pattern-reuse/journeys-pattern.webp`} alt="Journeys manager view reusing the same two-panel structure: reportee roster on the left, ongoing and assignable journeys on the right" loading="lazy" /></div><figcaption>Journeys &middot; Reportee Journey Status</figcaption></figure>
+        <figure>
+          <div class="td-media-frame td-media-frame--wide td-pattern-annotated">
+            <img src={`${IMG}/pattern-reuse/time-management-pattern.webp`} alt="Time Management manager view: reportee roster on the left, a summary of present days, leaves and overtime plus insights on the right" loading="lazy" />
+            <span class="td-pattern-divider" aria-hidden="true"></span>
+            <span class="td-pattern-label td-pattern-label--roster">Roster</span>
+            <span class="td-pattern-label td-pattern-label--panel">Context panel</span>
+          </div>
+          <figcaption>Time Management &middot; Reportee Analysis</figcaption>
+        </figure>
+        <figure>
+          <div class="td-media-frame td-media-frame--wide td-pattern-annotated">
+            <img src={`${IMG}/pattern-reuse/journeys-pattern.webp`} alt="Journeys manager view reusing the same two-panel structure: reportee roster on the left, ongoing and assignable journeys on the right" loading="lazy" />
+            <span class="td-pattern-divider" aria-hidden="true"></span>
+            <span class="td-pattern-label td-pattern-label--roster">Roster</span>
+            <span class="td-pattern-label td-pattern-label--panel">Context panel</span>
+          </div>
+          <figcaption>Journeys &middot; Reportee Journey Status</figcaption>
+        </figure>
       </div>
+      <p class="td-note">Measured against the actual screens: the roster column sits at roughly the same fraction of the frame in both, around a fifth to a quarter of the width, which is what "the same structure" means here, not just a visual resemblance.</p>
       <div class="td-pattern-diff">
         <div>
           <p class="td-sub-label" style="margin-top: 0;">What stayed the same</p>
@@ -276,9 +293,11 @@ const IMG = "/images/work/time-management";
       <SectionLabel icon="validated">06 &middot; What actually moved</SectionLabel>
       <h2>Taken to clients before rollout, not just shipped and assumed.</h2>
       <p class="td-lead">
-        Delivered over roughly a year, with a staff designer and myself hands-on. Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, collecting reactions in the room rather than waiting for adoption data to tell the story later.
+        Delivered over roughly a year, with a staff designer and myself hands-on. Before global rollout, a UX roadshow took the shipped direction to enterprise client teams across Singapore, the Philippines, Indonesia and Dubai, trading it for reactions in the room instead of waiting months for adoption data to say the same thing after the fact. That's the role it played here: a validation step before rollout, not a marketing tour after it.
       </p>
-      <p class="td-sub-label" style="margin-top: 0;">Third-party rating</p>
+      <p class="td-sub-label" style="margin-top: 0;">Product releases</p>
+      <p>Time Management mobile and Timesheets web have shipped from this redesign, with the design targeted at the US market.</p>
+      <p class="td-sub-label">Third-party rating</p>
       <div class="td-stat-card">
         <div class="td-stat-head">
           <span class="td-stat-icon" aria-hidden="true">G</span>
@@ -306,17 +325,18 @@ const IMG = "/images/work/time-management";
         "Now everything's in one place, and we look forward to enabling this."
         <cite>Manufacturing client, Philippines &middot; post-release review</cite>
       </blockquote>
-      <p class="td-lead" style="margin-top: 1.5rem;">
-        Mobile and Timesheets web have since gone live, with the design targeted at the US market. Adoption is still developing, in part because of the change-management work any customer takes on when a system they've run for eight years changes under them, not a one-time switch that completes at launch.
+      <p class="td-sub-label">Adoption progress</p>
+      <p class="td-lead" style="margin-top: 0;">
+        Still developing, in part because of the change-management work any customer takes on when a system they've run for eight years changes under them, not a one-time switch that completes at launch.
       </p>
     </section>
 
     <!-- 10 — Closing reflection -->
     <section class="td-section" data-reveal>
       <SectionLabel icon="judgment">07 &middot; What I'd lock in earlier</SectionLabel>
-      <h2>The real transformation wasn't the screens. It was agreeing on the data model before anyone drew one.</h2>
+      <h2>The hardest decisions should happen before the first screen is drawn.</h2>
       <p class="td-lead">
-        Section 03 named the column decision as a data-hierarchy question underneath a layout question. That's true, and it's also the thing that took longest to act on. The three-column layout took weeks to let go of, not because the data was unclear, but because flexibility on paper stays seductive even after the hierarchy has already answered the question. The clients who saw the roadshow prototype gave us our best validation of the entire project, and it arrived too late to change anything beyond a backlog ticket, because the screens were already close to final by then.
+        Section 03 named the column decision as a data-hierarchy question underneath a layout question: what does a manager need first, what can wait. That answer was available before a single screen existed. We drew the three-column layout anyway, and spent weeks proving in pixels what the hierarchy had already settled on paper. The roadshow told the same story from the other direction: the clients who saw that prototype gave us the best validation of the entire project, and it arrived after the screens were already close to final, so the feedback went into a backlog ticket instead of the architecture. Both mistakes have the same shape. We let the screen answer a question the system should have answered first.
       </p>
       <ul class="td-point-list">
         <li><b>Commit to the data model earlier.</b> The structural answer was available before the three-column exploration started; we spent time proving it anyway.</li>
@@ -384,7 +404,7 @@ const IMG = "/images/work/time-management";
   @media (min-width: 700px) { .td-hero-meta { grid-template-columns: repeat(4, 1fr); } }
   .td-hero-meta-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
   .td-hero-meta-v { font-size: 0.875rem; color: var(--color-ink); margin: 0; font-weight: 500; }
-  .td-hero-frame { border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--color-border); background: #000; }
+  .td-hero-frame { border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--color-border); background: #000; margin-bottom: 2rem; }
   .td-hero-frame video { display: block; width: 100%; height: auto; }
 
   .td-case { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem); }
@@ -470,6 +490,26 @@ const IMG = "/images/work/time-management";
   .td-pattern-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.75rem; }
   @media (min-width: 760px) { .td-pattern-grid { grid-template-columns: repeat(2, 1fr); } }
   .td-pattern-grid figure { margin: 0; }
+  /* Annotation positions measured against each image's real pixel width
+     (time-management-pattern.webp: roster column ends ~25%; journeys-
+     pattern.webp: ~20%), not guessed. Both frames are already close to
+     the 8:5 crop ratio, so the visible crop barely shifts either boundary.
+     One shared 22% split reads correctly on both within that margin. */
+  .td-pattern-annotated { position: relative; }
+  .td-pattern-divider {
+    position: absolute; left: 22%; top: 0.5rem; bottom: 0.5rem; width: 1px;
+    background: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .td-pattern-label {
+    position: absolute; top: 0.9rem;
+    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 0.3rem 0.55rem; border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent); color: var(--color-ink-2);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  .td-pattern-label--roster { left: 0.9rem; }
+  .td-pattern-label--panel { left: calc(22% + 0.9rem); }
   .td-pattern-diff { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--color-border); max-width: var(--measure-head); }
   @media (min-width: 700px) { .td-pattern-diff { grid-template-columns: repeat(2, 1fr); } }
   .td-pattern-diff p:not(.td-sub-label) { font-size: 0.9375rem; margin: 0; }
