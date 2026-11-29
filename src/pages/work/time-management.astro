@@ -10,15 +10,15 @@
  * different Gartner product; we have no MQ placement data, only Critical
  * Capabilities / Peer Insights scores).
  *
- * Gartner figures, updated 2026-11-16 from a sourced table (2022–2025 from
- * internal historical tracking, 2026 from Gartner, August 2026): the
- * Workforce Management capability score went 2.9 (2022) → 2.9 (2023) → 3.2
- * (2024) → 3.5 (2025) → 3.7 (2026). Separately, Darwinbox ranked #2 of 11
- * vendors globally in Applied AI in the 2026 Gartner Critical Capabilities
- * for HCM Suites report, ahead of Workday, SAP and UKG; that ranking is
- * company-wide, not attributable to this feature alone, and is presented as
- * such (hero card + hero card only, not folded into the Workforce
- * Management timeline below).
+ * Gartner figures, updated 2026-11-30 per the user's own confirmed figures:
+ * Workforce Management capability score went 3.2 (2024) to 3.5 (2025).
+ * Earlier years (2022, 2023, 2026) and the "+28% since 2022" framing were
+ * removed, not because they were false, but because only the 2024/2025
+ * figures have a confirmed publication date and public source (the
+ * Darwinbox blog post on its second Gartner Magic Quadrant Challenger
+ * year, linked inline in Impact). The #2-globally-in-Applied-AI ranking is
+ * company-wide, not attributable to this feature, and lives on /about
+ * instead of here.
  *
  * The hero film originally had a closing stats card baked into its last
  * ~15 seconds with fabricated engagement numbers ("1.16M dashboard plays",
@@ -52,7 +52,7 @@ const IMG = "/images/work/time-management";
     poster={`${IMG}/tm-manager-dashboard-poster.jpg`}
     alt="Time Management manager dashboard"
     cards={[
-      { eyebrow: "Gartner · Workforce Management", value: "3.7", label: "2.9 in 2022 to 3.7 in 2026", note: "Gartner Critical Capabilities for HCM Suites, Aug 2026." },
+      { eyebrow: "Gartner · Workforce Management", value: "3.5", label: "3.2 in 2024 to 3.5 in 2025", note: "Gartner Workforce Management score; see Impact for the source and attribution caveat." },
     ]}
   />
   <!--
@@ -96,19 +96,22 @@ const IMG = "/images/work/time-management";
   <section class="container-pg r-proof" data-reveal>
     <SectionLabel icon="impact">In numbers</SectionLabel>
     <!--
-      TODO [METRIC 1]: e.g. manager time saved per week, or clicks removed
-      from a daily task. Needs a real figure with a source before it ships.
-      TODO [METRIC 2]: e.g. dashboard adoption %, also needs a real figure.
-      Per the merge brief: "If I have no number, show only the Gartner
-      tile." Neither metric has a verified number yet, so only the one
-      tile with real, sourced data renders below.
+      TODO [METRIC 2]: e.g. dashboard adoption %. Still has no verified
+      figure, so no tile for it renders below. Metric 1 (manager time,
+      estimate tile) and the Gartner tile now both render.
     -->
     <div class="r-proof-strip">
       <div class="r-proof-tile">
+        <p class="r-proof-eyebrow">Manager review time &middot; estimate</p>
+        <p class="r-proof-value">~45 &rarr; 5-10 min</p>
+        <p class="r-proof-label">Per manager, on the new experience &middot; per review</p>
+        <p class="r-proof-source">Estimate, not a measured result. Before: managers pulled attendance and leave data across multiple tools and reports and scanned it by hand. After: the dashboard surfaces exceptions and insights upfront.</p>
+      </div>
+      <div class="r-proof-tile">
         <p class="r-proof-eyebrow">Gartner · Workforce Management</p>
-        <p class="r-proof-value">2.9 &rarr; 3.7</p>
-        <p class="r-proof-label">2022 to 2026, out of 5</p>
-        <p class="r-proof-source">Gartner Critical Capabilities for HCM Suites, Aug 2026. See Impact for the full trend and attribution caveat.</p>
+        <p class="r-proof-value">3.2 &rarr; 3.5</p>
+        <p class="r-proof-label">2024 to 2025, out of 5</p>
+        <p class="r-proof-source">See Impact for the source and attribution caveat.</p>
       </div>
     </div>
   </section>
@@ -118,8 +121,8 @@ const IMG = "/images/work/time-management";
     <ul class="r-point-list r-point-list--tight">
       <li>Design direction: I set the information architecture and drove the two decisions below.</li>
       <li>Team: a staff designer, two PMs, two frontend developers.</li>
+      <li>The contested call: the PMs wanted to ship the revamp as a visual and UI refresh. Changing the experience meant API and backend work, and in a module tied directly to payroll, they were worried about breaking something. I made the case for changing the experience instead, backed by the discovery sessions I'd run with managers and employees. It added a month. We shipped it as a patch release with the previous experience kept as is, and told clients it was a switch to the new experience that wouldn't disrupt their existing flow.</li>
     </ul>
-    <ContentNeeded note="One concrete example of how I aligned PMs/engineering on a contested call, or what I specifically gave the staff designer to own. Needs a real instance from the project, not a generic description." />
   </section>
 
   <article class="container-pg r-case">
@@ -522,29 +525,9 @@ const IMG = "/images/work/time-management";
               <p class="r-stat-brand">Gartner</p>
               <p class="r-stat-l">Workforce Management score, out of 5</p>
             </div>
-            <span class="r-stat-delta">+28% <small>since 2022</small></span>
           </div>
-          <div class="r-stat-bars">
-            {[
-              { y: "2022", v: "2.9", pct: 58, after: false },
-              { y: "2023", v: "2.9", pct: 58, after: false },
-              { y: "2024", v: "3.2", pct: 64, after: true },
-              { y: "2025", v: "3.5", pct: 70, after: true },
-              { y: "2026", v: "3.7", pct: 74, after: true, current: true },
-            ].map((r) => (
-              <div class={`r-stat-bar-item${r.current ? " r-stat-bar-item--current" : ""}`}>
-                <span class="r-stat-bar-label">{r.y}</span>
-                <div class="r-stat-bar-track"><div class={`r-stat-bar-fill${r.after ? " r-stat-bar-fill--after" : ""}`} style={`--pct: ${r.pct}%;`}></div></div>
-                <span class="r-stat-bar-val">{r.v}</span>
-              </div>
-            ))}
-          </div>
-          <!-- VERIFY: confirm the 2024 score's Gartner publication date is
-               actually after this redesign's Q3 2024 ship date. Using the
-               brief's own safer fallback phrasing ("alongside", no "since")
-               until that's confirmed, since a wrong "since" would overstate
-               the timing of cause and effect. -->
-          <p class="r-stat-note">Flat 2022–2023, then up alongside other platform investment, not solely because of it. 2026 figure: Gartner Critical Capabilities for HCM Suites, Aug 2026.</p>
+          <p class="r-stat-line">Gartner Workforce Management score: 3.2 (2024) &rarr; 3.5 (2025), alongside other platform investment.</p>
+          <p class="r-stat-note">Not solely because of this redesign. <a href="https://darwinbox.com/blog/darwinbox-secures-challenger-position-in-gartner-magic-quadrant-for-second-year" target="_blank" rel="noopener">Source: Darwinbox, on its second-year Challenger position in the Gartner Magic Quadrant</a>.</p>
         </div>
 
         <blockquote class="r-quote-card">
@@ -1037,11 +1020,16 @@ const IMG = "/images/work/time-management";
   }
   .r-stat-bar-item--current .r-stat-bar-label,
   .r-stat-bar-item--current .r-stat-bar-val { color: var(--color-ink); font-weight: 700; }
+  .r-stat-line {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem;
+    color: var(--color-ink) !important; line-height: 1.4 !important; margin: 0 0 1rem !important;
+  }
   .r-stat-note {
     font-size: 0.8125rem !important; line-height: 1.5 !important; color: var(--color-ink-3) !important;
     margin: 1.5rem 0 0 !important; padding-top: 1.25rem;
     border-top: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
+  .r-stat-note a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-ink) 25%, transparent); }
 
   .r-case-section blockquote.r-quote-card {
     margin: 0; padding: 2rem 2.25rem; border-radius: 1.25rem;
