@@ -14,6 +14,7 @@ export default defineConfig({
   redirects: {
     "/work/time-management-system": "/work/time-management",
     "/work/time-management-system-v2": "/work/time-management",
+    "/work/time-management-draft": "/work/time-management",
     "/work/beyond-the-task": "/work/flows-journeys-playbooks",
     "/work/workflows-journeys": "/work/flows-journeys-playbooks",
     "/redesign": "/",

@@ -32,19 +32,16 @@ import Base from "../../layouts/Base.astro";
 import CaseHero from "../../components/CaseHero.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
-import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+import ContentNeeded from "../../components/ContentNeeded.astro";
 
 const IMG = "/images/work/time-management";
 ---
 
 <Base title="Redesigning Global Time Management | Kishore Sudhamalla" description="Time, attendance and payroll-adjacent infrastructure for a platform operating in 120+ countries, redesigned with zero dedicated investment in eight years behind it.">
-  <div class="container-pg r-version-row">
-    <LiveDraftSwitch active="live" liveHref="/work/time-management" draftHref="/work/time-management-draft" />
-  </div>
   <CaseHero
     eyebrow="Case study 01 · Darwinbox"
-    title="Redesigning Global Time Management."
-    lede="Time, attendance and payroll-adjacent infrastructure for a platform operating in 120+ countries: daily, compliance-dependent data with zero dedicated redesign investment in eight years."
+    title="Eight years of enterprise complexity. One system had to make sense of it."
+    lede="Time, attendance and leave for a platform in 120+ countries. The goal was never to remove the complexity. It was to make the right information and action clear to whichever role was looking: an employee, a manager or an HRBP."
     meta={[
       { k: "Role", v: "Senior Manager, UX · leading and hands-on" },
       { k: "Team", v: "2 designers · 2 PMs · 2 frontend devs" },
@@ -55,10 +52,15 @@ const IMG = "/images/work/time-management";
     poster={`${IMG}/tm-manager-dashboard-poster.jpg`}
     alt="Time Management manager dashboard"
     cards={[
-      { eyebrow: "Gartner · Workforce Management", value: "3.7", label: "2.9 in 2022 to 3.7 in 2026", note: "Flat at 2.9 for two years, then up every year this redesign has been live, alongside other platform investment, not solely because of it. Gartner Critical Capabilities for HCM Suites." },
-      { eyebrow: "Gartner · Critical Capabilities, 2026", value: "#2", label: "Globally in Applied AI, of 11 vendors", note: "Ahead of Workday, SAP and UKG. A company-wide ranking, not specific to this feature." },
+      { eyebrow: "Gartner · Workforce Management", value: "3.7", label: "2.9 in 2022 to 3.7 in 2026", note: "Gartner Critical Capabilities for HCM Suites, Aug 2026." },
     ]}
   />
+  <!--
+    The #2-globally-in-Applied-AI card that used to sit here is a company-
+    wide Gartner ranking, not something attributable to this feature. Moved
+    to /about instead (see about.astro's Senior Manager UX entry), so this
+    page's one remaining proof card is actually about this work.
+  -->
 
   <section class="container-pg r-exec" data-reveal>
     <SectionLabel icon="context">At a glance</SectionLabel>
@@ -77,7 +79,7 @@ const IMG = "/images/work/time-management";
       </div>
       <div>
         <p class="r-exec-k">Outcome</p>
-        <p class="r-exec-v">Shipped and validated with enterprise clients across SEA and MENA before global rollout. The layout pattern was later reused elsewhere on the platform. Darwinbox's Gartner Workforce Management score moved from 2.9 in 2022 to 3.7 in 2026, alongside this and other platform investment, not solely because of it.</p>
+        <p class="r-exec-v">Shipped and validated with enterprise clients across SEA and MENA before global rollout. The layout pattern was later reused elsewhere on the platform, and Darwinbox's Gartner Workforce Management rating improved over this period. Numbers and attribution in Impact, below.</p>
       </div>
     </div>
   </section>
@@ -88,6 +90,36 @@ const IMG = "/images/work/time-management";
       <FilmPlayer src={`${IMG}/tm-hero-film.mp4`} poster={`${IMG}/tm-hero-film-poster.jpg`} label="A short animated film of the Time Management redesign: the module before, one front door, and the employee, manager and HRBP dashboards it opened into" />
     </div>
     <p class="r-film-note">About 55 seconds, with sound. The dashboards are rebuilt from the shipped screens; names are demo data.</p>
+    <ContentNeeded note="Confirm whether AI tooling was used to help produce this film or the prototypes behind it. If so, this caption should say so directly; if not, leave as is." />
+  </section>
+
+  <section class="container-pg r-proof" data-reveal>
+    <SectionLabel icon="impact">In numbers</SectionLabel>
+    <!--
+      TODO [METRIC 1]: e.g. manager time saved per week, or clicks removed
+      from a daily task. Needs a real figure with a source before it ships.
+      TODO [METRIC 2]: e.g. dashboard adoption %, also needs a real figure.
+      Per the merge brief: "If I have no number, show only the Gartner
+      tile." Neither metric has a verified number yet, so only the one
+      tile with real, sourced data renders below.
+    -->
+    <div class="r-proof-strip">
+      <div class="r-proof-tile">
+        <p class="r-proof-eyebrow">Gartner · Workforce Management</p>
+        <p class="r-proof-value">2.9 &rarr; 3.7</p>
+        <p class="r-proof-label">2022 to 2026, out of 5</p>
+        <p class="r-proof-source">Gartner Critical Capabilities for HCM Suites, Aug 2026. See Impact for the full trend and attribution caveat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-pg r-led" data-reveal>
+    <SectionLabel icon="judgment">How I led it</SectionLabel>
+    <ul class="r-point-list r-point-list--tight">
+      <li>Design direction: I set the information architecture and drove the two decisions below.</li>
+      <li>Team: a staff designer, two PMs, two frontend developers.</li>
+    </ul>
+    <ContentNeeded note="One concrete example of how I aligned PMs/engineering on a contested call, or what I specifically gave the staff designer to own. Needs a real instance from the project, not a generic description." />
   </section>
 
   <article class="container-pg r-case">
@@ -112,6 +144,31 @@ const IMG = "/images/work/time-management";
         <li>Eight years of incremental requests had produced a system that was powerful but dense.</li>
         <li>Managers absorbed that density as exception fatigue, constantly re-deriving what needed attention instead of being told.</li>
       </ul>
+    </section>
+
+    <!-- Three roles, three questions -->
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">Three roles, three questions</SectionLabel>
+      <h2>One system, three different jobs.</h2>
+      <p>An employee wants to know where they stand. A manager wants to know who needs a decision today. An HRBP wants the pattern across the org. Before this, all three got variations of the same transactional screens.</p>
+      <div class="r-roles">
+        <div class="r-role">
+          <p class="r-role-n">Employee</p>
+          <p class="r-role-q">Where do I stand?</p>
+          <p class="r-role-v">My own leave balance, attendance record and pending requests, in one place instead of per-task screens.</p>
+        </div>
+        <div class="r-role">
+          <p class="r-role-n">Manager</p>
+          <p class="r-role-q">Who needs me today?</p>
+          <p class="r-role-v">Exceptions and approvals for their reports, surfaced rather than re-derived from a roster by hand.</p>
+        </div>
+        <div class="r-role">
+          <p class="r-role-n">HRBP</p>
+          <p class="r-role-q">What's true across the org?</p>
+          <p class="r-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
+        </div>
+      </div>
+      <p class="r-sys-note">One data foundation, three decision contexts, not three systems. These are role-based patterns observed in the product and in client conversations, not a formal persona study.</p>
     </section>
 
     <!-- Stage 3: Systems thinking & information architecture -->
@@ -169,6 +226,35 @@ const IMG = "/images/work/time-management";
       <p class="r-sys-note">
         This was also the platform's first ground-up revamp, a pivot from building to listening. So the layout study wasn't scoped to Time Management alone: it was run to settle a pattern every module could reuse.
       </p>
+    </section>
+
+    <!-- The configuration boundary -->
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">Where the line gets drawn</SectionLabel>
+      <h2>Flexibility where it matters. Consistency where it counts.</h2>
+      <p>Every customer configures its own compliance rules, shift structures and approval chains. That's the product. None of that means the dashboard should look different customer to customer.</p>
+      <p class="r-sub-label" style="margin-top: 0;">The configuration boundary</p>
+      <div class="r-boundary">
+        <div class="r-boundary-col">
+          <p class="r-boundary-k">Customer-specific business rules</p>
+          <p class="r-boundary-sub">Configurable, because no two customers run time the same way</p>
+          <ul class="r-point-list r-point-list--tight">
+            <li>Compliance rules, by country and by entity</li>
+            <li>Shift structures and rostering logic</li>
+            <li>Approval chains and sign-off hierarchy</li>
+          </ul>
+        </div>
+        <div class="r-boundary-col r-boundary-col--fixed">
+          <p class="r-boundary-k">Consistent experience architecture</p>
+          <p class="r-boundary-sub">Fixed, because every role still needs to find the same thing in the same place</p>
+          <ul class="r-point-list r-point-list--tight">
+            <li>The 2-column dashboard structure (below)</li>
+            <li>One structure, shared by employee, manager and HRBP roles</li>
+            <li>Where exceptions and approvals surface on screen</li>
+          </ul>
+        </div>
+      </div>
+      <p>A customer's business logic changes what data they see. It shouldn't change where they have to look for it. The column decision below is one place that rule held firm.</p>
 
       <div class="r-decisions">
         <div class="r-decision-prose">
@@ -204,16 +290,23 @@ const IMG = "/images/work/time-management";
             <li><b>Result:</b> all three dashboards shipped from it, with zero module switching.</li>
           </ul>
         </div>
-
       </div>
+    </section>
 
+    <!-- Beyond this module -->
+    <section class="r-case-section" data-reveal>
       <div class="r-pattern-reuse-wrap">
         <div class="r-decision-prose r-pattern-reuse">
           <p class="r-decision-tag">Beyond this module</p>
           <p class="r-pattern-lead">One layout, reused across the platform.</p>
           <p>
-            Neither decision stayed local to Time Management. The 2-column structure, one workspace plus one context panel, was formalized into a reusable pattern now standard for manager views elsewhere, including Journeys (status and assignment) and Learning Management (what's assigned to each report). Same bones, different data.
+            Neither decision stayed local to Time Management. The 2-column structure, one workspace plus one context panel, was formalized into a reusable pattern now standard for manager views elsewhere, including Journeys (status and assignment). Same bones, different data. The roster column sits at the same fraction of the frame in both, measured against the real screens, not just a visual resemblance.
           </p>
+          <!-- TODO [VERIFY]: a Learning Management screenshot showing the
+               same two-panel structure was claimed here previously but
+               never supplied. Removed rather than asserted without
+               evidence. Add it back, with its own screenshot, if/when
+               that comparison can actually be shown. -->
         </div>
 
         <div class="r-decision-visual r-decision-visual--wide">
@@ -446,7 +539,12 @@ const IMG = "/images/work/time-management";
               </div>
             ))}
           </div>
-          <p class="r-stat-note">Flat 2022–2023, then up every year since this redesign shipped, alongside other platform investment, not solely because of it. 2026 figure: Gartner Critical Capabilities for HCM Suites, Aug 2026.</p>
+          <!-- VERIFY: confirm the 2024 score's Gartner publication date is
+               actually after this redesign's Q3 2024 ship date. Using the
+               brief's own safer fallback phrasing ("alongside", no "since")
+               until that's confirmed, since a wrong "since" would overstate
+               the timing of cause and effect. -->
+          <p class="r-stat-note">Flat 2022–2023, then up alongside other platform investment, not solely because of it. 2026 figure: Gartner Critical Capabilities for HCM Suites, Aug 2026.</p>
         </div>
 
         <blockquote class="r-quote-card">
@@ -464,23 +562,24 @@ const IMG = "/images/work/time-management";
       </div>
 
       <p class="r-sys-close">
-        Scaled across the same 120+ countries and customer-specific compliance configurations described at the start: one information architecture, three roles, zero module switching, and a system built to take on the next jurisdiction without a redesign.
+        Scaled across the same 120+ countries and customer-specific compliance configurations described at the start: one information architecture, three roles served from it, and a system built to take on the next jurisdiction without a redesign.
       </p>
     </section>
 
     <!-- Closing judgment note -->
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="judgment">Judgment</SectionLabel>
-      <h2>What I'd lock in earlier next time.</h2>
+      <h2>The hardest decisions should happen before the first screen is drawn.</h2>
       <p class="r-judgment-lead">What I would change if I ran it back.</p>
       <ul class="r-point-list">
         <li>
           <b>Commit to the data model earlier.</b> We lost weeks chasing the theoretical flexibility of a three-column layout. The data hierarchy had already given us the answer; we just spent too long trying to make paper flexibility win over structural clarity.
         </li>
         <li>
-          <b>Get real-world eyes on wireframes, not polished code.</b> Taking our roadshow prototype out across Singapore, the Philippines, and Dubai delivered our highest-fidelity validation, but it landed too late in the cycle. Because the screens were nearly final, the incredible client feedback had to go into a backlog ticket instead of shaping the architecture. Showing rougher concepts sooner would have let the market actually steer the build rather than just applaud the finish line.
+          <b>Get real-world eyes on wireframes, not polished code.</b> Taking our roadshow prototype out across Singapore, the Philippines, and Dubai delivered our most useful validation, but it landed too late in the cycle. Because the screens were nearly final, strong client feedback had to go into a backlog ticket instead of shaping the architecture. Showing rougher concepts sooner would have let the market actually steer the build rather than just applaud the finish line.
         </li>
       </ul>
+      <p class="r-ai-link">The same information-layer thinking carries into my agentic AI work. See the <a href="/ai-lab">AI Lab</a>.</p>
     </section>
   </article>
 </Base>
@@ -565,7 +664,6 @@ const IMG = "/images/work/time-management";
 </script>
 
 <style>
-  .r-version-row { padding-top: clamp(1rem, 3vw, 1.5rem); display: flex; justify-content: flex-end; }
   /* ── Shared calm-card tokens: flat 3%-ink-tint surface, hairline 7%-ink
        border, no shadows, 420ms hover to 6% / 16%. ── */
   .r-exec { padding-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
@@ -587,6 +685,30 @@ const IMG = "/images/work/time-management";
   .r-film-frame { border: 1px solid var(--color-border); border-radius: 1.25rem; overflow: hidden; background: #000; max-width: 72rem; }
   .r-film-frame video { display: block; width: 100%; height: auto; }
   .r-film-note { font-size: 0.8125rem; color: var(--color-ink-3); margin: 0.75rem 0 0; }
+
+  /* Proof strip: a one-tile row today (only Gartner has a verified,
+     sourced number), built as a strip so a second/third tile drops in
+     cleanly once those metrics exist. */
+  .r-proof { padding-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  .r-proof-strip { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 700px) { .r-proof-strip { grid-template-columns: repeat(3, 1fr); } }
+  .r-proof-tile {
+    grid-column: span 1;
+    padding: 1.5rem 1.6rem; border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
+  }
+  .r-proof-eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .r-proof-value { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; letter-spacing: -0.02em; color: var(--color-ink); margin: 0 0 0.3rem; }
+  .r-proof-label { font-size: 0.8125rem; color: var(--color-ink-2); margin: 0 0 1rem; }
+  .r-proof-source { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; padding-top: 0.85rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent); }
+
+  .r-led { padding-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  .r-led .r-point-list { max-width: var(--measure); margin-bottom: 1.25rem; }
+
+  .r-ai-link { font-size: 0.9375rem !important; color: var(--color-ink-3) !important; margin-top: 1.5rem !important; }
+  .r-ai-link a { color: var(--color-ink-2); }
+
   .r-case { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
   .r-case-section > :is(p, h2, h3, blockquote, ul, ol, .r-case-label, .cn, .r-decisions, .r-sub-label) { max-width: var(--measure); }
   .r-case-section { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
@@ -677,6 +799,26 @@ const IMG = "/images/work/time-management";
     display: block; margin-top: 0.75rem; font-size: 0.8125rem; font-style: normal; color: var(--color-ink-3);
   }
 
+  /* Three role cards: flat and type-led, deliberately not another
+     bordered-pill grid competing with the exec-grid/roster grids nearby. */
+  .r-roles { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.75rem 0; max-width: var(--measure-head); }
+  @media (min-width: 700px) { .r-roles { grid-template-columns: repeat(3, 1fr); } }
+  .r-role { background: var(--color-bg); padding: 1.5rem 1.4rem; }
+  .r-role-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .r-role-q { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
+  .r-role-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  /* Configuration boundary: two plain columns, a quiet accent rule marking
+     the fixed side, so it reads as a framework rather than another card. */
+  .r-boundary { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 1.25rem 0 2rem; max-width: var(--measure-head); }
+  @media (min-width: 700px) { .r-boundary { grid-template-columns: repeat(2, 1fr); } }
+  .r-boundary-col { padding-top: 1rem; border-top: 2px solid var(--color-border); }
+  .r-boundary-col--fixed { border-top-color: #e8604a; }
+  .r-boundary-k { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.4rem; }
+  .r-boundary-sub { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-3); margin: 0 0 1rem; }
+  .r-boundary .r-point-list { gap: 0.6rem; margin-bottom: 0; }
+  .r-boundary .r-point-list li { font-size: 0.9375rem; }
+
   .r-decisions { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
 
   /* Sits outside .r-decisions (and outside the --measure cap every other
@@ -743,7 +885,11 @@ const IMG = "/images/work/time-management";
     display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0;
   }
   .r-craft-compare { grid-template-columns: repeat(2, 1fr); }
-  .r-craft-grid { grid-template-columns: repeat(3, 1fr); }
+  /* Was a 3-up grid at 4:3 cover-cropped, which left each dashboard too
+     small to actually read and cropped content off the top/bottom of a
+     wider screen. One per row, at the recording's own aspect ratio (no
+     crop), so the UI is legible rather than a thumbnail. */
+  .r-craft-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 52rem; }
   .r-craft-compare figure, .r-craft-grid figure { margin: 0; }
   .r-media-frame {
     padding: 0.5rem; border-radius: 1.25rem;
@@ -760,13 +906,11 @@ const IMG = "/images/work/time-management";
   .r-craft-compare img, .r-craft-grid video {
     width: 100%; border-radius: 0.75rem; display: block;
   }
-  /* The three dashboard recordings are each their own native aspect ratio,
-     so without a shared ratio the HRBP card rendered visibly shorter than
-     Employee and Manager despite identical column widths. */
-  .r-craft-grid video { aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+  .r-craft-grid video { height: auto; object-fit: contain; }
   .r-craft-compare figcaption, .r-craft-grid figcaption {
     margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-ink-3);
   }
+  .r-craft-grid figcaption { font-size: 0.9375rem; color: var(--color-ink-2); max-width: var(--measure); }
   .r-craft-note { margin-top: 1.5rem; margin-bottom: 0.75rem; }
 
   .r-impact {
