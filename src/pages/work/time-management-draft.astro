@@ -173,20 +173,24 @@ const IMG = "/images/work/time-management";
       </p>
       <div class="td-pattern-grid">
         <figure>
+          <div class="td-pattern-legend" aria-hidden="true">
+            <span class="td-pattern-legend-roster">Roster</span>
+            <span class="td-pattern-legend-panel">Context panel</span>
+          </div>
           <div class="td-media-frame td-media-frame--wide td-pattern-annotated">
             <img src={`${IMG}/pattern-reuse/time-management-pattern.webp`} alt="Time Management manager view: reportee roster on the left, a summary of present days, leaves and overtime plus insights on the right" loading="lazy" />
             <span class="td-pattern-divider" aria-hidden="true"></span>
-            <span class="td-pattern-label td-pattern-label--roster">Roster</span>
-            <span class="td-pattern-label td-pattern-label--panel">Context panel</span>
           </div>
           <figcaption>Time Management &middot; Reportee Analysis</figcaption>
         </figure>
         <figure>
+          <div class="td-pattern-legend" aria-hidden="true">
+            <span class="td-pattern-legend-roster">Roster</span>
+            <span class="td-pattern-legend-panel">Context panel</span>
+          </div>
           <div class="td-media-frame td-media-frame--wide td-pattern-annotated">
             <img src={`${IMG}/pattern-reuse/journeys-pattern.webp`} alt="Journeys manager view reusing the same two-panel structure: reportee roster on the left, ongoing and assignable journeys on the right" loading="lazy" />
             <span class="td-pattern-divider" aria-hidden="true"></span>
-            <span class="td-pattern-label td-pattern-label--roster">Roster</span>
-            <span class="td-pattern-label td-pattern-label--panel">Context panel</span>
           </div>
           <figcaption>Journeys &middot; Reportee Journey Status</figcaption>
         </figure>
@@ -511,16 +515,17 @@ const IMG = "/images/work/time-management";
     position: absolute; left: 22%; top: 0.5rem; bottom: 0.5rem; width: 1px;
     background: color-mix(in srgb, var(--color-ink) 35%, transparent);
   }
-  .td-pattern-label {
-    position: absolute; top: 0.9rem;
+  /* Labels used to sit as opaque badges on top of the screenshot itself,
+     covering real UI in the roster/nav corner. Moved above the frame as a
+     plain legend row instead, split at the same 22% the divider uses, so
+     the screenshots stay untouched and legible. */
+  .td-pattern-legend {
+    display: flex; margin-bottom: 0.5rem;
     font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-    padding: 0.3rem 0.55rem; border-radius: 0.35rem;
-    background: color-mix(in srgb, var(--color-bg) 88%, transparent); color: var(--color-ink-2);
-    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
-    backdrop-filter: blur(2px);
+    color: var(--color-ink-3);
   }
-  .td-pattern-label--roster { left: 0.9rem; }
-  .td-pattern-label--panel { left: calc(22% + 0.9rem); }
+  .td-pattern-legend-roster { width: 22%; }
+  .td-pattern-legend-panel { width: 78%; }
   .td-pattern-diff { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--color-border); max-width: var(--measure-head); }
   @media (min-width: 700px) { .td-pattern-diff { grid-template-columns: repeat(2, 1fr); } }
   .td-pattern-diff p:not(.td-sub-label) { font-size: 0.9375rem; margin: 0; }
