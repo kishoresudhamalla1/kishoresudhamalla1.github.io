@@ -286,19 +286,19 @@ const IMG = "/images/work/time-management";
       <div class="td-roadshow-locations">
         <span>Singapore</span><span>Philippines</span><span>Indonesia</span><span>Dubai, UAE</span>
       </div>
+      <p class="td-roadshow-sub">On the ground</p>
       <div class="td-roadshow-grid">
-        <figure class="td-roadshow-hero">
-          <img src={`${IMG}/roadshow/session-studio-tiered.webp`} alt="Presenting the redesigned time dashboard to a client team in a tiered studio space" loading="lazy" style="object-position: 68% center;" />
-        </figure>
-        <figure>
-          <img src={`${IMG}/roadshow/session-boardroom-dashboard.webp`} alt="Presenting the manager dashboard to a client team in a boardroom" loading="lazy" style="object-position: 82% center;" />
-        </figure>
-        <figure>
-          <img src={`${IMG}/roadshow/busy-bees-team.webp`} alt="The team at Busy Bees International after a roadshow session" loading="lazy" />
-        </figure>
-        <figure>
-          <img src={`${IMG}/roadshow/toyota-team.webp`} alt="The team with client stakeholders at Toyota" loading="lazy" />
-        </figure>
+        {[
+          { f: "session-studio-tiered", alt: "Presenting the redesigned time dashboard to a client team in a tiered studio space", hero: true, posX: "68%" },
+          { f: "session-boardroom-dashboard", alt: "Presenting the manager dashboard to a client team in a boardroom" },
+          { f: "session-classroom", alt: "A larger roadshow session presented to client staff in a classroom setting", posX: "85%" },
+          { f: "session-manila-boardroom", alt: "A working session reviewing the designs with a client team" },
+          { f: "busy-bees-team", alt: "The team at Busy Bees International after a roadshow session" },
+        ].map((p) => (
+          <figure class={p.hero ? "td-roadshow-hero" : ""}>
+            <img src={`${IMG}/roadshow/${p.f}.webp`} alt={p.alt} loading="lazy" style={p.posX ? `object-position: ${p.posX} center;` : undefined} />
+          </figure>
+        ))}
       </div>
       <blockquote class="td-quote">
         "Time dashboard with only leave data, what would it look like?"
@@ -569,12 +569,29 @@ const IMG = "/images/work/time-management";
     font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em;
     padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2);
   }
-  .td-roadshow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 0 0 1.75rem; }
-  @media (min-width: 700px) { .td-roadshow-grid { grid-template-columns: repeat(4, 1fr); } }
-  .td-roadshow-grid figure { margin: 0; border-radius: 0.875rem; overflow: hidden; aspect-ratio: 3 / 4; }
+  .td-roadshow-sub {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-ink-3); margin: 0 0 0.85rem;
+  }
+  /* Same asymmetric collage as the Live page: one hero presenting shot
+     plus four supporting photos, not an evenly-cropped grid - a uniform
+     portrait crop was cutting the standing presenter out of frame on
+     some photos, so this reuses Live's exact photo set and tuned crop
+     positions instead of re-deriving them. */
+  .td-roadshow-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 9rem;
+    gap: 0.75rem; margin: 0 0 1.75rem;
+  }
+  @media (min-width: 700px) {
+    .td-roadshow-grid { grid-template-columns: 1.3fr 1fr 1fr; grid-auto-rows: 10rem; }
+  }
+  .td-roadshow-grid figure {
+    margin: 0; overflow: hidden; border-radius: 1rem; height: 100%;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+  }
   .td-roadshow-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .td-roadshow-hero { grid-column: span 2; aspect-ratio: 3 / 2 !important; }
-  @media (max-width: 699px) { .td-roadshow-hero { grid-column: span 2; } }
+  .td-roadshow-hero { grid-row: span 2; }
+  @media (min-width: 700px) { .td-roadshow-hero { grid-column: 1; grid-row: 1 / 3; } }
 
   /* 08 — Impact: same stat-bar treatment as the live page, independent
      markup, no shared class names between the two files. */
