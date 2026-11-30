@@ -1,6 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AiLabs from "../../ai-labs/index";
+import SectionLabel from "../../components/SectionLabel.astro";
+
+// Reuse the real demo's own tokens and pattern-01 styles so the
+// before/after mock in the Reflection section is built from the same
+// classes the live widget renders with, not a one-off illustration.
+import "../../ai-labs/_shared/tokens.css";
+import "../../ai-labs/01-intent-understanding/styles.css";
 ---
 
 <Base title="Agent UX patterns | AI Lab | Kishore Sudhamalla" description="Twenty-two agent UX patterns, built to be clicked. Each demo is a simulated agent with scripted latency and failures, no real model.">
@@ -11,9 +18,147 @@ import AiLabs from "../../ai-labs/index";
       Each demo is a simulated agent with scripted latency and failures. Nothing here calls a real model. The point is the interaction design: what the person sees, decides and can undo at each moment.
     </p>
   </section>
-  <section class="container-pg pt-body">
+  <section class="container-pg pt-body" data-reveal>
     <AiLabs client:only="react" />
   </section>
+
+  <article class="container-pg pt-case">
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="context">01. The problem</SectionLabel>
+      <h2>A guideline tells you what to aim for, not what it costs to follow.</h2>
+      <p>
+        <a href="https://pair.withgoogle.com/guidebook" target="_blank" rel="noreferrer">Google's PAIR Guidebook</a> and <a href="https://www.microsoft.com/en-us/haxtoolkit/design-patterns/" target="_blank" rel="noreferrer">Microsoft's HAX Toolkit</a> both give good advice: check before acting, show your reasoning, let people undo things. I agree with almost all of it. But a written principle skips the hardest part, the actual number behind it.
+      </p>
+      <p>
+        "Check before acting if you're not sure" sounds simple until you decide what counts as sure. Does the agent ask at 50% confidence, or wait for 90%? Set the bar too low and it interrupts people about things it was already right about. Set it too high and it quietly guesses. The guideline doesn't make that call. Something has to.
+      </p>
+    </section>
+
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="systems">02. What already exists</SectionLabel>
+      <h2>I checked before building anything, same as I did for Design Ops.</h2>
+      <p>
+        None of it lets you set the number yourself and watch what happens on either side of it. That's the one thing a written page can't do, which is why these are built as working code instead of another list.
+      </p>
+
+      <div class="land-head">
+        <span class="land-h">Source</span>
+        <span class="land-h">What it optimises for</span>
+        <span class="land-h">What it leaves open</span>
+      </div>
+      <div class="land">
+        <div class="land-row">
+          <p class="land-n"><a href="https://pair.withgoogle.com/guidebook" target="_blank" rel="noreferrer">Google PAIR Guidebook</a></p>
+          <p class="land-a">A shared vocabulary for AI teams: how to think about trust, explainability, feedback.</p>
+          <p class="land-b">Written guidance, not something you can click through. You still have to invent the actual screen yourself.</p>
+        </div>
+        <div class="land-row">
+          <p class="land-n"><a href="https://www.microsoft.com/en-us/haxtoolkit/design-patterns/" target="_blank" rel="noreferrer">Microsoft HAX Toolkit</a></p>
+          <p class="land-a">Research-backed rules, each shown with a real example from a shipped product.</p>
+          <p class="land-b">Each rule gets one screenshot. You can't actually use it or try it yourself.</p>
+        </div>
+        <div class="land-row">
+          <p class="land-n">Assorted "AI UX patterns" roundups</p>
+          <p class="land-a">Quick, up to date surveys of what's trending in agent interfaces.</p>
+          <p class="land-b">Written to skim, not built for testing a real number or a real piece of wording against an actual interaction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="craft">03. Why these 22, and why three groups</SectionLabel>
+      <h2>The three groups aren't a filing system.</h2>
+      <p>
+        They're the order a person actually moves through one request to an agent.
+      </p>
+
+      <div class="cards cards--3">
+        <div class="card">
+          <p class="card-t">Understanding</p>
+          <p class="card-b">Comes first. Most agent failures start before it acts, at the moment it decides what you meant.</p>
+        </div>
+        <div class="card">
+          <p class="card-t">Acting</p>
+          <p class="card-b">Everything from there: how it plans, how much it does on its own, what you see while it runs.</p>
+        </div>
+        <div class="card">
+          <p class="card-t">Trusting and recovering</p>
+          <p class="card-b">What happens after. Can you fix what it gave you, tell why it said what it said, get out cleanly when it's wrong.</p>
+        </div>
+      </div>
+
+      <p class="pt-close">
+        Twenty-two isn't a round number. It's how many distinct moments were left once I'd cut the ones that were really the same decision wearing a different label.
+      </p>
+    </section>
+
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="impact">04. One number is the decision</SectionLabel>
+      <h2>Take Intent Understanding, pattern 01.</h2>
+      <p>
+        Three situations to try: a clear request, an ambiguous one, one that's out of scope. Underneath is a single slider, the ask-first threshold, set at 75%. Below that confidence the agent asks before acting. Above it, it just goes.
+      </p>
+      <p>
+        That number is the whole design decision. Set it too low and the agent interrupts on things it was already right about, training people to stop reading its questions. Set it too high and it quietly guesses, and the first sign of a problem is the wrong outcome, not a question you could have caught. A written principle doesn't tell you where 75 should sit. That only shows up once you build the slider and watch both failure directions happen.
+      </p>
+      <p>
+        Evaluation and Observability, pattern 20, works the same way: a simple log of pass, fail and partial runs, built the way a tool called LangSmith shows engineers what happened. The real question isn't whether teams should track agent quality, it's what that record looks like to someone who isn't an engineer and can't read a raw log. Same problem Design Ops solves when it turns a system error into something a non-engineer can act on.
+      </p>
+    </section>
+
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="judgment">05. What this is and isn't</SectionLabel>
+      <h2>Every agent here is scripted.</h2>
+      <p>
+        Fixed latency, fixed failures, fixed responses. No real model is called, and the page says so. That's a stated trade-off, not a hidden gap.
+      </p>
+      <p>
+        Each pattern answers one question: what should the person see, decide and be able to undo at this moment. That question has the same answer whether the model behind it is Claude, GPT or a scripted stand-in. Testing against a real model would tell you about that model. It wouldn't tell you anything new about the interaction design, which is the only thing being claimed here.
+      </p>
+    </section>
+
+    <section class="pt-case-section" data-reveal>
+      <SectionLabel icon="judgment">06. Reflection</SectionLabel>
+      <h2>What building 22 of these actually taught me.</h2>
+
+      <div class="pt-compare labs">
+        <div class="pt-compare-col">
+          <p class="pt-compare-label">First version</p>
+          <div class="lab-panel pt-mock">
+            <p class="iu-q">Move this to tomorrow morning. Proceed?</p>
+            <div class="pt-raw-row"><span class="pt-raw-btn">Yes</span><span class="pt-raw-btn">No</span></div>
+            <p class="iu-q">Notify Dana of the change. Proceed?</p>
+            <div class="pt-raw-row"><span class="pt-raw-btn">Yes</span><span class="pt-raw-btn">No</span></div>
+          </div>
+        </div>
+        <div class="pt-compare-col">
+          <p class="pt-compare-label">Shipped version</p>
+          <div class="lab-panel pt-mock">
+            <div class="iu-confidence" style="margin-bottom: 1rem;">
+              <span class="iu-meter"><i class="tone-warn"></i><i></i><i></i></span>
+              <span class="lab-badge lab-badge--warn">Checking first</span>
+            </div>
+            <p class="iu-q">Which of these did you mean?</p>
+            <div class="lab-row">
+              <span class="lab-chip">Fix formatting and typos</span>
+              <span class="lab-chip">Cut it down to one page</span>
+              <span class="lab-chip">Remove outdated figures</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="pt-compare-caption">
+        Same kind of request. The first version asked twice for things it was already right about. The shipped version only asks when it's actually unsure, and shows why.
+      </p>
+
+      <ul class="r-point-list">
+        <li><b>Pattern 01 took the most rework.</b> The first version asked for confirmation on almost everything, because "when in doubt, ask" felt safe. It wasn't: it just swapped "the agent got it wrong" for "the agent won't stop asking." I only saw that once I'd built the slider and dragged it down myself.</li>
+        <li><b>Building these changed how I read PAIR and HAX.</b> Both are good, careful documents, but neither forces you to pick an actual number or word. Writing 22 of these forced 22 real decisions, and I got more than a few wrong on the first pass.</li>
+        <li><b>If I had to cut this to 5:</b> pattern 01 (the confidence threshold), pattern 20 (evaluation and observability), plus three from "trusting and recovering." That's the part most portfolios skip, and the part that decides whether anyone keeps using the thing after the first mistake.</li>
+        <li><b>Honest limitation:</b> everything here is scripted, and the page says so. Right call for arguing interaction design on its own, but it means I haven't tested these decisions against a model that can actually surprise me. Next step: wire a couple of these into a real model and see which of my "defensible" decisions survive.</li>
+      </ul>
+    </section>
+  </article>
 </Base>
 
 <style>
@@ -22,5 +167,74 @@ import AiLabs from "../../ai-labs/index";
   .pt-eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 1.25rem; }
   .pt-hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.875rem, 4.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-ink); margin: 0 0 1.25rem; }
   .pt-lede { font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink-2); margin: 0; max-width: var(--measure); }
-  .pt-body { padding-block: 1rem clamp(4rem, 8vw, 6rem); }
+  .pt-body { padding-block: 1rem clamp(3rem, 6vw, 4rem); }
+
+  /* ── narrative sections ── */
+  .pt-case { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .pt-case-section {
+    padding-block: clamp(2.25rem, 5vw, 3.25rem);
+    border-top: 1px solid var(--color-border);
+  }
+  .pt-case-section:first-child { border-top: none; padding-top: 0; }
+  .pt-case-section > :is(p, h2, .land-head, .land, .cards, .pt-compare, .pt-compare-caption, ul) {
+    max-width: var(--measure);
+  }
+  .pt-case-section h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -0.02em;
+    color: var(--color-ink); margin: 0 0 1.25rem; max-width: var(--measure-head);
+  }
+  .pt-case-section p { font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem; }
+  .pt-case-section a {
+    color: var(--color-ink); text-decoration: underline;
+    text-decoration-color: var(--color-border); text-underline-offset: 2px;
+  }
+  .pt-case-section a:hover { text-decoration-color: var(--color-ink-3); }
+  .pt-close { color: var(--color-ink-3) !important; font-size: 0.9375rem !important; margin-top: 0.25rem !important; }
+
+  /* ── landscape list, same convention as the Design Ops case study ── */
+  .land { border-top: 1px solid var(--color-border); }
+  .land-row {
+    display: grid; grid-template-columns: 1fr; gap: 0.35rem 1.5rem;
+    padding: 1.35rem 0; border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 880px) { .land-row { grid-template-columns: 13rem 1fr 1fr; } }
+  .land-n { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); }
+  .land-a { font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-2); }
+  .land-b { font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-3); }
+  .land-h { display: none; }
+  @media (min-width: 880px) {
+    .land-head { display: grid; grid-template-columns: 13rem 1fr 1fr; gap: 1.5rem; padding-bottom: 0.7rem; }
+    .land-h {
+      display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--color-ink-3);
+    }
+  }
+
+  /* ── three-group cards ── */
+  .cards { display: grid; gap: 1rem; }
+  @media (min-width: 800px) { .cards--3 { grid-template-columns: repeat(3, 1fr); } }
+  .card { border: 1px solid var(--color-border); border-radius: 1rem; padding: 1.4rem 1.5rem; background: var(--color-bg); }
+  .card-t { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); margin-bottom: 0.5rem; }
+  .card-b { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
+
+  /* ── reflection pointers ──*/
+  .r-point-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+  .r-point-list li { position: relative; font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); padding-left: 1.5rem; }
+  .r-point-list li::before { content: "–"; position: absolute; left: 0; top: 0; color: var(--color-ink-3); }
+  .r-point-list li b { color: var(--color-ink); font-weight: 600; }
+
+  /* ── before / after mock, built from the real pattern-01 classes ── */
+  .pt-compare { display: grid; gap: 1.25rem; margin: 1.75rem 0 1rem; }
+  @media (min-width: 760px) { .pt-compare { grid-template-columns: 1fr 1fr; } }
+  .pt-compare-col { display: flex; flex-direction: column; gap: 0.6rem; }
+  .pt-compare-label { font-size: 0.8125rem; color: var(--color-ink-3); margin: 0; }
+  .pt-mock { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; }
+  .pt-raw-row { display: flex; gap: 0.5rem; margin: -0.3rem 0 0.4rem; }
+  .pt-raw-btn {
+    font-size: 0.8125rem; color: var(--color-ink-2);
+    border: 1px solid var(--color-border); border-radius: 0.3rem;
+    padding: 0.3rem 0.75rem; background: var(--color-surface);
+  }
+  .pt-compare-caption { font-size: 0.9375rem !important; color: var(--color-ink-3) !important; }
 </style>
