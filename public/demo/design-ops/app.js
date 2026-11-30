@@ -3816,11 +3816,82 @@ function openTicketPanel(key) {
   if (cfg.url) {
     _fetchTicketPanelDetails(key, cfg, t);
   } else {
-    var body = document.getElementById("tp-live-section");
-    if (body) body.innerHTML =
-      '<div style="text-align:center;padding:16px;color:var(--t3);font-size:12px">Connect Jira in Settings to load description &amp; comments.'
-      + '<div style="margin-top:10px"><button onclick="closeTicketPanel();openSettings()" style="padding:6px 14px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;cursor:pointer">Open Settings</button></div></div>';
+    _renderSampleTicketDetails(t);
   }
+}
+
+// ── Sample description + comments for the public demo. There's no live Jira here for a
+// visitor to read real ones from, and a "Connect Jira" prompt on every single ticket makes
+// the whole board look unfinished rather than like a working tool. So this builds a plausible
+// description and comment thread entirely from the ticket's OWN fields (summary, type, module,
+// status, risk flags, its existing short note) rather than static placeholder text, so every
+// ticket gets something specific to it, and it's deterministic (same ticket, same content on
+// every visit, not re-rolled per page load).
+function sampleTicketDetails(t) {
+  if (!t) return { descriptionHtml: '<span style="color:var(--t3);font-style:italic">No description</span>', comments: [] };
+  var m = moduleById(t.module);
+  var d = designerById(t.assignee);
+  var pm = podManagerOf(t.pod);
+  var moduleName = m ? m.name : "this area";
+  var typeLine = {
+    "New Feature": "This is net-new surface area, nothing existing to retrofit against.",
+    "Revamp":      "This replaces an existing flow rather than adding a new one alongside it.",
+    "Pattern":     "This is a reusable design-system pattern, not a one-off screen.",
+    "Research":    "This is a research spike to de-risk the approach before design starts.",
+    "UX Signoff":  "This is a signoff pass on engineering's build, not new design work."
+  }[t.type] || "";
+
+  var descHtml =
+      '<p style="margin:0 0 8px">' + escapeHtml(t.summary) + ', in ' + escapeHtml(moduleName) + '. ' + escapeHtml(typeLine) + '</p>'
+    + '<p style="margin:0 0 8px"><strong>Why now: </strong>' + escapeHtml(t.comments || "Prioritized for this quarter's roadmap.") + '</p>'
+    + '<p style="margin:0 0 6px"><strong>Acceptance criteria</strong></p>'
+    + '<ul style="margin:0 0 8px;padding-left:18px">'
+    +   '<li>Hi-fi matches the design-system components already shipped for ' + escapeHtml(moduleName) + '</li>'
+    +   '<li>Reviewed by ' + escapeHtml(pm ? pm.name : "the pod lead") + ' before final sign-off</li>'
+    +   '<li>No net-new accessibility regressions, contrast, focus order, labels</li>'
+    + '</ul>';
+
+  var comments = [];
+  // 1. The assignee's own working note, reusing the ticket's existing short status comment
+  // rather than inventing a second, competing description of the same ticket.
+  if (t.comments) comments.push({ author: d ? d.name : "Assignee", when: t.lastUpdated, text: t.comments });
+  // 2. A pod-lead comment, templated off the ticket's actual status.
+  var mgrNote;
+  if (t.status === "Done")          mgrNote = "Nice work, this is signed off. Closing it out.";
+  else if (t.status === "In Review") mgrNote = "Looking at this today, will leave inline notes if anything needs a tweak.";
+  else if (t.status === "In Progress") mgrNote = "Thanks for the update, flag me if the date's at risk.";
+  else mgrNote = "Flagging this in our next pod sync so it doesn't slip further.";
+  comments.push({ author: pm ? pm.name : "Pod Lead", when: t.lastUpdated, text: mgrNote });
+  // 3. A bot nudge, only for tickets the board itself has actually flagged, so this mirrors
+  // what the rest of the dashboard is already saying about the ticket rather than adding noise.
+  var flags = ticketFlags(auditTicket(t));
+  if (flags.length) {
+    comments.push({ author: "Design Ops Bot", when: TODAY, text: "Auto-flagged: " + flags.map(function(f){ return f.label; }).join(", ") + ". Please update the ticket or confirm the dates." });
+  }
+  return { descriptionHtml: descHtml, comments: comments };
+}
+
+function _renderSampleTicketDetails(t) {
+  var body = document.getElementById("tp-live-section");
+  if (!body) return;
+  var sample = sampleTicketDetails(t);
+  var commentsHtml = sample.comments.length === 0
+    ? '<div style="font-size:11px;color:var(--t3);font-style:italic">No comments yet</div>'
+    : sample.comments.map(function(c) {
+        var when = c.when ? new Date(c.when).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }) : "";
+        return '<div style="padding:10px 0;border-bottom:1px solid var(--bg)">'
+          + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:11px;font-weight:700;color:var(--t1)">' + escapeHtml(c.author) + '</span><span style="font-size:10px;color:var(--t3)">' + when + '</span></div>'
+          + '<div style="font-size:12px;color:var(--t2);line-height:1.5">' + escapeHtml(c.text) + '</div>'
+          + '</div>';
+      }).join("");
+
+  body.innerHTML =
+      '<div style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:8px">Description</div>'
+    + '<div style="font-size:12px;color:var(--t2);line-height:1.6">' + sample.descriptionHtml + '</div>'
+    + '<div style="border-top:1px solid var(--bg);margin:16px 0"></div>'
+    + '<div style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:8px">Comments (' + sample.comments.length + ')</div>'
+    + commentsHtml
+    + '<div style="margin-top:14px;text-align:center"><span style="font-size:10px;color:var(--t3);font-style:italic">Sample activity shown below, connect Jira in Settings to load the real description &amp; comments.</span></div>';
 }
 
 function closeTicketPanel() {
