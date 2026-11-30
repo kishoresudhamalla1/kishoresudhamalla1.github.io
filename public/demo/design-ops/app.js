@@ -223,7 +223,7 @@ function renderPodManagerModal() {
     + '<div style="margin-bottom:16px">'
     + '<div style="font-size:11px;color:var(--t3);margin-bottom:8px">Create a new pod</div>'
     + '<div style="display:flex;gap:8px">'
-    + '<input id="pod-new-name" placeholder="Pod name, e.g. Kishore\'s Pod" style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--t1)" onkeydown="if(event.key===\'Enter\')addNewPod()">'
+    + '<input id="pod-new-name" placeholder="Pod name, e.g. Growth Pod" style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--t1)" onkeydown="if(event.key===\'Enter\')addNewPod()">'
     + '<button onclick="addNewPod()" style="padding:7px 14px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer">Add Pod</button>'
     + '</div></div>';
 
@@ -1549,7 +1549,7 @@ function renderIntel() {
       body: "Zero tickets closed in the past 7 days. Check if work is stuck in review or blocked upstream." });
   }
 
-  // dot-grid decoration used on each card (matches Darwinbox card reference)
+  // dot-grid decoration used on each card
   var dotGrid = '<svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18;display:block">'
     + (function(){
         var d=""; var cols=5, rows=4, cx=8, cy=8, gap=13;
