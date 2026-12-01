@@ -8,7 +8,6 @@
  * Design Ops and Flows/Journeys/Playbooks case studies, not invented stats.
  */
 import Base from "../layouts/Base.astro";
-import PaperCards from "../components/PaperCards.astro";
 import FlagshipCard from "../components/FlagshipCard.astro";
 import SectionLabel from "../components/SectionLabel.astro";
 
@@ -16,30 +15,6 @@ import SectionLabel from "../components/SectionLabel.astro";
 // "Try live prototype" / embed.
 const PROTOTYPE_URL = "/demo/agent-control-plane/index.html";
 
-const WORK = [
-  {
-    n: "01",
-    short: "Flows to Playbooks",
-    word: "PLAYBOOKS", l1: "Product strategy.", l2: "Journeys shipped.", ptitle: "Orchestrating Moments That Matter.",
-    pblurb: "The AI proposes a plan and the admin approves it before anything runs. We looked at letting the AI act on its own with a review afterward, and rejected it. A person should decide before the change happens, not after.",
-    kicker: "01 · Product strategy · Web app",
-    title: "From Flows → Journeys → AI Playbooks",
-    tags: ["Product strategy", "Workflow design", "AI-native experiences"],
-    href: "/work/flows-journeys-playbooks",
-    featured: false,
-  },
-  {
-    n: "02",
-    short: "Time Management",
-    word: "TIME", l1: "Enterprise HCM.", l2: "2023 to 2024.", ptitle: "Redesigning Global Time Management.",
-    pblurb: "One dashboard framework, configured per role, for 1.6M+ end users across 120+ countries. The same screen adapts for an employee, a manager or an HR admin, showing only what each person needs to see. Shipped and in daily use.",
-    kicker: "02 · Enterprise HCM · Web app",
-    title: "Time Management",
-    tags: ["Product design", "Systems thinking", "Enterprise UX"],
-    href: "/work/time-management",
-    featured: true,
-  },
-];
 // Case study 03 (chatbot-to-agentic) is intentionally not shown here: it's
 // still just a draft outline, not a written case study. The page itself
 // still exists at /work/chatbot-to-agentic (noindex, unlinked).
@@ -86,7 +61,7 @@ const THINK_ICONS = [
     </h1>
 
     <p class="r-lede enter" style="--tier:1">
-      Founding Product Designer at Darwinbox. I helped shape its product foundations as it grew from an early-market startup into a global enterprise platform serving 120+ countries. Today, I design and prototype AI-native enterprise systems, multi-agent workflows, and runtime governance.
+      Founding Product Designer at Darwinbox. I helped take it from an early-market startup to a platform running in 120+ countries. Now I design and prototype AI-native enterprise systems: multi-agent workflows, approval boundaries, and the governance that keeps an autonomous system accountable.
     </p>
 
     <div class="r-stats enter" style="--tier:1">
@@ -109,28 +84,54 @@ const THINK_ICONS = [
   <section id="work" class="container-pg r-work" data-reveal>
     <SectionLabel icon="craft">Selected work</SectionLabel>
 
-    <FlagshipCard
-      title="Stopping AI Agents Before They Overspend or Break Privacy Laws"
-      description="AI agents can buy software and move customer data in milliseconds. I designed a human checkpoint that catches budget overruns and privacy conflicts in real time, giving leaders a one-click fix instead of a dead-end block."
-      tags={["Enterprise SaaS", "AI Governance", "Systems Architecture", "Live Prototype"]}
-      href="/work/agent-control-plane"
-      prototypeHref={PROTOTYPE_URL}
-      shotSrc="/images/work/agent-control-plane/flagship-queue.webp"
-    />
+    <div class="r-work-grid">
+      <FlagshipCard
+        title="Stopping AI Agents Before They Overspend or Break Privacy Laws"
+        description="AI agents can buy software and move customer data in milliseconds. I designed a human checkpoint that catches budget overruns and privacy conflicts in real time, giving leaders a one-click fix instead of a dead-end block."
+        tags={["Enterprise SaaS", "AI Governance", "Systems Architecture", "Live Prototype"]}
+        href="/work/agent-control-plane"
+        prototypeHref={PROTOTYPE_URL}
+        shotSrc="/images/work/agent-control-plane/flagship-queue.webp"
+        shotAlt="Agent Control Plane's Governance Queue showing three AI spend requests awaiting review"
+        shotLabel={"Screenshot, Agent Control Plane's Governance Queue\n/public/images/work/agent-control-plane/flagship-queue.webp"}
+        shotRatio="2000 / 861"
+        chromeUrl="kishoresudhamalla.com/demo/agent-control-plane"
+      />
 
-    <PaperCards items={WORK} variant="grid" />
+      <FlagshipCard
+        title="Redesigning Global Time Management"
+        description="One dashboard framework, configured per role, for 1.6M+ end users across 120+ countries. The same screen adapts for an employee, a manager or an HR admin, showing only what each person needs to see. Shipped and in daily use."
+        tags={["Product design", "Systems thinking", "Enterprise UX"]}
+        href="/work/time-management"
+        shotSrc="/images/work/time-management/tm-manager-dashboard-poster.jpg"
+        shotAlt="Time Management manager dashboard showing a reportee roster alongside attendance, leave and overtime summaries"
+        shotLabel={"Screenshot, Time Management manager dashboard\n/public/images/work/time-management/tm-manager-dashboard-poster.jpg"}
+        shotRatio="1140 / 784"
+      />
+
+      <FlagshipCard
+        title="From Flows to Journeys to AI Playbooks"
+        description="The AI proposes a plan and the admin approves it before anything runs. We looked at letting the AI act on its own with a review afterward, and rejected it. A person should decide before the change happens, not after."
+        tags={["Product strategy", "Workflow design", "AI-native experiences"]}
+        href="/work/flows-journeys-playbooks"
+        shotSrc="/images/work/journeys/journeys-hero.webp"
+        shotAlt="Journeys list view showing assignable workflow playbooks for an HR admin"
+        shotLabel={"Screenshot, Journeys list view\n/public/images/work/journeys/journeys-hero.webp"}
+        shotRatio="2000 / 1125"
+      />
+    </div>
   </section>
 
   <!-- A little about how I work -->
   <section class="container-pg r-prose" data-reveal>
     <SectionLabel icon="context">A little about how I work</SectionLabel>
     <div class="r-prose-rail">
-      <p class="r-prose-lead">Complex products rarely have a single UX problem.</p>
-      <p>The screen is usually just where the complexity becomes visible.</p>
-      <p>I like getting underneath it. Understanding the system, finding where people struggle and figuring out what the product should do differently.</p>
-      <p>With AI, that becomes even more interesting.</p>
-      <p>The question is no longer just how people navigate a product. It is also what the product should understand, what it should do on their behalf, when it should ask and when it should step back.</p>
-      <p class="r-prose-close">That's the kind of work I enjoy.</p>
+      <p class="r-prose-lead">Most enterprise redesigns fail at the trade-off, not the pixel.</p>
+      <p>A screen looks broken long before anyone agrees on what the system underneath it should actually do.</p>
+      <p>I spend most of my time there: naming the real constraint, trading speed against correctness, and deciding what the system should own versus what a person has to.</p>
+      <p>AI raises the stakes on that same question.</p>
+      <p>It's no longer just what a person can click. It's what the system is allowed to decide on its own, what it has to surface for approval first, and what it has to let someone undo.</p>
+      <p class="r-prose-close">That's the work I actually want.</p>
     </div>
   </section>
 
@@ -138,11 +139,11 @@ const THINK_ICONS = [
   <section class="container-pg r-think" data-reveal>
     <SectionLabel icon="systems">How I think about AI-native products</SectionLabel>
     <div class="r-think-head">
-      <p class="r-think-lead">AI isn't just another feature to add to an existing interface.</p>
+      <p class="r-think-lead">Most AI features bolt a chat box onto an existing workflow and call it done.</p>
       <div class="r-think-copy">
-        <p>It changes how people interact with products.</p>
-        <p>Instead of asking users to find the right screen, understand the right workflow and perform every step themselves, we can start with intent and let the system help with the work.</p>
-        <p>But that only works when people understand what the system is doing and remain in control when it matters.</p>
+        <p>That's not the same as rethinking how someone actually gets the work done.</p>
+        <p>The real design question is what the system should decide on its own, what it should surface for a person to approve, and what it should never touch without a human in the loop.</p>
+        <p>None of that works unless the person using it can always tell what's happening, and step in when it matters.</p>
       </div>
     </div>
 
@@ -334,9 +335,9 @@ const THINK_ICONS = [
     animation: hue-intro 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s 1;
   }
   :global(html:not(.dark)) .r-h1 { --g1: #2f46d8; --g2: #4a5fe8; --g3: #8a6520; --g4: #c07a12; --g5: #d1512c; --g6: #c43a62; }
-  @property --shine { syntax: "<percentage>"; inherits: true; initial-value: 160%; }
+  @property --shine { syntax: "<percentage>"; inherits: true; initial-value: 200%; }
   .r-h1-accent {
-    --shine: 160%;
+    --shine: 200%;
     color: transparent; -webkit-background-clip: text; background-clip: text;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
     background-repeat: no-repeat;
@@ -361,7 +362,7 @@ const THINK_ICONS = [
   }
   @keyframes hue-intro { from { --hue: 0; } to { --hue: 1; } }
   @keyframes shine-sweep {
-    0%, 70% { --shine: 160%; }
+    0%, 70% { --shine: 200%; }
     92% { --shine: -90%; }
     100% { --shine: -90%; }
   }
