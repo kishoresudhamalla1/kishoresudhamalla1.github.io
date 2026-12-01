@@ -40,6 +40,18 @@ function initials(name) {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
+// Short "Pod A"/"Pod B"/… label for a pod id, and its manager, looked up dynamically
+// instead of a hardcoded two-way ternary, so adding a third or fourth pod doesn't
+// silently mislabel every designer past pod-b.
+function podShortLabel(podId) {
+  var all = (typeof POD_MANAGERS !== "undefined" ? POD_MANAGERS : []);
+  var idx = all.findIndex(function(p){ return p.id === podId; });
+  return idx === -1 ? "Pod" : "Pod " + String.fromCharCode(65 + idx);
+}
+function podManagerOf(podId) {
+  var all = (typeof POD_MANAGERS !== "undefined" ? POD_MANAGERS : []);
+  return all.find(function(p){ return p.id === podId; });
+}
 
 // ── Pod config (localStorage) ────────────────────────────────
 var podsConfig = [];
@@ -51,9 +63,18 @@ var podsConfig = [];
 // visible unless someone explicitly removed them.
 var teamExcluded = null;  // null = no exclusions (show everyone)
 
+// Default pods, used only until someone saves their own via Pod Manager. Seeded from
+// POD_MANAGERS (data.js) so the demo shows a populated org on first load instead of an
+// empty "Set up Pods" prompt, while a real save to Pod Manager still fully overrides it.
+function defaultPodsConfig() {
+  var all = (typeof POD_MANAGERS !== "undefined" ? POD_MANAGERS : []);
+  return all.map(function(p){ return { id: p.id, name: p.podName || p.name, designers: (p.designers || []).slice() }; });
+}
 function loadPods() {
-  try { podsConfig = JSON.parse(localStorage.getItem("designOps_pods") || "[]"); }
-  catch(e) { podsConfig = []; }
+  try {
+    var raw = localStorage.getItem("designOps_pods");
+    podsConfig = raw === null ? defaultPodsConfig() : JSON.parse(raw);
+  } catch(e) { podsConfig = defaultPodsConfig(); }
   try {
     var rawExcluded = localStorage.getItem("designOps_teamExcluded");
     if (rawExcluded !== null) {
@@ -223,7 +244,7 @@ function renderPodManagerModal() {
     + '<div style="margin-bottom:16px">'
     + '<div style="font-size:11px;color:var(--t3);margin-bottom:8px">Create a new pod</div>'
     + '<div style="display:flex;gap:8px">'
-    + '<input id="pod-new-name" placeholder="Pod name, e.g. Kishore\'s Pod" style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--t1)" onkeydown="if(event.key===\'Enter\')addNewPod()">'
+    + '<input id="pod-new-name" placeholder="Pod name, e.g. Growth Pod" style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--t1)" onkeydown="if(event.key===\'Enter\')addNewPod()">'
     + '<button onclick="addNewPod()" style="padding:7px 14px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer">Add Pod</button>'
     + '</div></div>';
 
@@ -935,7 +956,7 @@ function renderHomeActive() {
               : '<span style="font-size:10px;font-weight:700;color:var(--t3);background:var(--border);padding:2px 7px;border-radius:10px">Manual only</span>';
             return '<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bg)">'
               + '<div style="width:30px;height:30px;border-radius:50%;flex-shrink:0;background:' + dColor(d.id) + ';font-size:11px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center">' + initials(d.name) + '</div>'
-              + '<div style="min-width:110px"><div style="font-size:12px;font-weight:600">' + d.name + '</div><div style="font-size:10px;color:var(--t3)">' + (d.pod==="pod-a"?"Pod A":"Pod B") + '</div></div>'
+              + '<div style="min-width:110px"><div style="font-size:12px;font-weight:600">' + d.name + '</div><div style="font-size:10px;color:var(--t3)">' + podShortLabel(d.pod) + '</div></div>'
               + '<div style="flex:1;height:7px;background:var(--bg);border-radius:4px;overflow:hidden;display:flex">'
               + '<div style="width:' + ledPct + '%;background:var(--purple)"></div>'
               + '<div style="width:' + astPct + '%;background:var(--blue)"></div>'
@@ -984,7 +1005,7 @@ function renderHomeActive() {
           + '<div style="width:36px;height:36px;border-radius:50%;background:' + dColor(d.id) + ';font-size:13px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + initials(d.name) + '</div>'
           + '<div style="flex:1;min-width:0">'
           + '<div style="font-size:13px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.name + '</div>'
-          + '<div style="font-size:10px;color:var(--t3)">' + (d.pod === "pod-a" ? "Pod A" : "Pod B") + '</div>'
+          + '<div style="font-size:10px;color:var(--t3)">' + podShortLabel(d.pod) + '</div>'
           + '</div>'
           + '<div style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:' + statusBg + ';color:' + statusColor + ';flex-shrink:0">' + statusLabel + '</div>'
           + '</div>'
@@ -1416,7 +1437,7 @@ function renderIntel() {
       // Header row, always visible, click to expand
       + '<div onclick="toggleIntelDesigner(\'' + d.id + '\')" style="display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;transition:background .1s" onmouseover="this.style.background=\'var(--surface-2)\'" onmouseout="this.style.background=\'\'">'
       + '<div style="width:36px;height:36px;border-radius:50%;flex-shrink:0;background:' + dColor(d.id) + ';font-size:14px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center">' + initials(d.name) + '</div>'
-      + '<div style="min-width:110px"><div style="font-size:14px;font-weight:700">' + d.name + '</div><div style="font-size:10px;color:var(--t3)">' + (d.pod==="pod-a"?"Pod A · Kiran Desai":"Pod B · Meera Pillai") + '</div></div>'
+      + '<div style="min-width:110px"><div style="font-size:14px;font-weight:700">' + d.name + '</div><div style="font-size:10px;color:var(--t3)">' + podShortLabel(d.pod) + (podManagerOf(d.pod) ? ' · ' + podManagerOf(d.pod).name : '') + '</div></div>'
       // Bar
       + '<div style="flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden">'
       + '<div style="height:100%;border-radius:4px;width:' + pct + '%;background:' + barColor(cap.status) + '"></div></div>'
@@ -1549,7 +1570,7 @@ function renderIntel() {
       body: "Zero tickets closed in the past 7 days. Check if work is stuck in review or blocked upstream." });
   }
 
-  // dot-grid decoration used on each card (matches Darwinbox card reference)
+  // dot-grid decoration used on each card
   var dotGrid = '<svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18;display:block">'
     + (function(){
         var d=""; var cols=5, rows=4, cx=8, cy=8, gap=13;
@@ -1657,7 +1678,7 @@ function renderIntel() {
       + '<div style="width:40px;height:40px;border-radius:50%;flex-shrink:0;background:' + dColor(d.id) + ';font-size:14px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center">' + initials(d.name) + '</div>'
       + '<div style="flex:1">'
       + '<div style="font-size:14px;font-weight:700">' + d.name + '</div>'
-      + '<div style="font-size:10px;color:var(--t3)">' + (d.pod==="pod-a"?"Pod A":"Pod B") + '</div>'
+      + '<div style="font-size:10px;color:var(--t3)">' + podShortLabel(d.pod) + '</div>'
       + '</div>'
       + '<div style="text-align:right">'
       + '<div style="font-size:20px;font-weight:700;color:' + topColor + '">' + dai.pct + '%</div>'
@@ -2078,7 +2099,7 @@ function buildDesignerView() {
     var isAtRisk = atRiskTs.length > 0;
     var statusBg = isAtRisk ? "#fde8e8" : "#d1fae5";
     var statusColor = isAtRisk ? "var(--red)" : "var(--green)";
-    var pm = POD_MANAGERS.find(function(p){ return p.pod === d.pod; });
+    var pm = podManagerOf(d.pod);
 
     // Scenario breakdown panel, shows all delivery states for this designer
     var wDone     = dTs.filter(function(t){ return t.status==="Done"; });
@@ -2133,7 +2154,7 @@ function buildDesignerView() {
       + '<span style="font-size:14px;font-weight:700;color:var(--t1)">' + d.name + '</span>'
       + (isAtRisk ? '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fde8e8;color:var(--red)">⚠ At Risk</span>' : '')
       + '</div>'
-      + '<div style="font-size:11px;color:var(--t3);margin-top:2px">' + (pm ? pm.name + ' · ' : '') + (d.pod==="pod-a"?"Pod A":"Pod B") + ' · ' + dTs.length + ' tickets ' + scopeLabel + '</div>'
+      + '<div style="font-size:11px;color:var(--t3);margin-top:2px">' + (pm ? pm.name + ' · ' : '') + podShortLabel(d.pod) + ' · ' + dTs.length + ' tickets ' + scopeLabel + '</div>'
       + '</div>'
       + '</div>'
       + weeklySummary
@@ -2695,7 +2716,7 @@ function renderVPSync() {
     else if (isAtRisk)    pColor = "var(--red)";
     else if (pace.tooEarly) pColor = "var(--t2)";
     else                  pColor = paceColor(pct, pace.expected, pace.tooEarly);
-    var pm = POD_MANAGERS.find(function(p){ return p.pod === d.pod; });
+    var pm = podManagerOf(d.pod);
     // Any row with tickets can be expanded to show the designer's full ticket list on demand, // not just the ones with a missed deadline. This is what a VP actually wants: "what is
     // this person working on," with every key clickable through to Jira.
     var canExpand = dTs.length > 0;
@@ -3121,7 +3142,7 @@ function renderDigest() {
       + '<div style="width:56px;height:56px;border-radius:50%;background:' + d.color + ';font-size:18px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + initials(d.name) + '</div>'
       + '<div style="flex:1">'
         + '<div style="font-size:18px;font-weight:700;color:var(--t1)">' + d.name + '</div>'
-        + '<div style="font-size:12px;color:var(--t3);margin-top:2px">' + (d.pod === "pod-a" ? "Pod A" : "Pod B") + ' · Designer</div>'
+        + '<div style="font-size:12px;color:var(--t3);margin-top:2px">' + podShortLabel(d.pod) + ' · Designer</div>'
       + '</div>'
       + '<div style="display:flex;gap:20px">'
       + '<div style="text-align:center"><div style="font-size:28px;font-weight:700;color:var(--green)">' + myDelivered.length + '</div><div style="font-size:10px;color:var(--t3);text-transform:uppercase">Delivered</div></div>'
@@ -3269,7 +3290,7 @@ function renderDigest() {
       + '<div style="width:36px;height:36px;border-radius:50%;background:' + dColor(d.id) + ';font-size:12px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + initials(d.name) + '</div>'
       + '<div style="min-width:0">'
         + '<div style="font-size:12px;font-weight:700;color:var(--t1)">' + d.name + '</div>'
-        + '<div style="font-size:10px;color:var(--t3)">' + (d.pod==="pod-a"?"Pod A" : "Pod B") + '</div>'
+        + '<div style="font-size:10px;color:var(--t3)">' + podShortLabel(d.pod) + '</div>'
       + '</div>'
       + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)">'
@@ -3795,11 +3816,82 @@ function openTicketPanel(key) {
   if (cfg.url) {
     _fetchTicketPanelDetails(key, cfg, t);
   } else {
-    var body = document.getElementById("tp-live-section");
-    if (body) body.innerHTML =
-      '<div style="text-align:center;padding:16px;color:var(--t3);font-size:12px">Connect Jira in Settings to load description &amp; comments.'
-      + '<div style="margin-top:10px"><button onclick="closeTicketPanel();openSettings()" style="padding:6px 14px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;cursor:pointer">Open Settings</button></div></div>';
+    _renderSampleTicketDetails(t);
   }
+}
+
+// ── Sample description + comments for the public demo. There's no live Jira here for a
+// visitor to read real ones from, and a "Connect Jira" prompt on every single ticket makes
+// the whole board look unfinished rather than like a working tool. So this builds a plausible
+// description and comment thread entirely from the ticket's OWN fields (summary, type, module,
+// status, risk flags, its existing short note) rather than static placeholder text, so every
+// ticket gets something specific to it, and it's deterministic (same ticket, same content on
+// every visit, not re-rolled per page load).
+function sampleTicketDetails(t) {
+  if (!t) return { descriptionHtml: '<span style="color:var(--t3);font-style:italic">No description</span>', comments: [] };
+  var m = moduleById(t.module);
+  var d = designerById(t.assignee);
+  var pm = podManagerOf(t.pod);
+  var moduleName = m ? m.name : "this area";
+  var typeLine = {
+    "New Feature": "This is net-new surface area, nothing existing to retrofit against.",
+    "Revamp":      "This replaces an existing flow rather than adding a new one alongside it.",
+    "Pattern":     "This is a reusable design-system pattern, not a one-off screen.",
+    "Research":    "This is a research spike to de-risk the approach before design starts.",
+    "UX Signoff":  "This is a signoff pass on engineering's build, not new design work."
+  }[t.type] || "";
+
+  var descHtml =
+      '<p style="margin:0 0 8px">' + escapeHtml(t.summary) + ', in ' + escapeHtml(moduleName) + '. ' + escapeHtml(typeLine) + '</p>'
+    + '<p style="margin:0 0 8px"><strong>Why now: </strong>' + escapeHtml(t.comments || "Prioritized for this quarter's roadmap.") + '</p>'
+    + '<p style="margin:0 0 6px"><strong>Acceptance criteria</strong></p>'
+    + '<ul style="margin:0 0 8px;padding-left:18px">'
+    +   '<li>Hi-fi matches the design-system components already shipped for ' + escapeHtml(moduleName) + '</li>'
+    +   '<li>Reviewed by ' + escapeHtml(pm ? pm.name : "the pod lead") + ' before final sign-off</li>'
+    +   '<li>No net-new accessibility regressions, contrast, focus order, labels</li>'
+    + '</ul>';
+
+  var comments = [];
+  // 1. The assignee's own working note, reusing the ticket's existing short status comment
+  // rather than inventing a second, competing description of the same ticket.
+  if (t.comments) comments.push({ author: d ? d.name : "Assignee", when: t.lastUpdated, text: t.comments });
+  // 2. A pod-lead comment, templated off the ticket's actual status.
+  var mgrNote;
+  if (t.status === "Done")          mgrNote = "Nice work, this is signed off. Closing it out.";
+  else if (t.status === "In Review") mgrNote = "Looking at this today, will leave inline notes if anything needs a tweak.";
+  else if (t.status === "In Progress") mgrNote = "Thanks for the update, flag me if the date's at risk.";
+  else mgrNote = "Flagging this in our next pod sync so it doesn't slip further.";
+  comments.push({ author: pm ? pm.name : "Pod Lead", when: t.lastUpdated, text: mgrNote });
+  // 3. A bot nudge, only for tickets the board itself has actually flagged, so this mirrors
+  // what the rest of the dashboard is already saying about the ticket rather than adding noise.
+  var flags = ticketFlags(auditTicket(t));
+  if (flags.length) {
+    comments.push({ author: "Design Ops Bot", when: TODAY, text: "Auto-flagged: " + flags.map(function(f){ return f.label; }).join(", ") + ". Please update the ticket or confirm the dates." });
+  }
+  return { descriptionHtml: descHtml, comments: comments };
+}
+
+function _renderSampleTicketDetails(t) {
+  var body = document.getElementById("tp-live-section");
+  if (!body) return;
+  var sample = sampleTicketDetails(t);
+  var commentsHtml = sample.comments.length === 0
+    ? '<div style="font-size:11px;color:var(--t3);font-style:italic">No comments yet</div>'
+    : sample.comments.map(function(c) {
+        var when = c.when ? new Date(c.when).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }) : "";
+        return '<div style="padding:10px 0;border-bottom:1px solid var(--bg)">'
+          + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:11px;font-weight:700;color:var(--t1)">' + escapeHtml(c.author) + '</span><span style="font-size:10px;color:var(--t3)">' + when + '</span></div>'
+          + '<div style="font-size:12px;color:var(--t2);line-height:1.5">' + escapeHtml(c.text) + '</div>'
+          + '</div>';
+      }).join("");
+
+  body.innerHTML =
+      '<div style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:8px">Description</div>'
+    + '<div style="font-size:12px;color:var(--t2);line-height:1.6">' + sample.descriptionHtml + '</div>'
+    + '<div style="border-top:1px solid var(--bg);margin:16px 0"></div>'
+    + '<div style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:8px">Comments (' + sample.comments.length + ')</div>'
+    + commentsHtml
+    + '<div style="margin-top:14px;text-align:center"><span style="font-size:10px;color:var(--t3);font-style:italic">Sample activity shown below, connect Jira in Settings to load the real description &amp; comments.</span></div>';
 }
 
 function closeTicketPanel() {
@@ -4367,7 +4459,8 @@ function renderStep3() {
     var s = saved.find(function(x){ return x.jiraAccountId === accountId; });
     return s ? !!s.dashboardId : true;  // default: everyone on first run
   }
-  var podOptions = '<option value="pod-a">Pod A</option><option value="pod-b">Pod B</option>';
+  var podOptions = (typeof POD_MANAGERS !== "undefined" ? POD_MANAGERS : [{id:"pod-a"},{id:"pod-b"}])
+    .map(function(p){ return '<option value="' + p.id + '">' + podShortLabel(p.id) + '</option>'; }).join("");
 
   if (!_pendingDesignerMap.length) {
     return '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:8px">Your Design Team</div>'
