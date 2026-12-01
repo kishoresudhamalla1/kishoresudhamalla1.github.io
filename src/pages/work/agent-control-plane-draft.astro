@@ -492,9 +492,9 @@ const SCENARIOS = [
       <SectionLabel icon="judgment">03 &middot; The hard call</SectionLabel>
       <h2>The model explains. It never decides.</h2>
       <p class="aw-story">
-        The tempting design was to let the language model judge risk: read the contract, score its own confidence, approve when it felt sure. I rejected that first, before drawing a single screen. Whether an agent can act alone should never come down to how confident a model sounds. It comes down to policy, risk and permissions, checked the same way every time.
+        The obvious shortcut is to let the language model judge risk: read the contract, score its own confidence, approve when it sounds sure. This design rules that out. Whether an agent can act alone should never come down to how confident a model sounds. It comes down to policy, risk and permissions, checked the same way every time.
       </p>
-      <p class="aw-tight">Every other rule followed from that one. Each row is a default I turned down, and what replaced it.</p>
+      <p class="aw-tight">Each row below is an obvious default the design turns down, and what it does instead.</p>
 
       <div class="aw-ledger" role="list">
         <div class="aw-ledger-head" aria-hidden="true">
@@ -503,7 +503,7 @@ const SCENARIOS = [
         </div>
         {LEDGER.map((l) => (
           <div class="aw-ledger-row" role="listitem">
-            <p class="aw-ledger-no"><span class="aw-ledger-x" aria-hidden="true">&times;</span><span class="sr-only">Rejected: </span>{l.no}</p>
+            <p class="aw-ledger-no"><span class="aw-ledger-x" aria-hidden="true">&times;</span><span class="sr-only">Rejected: </span><span class="aw-ledger-strike">{l.no}</span></p>
             <div class="aw-ledger-yes">
               <p class="aw-ledger-yes-t"><span class="sr-only">Chosen: </span>{l.yes}</p>
               <p class="aw-ledger-yes-b">{l.why}</p>
@@ -1628,8 +1628,8 @@ const SCENARIOS = [
   .aw-ledger-no {
     display: flex; gap: 0.5rem; align-items: baseline;
     font-size: 0.9375rem !important; line-height: 1.45 !important; color: var(--color-ink-3) !important; margin: 0 !important;
-    text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent);
   }
+  .aw-ledger-strike { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent); }
   .aw-ledger-x { color: #b8604f; font-weight: 700; text-decoration: none; display: inline-block; }
   .aw-ledger-yes { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
   .aw-ledger-yes-t { font-family: var(--font-display); font-weight: 700; font-size: 1rem !important; letter-spacing: -0.01em; color: var(--color-ink) !important; margin: 0 !important; }

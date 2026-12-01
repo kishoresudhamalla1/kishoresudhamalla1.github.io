@@ -502,8 +502,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   .ledger-no {
     display: flex; gap: 0.5rem; align-items: baseline;
     font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-3);
-    text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent);
   }
+  .ledger-strike { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent); }
   .ledger-x { font-size: 0.6875rem; font-weight: 700; color: #b4462f; text-decoration: none; display: inline-block; }
   :global(.dark) .ledger-x { color: #e79a86; }
   .ledger-yes { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); margin-bottom: 0.35rem; }
@@ -645,8 +645,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <SectionLabel icon="systems">02. The ceiling of rules</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">The rule engine shipped. Then real reviews hit its ceiling.</h2>
       <p class="cs-lede max-w-2xl mb-10">
-        The rules are deterministic and auditable: same input, same output, every run. That
-        is why they shipped first. But weekly use exposed what they structurally can't do.
+        The rules are deterministic and auditable: same input, same output, every run. But
+        real weekly reviews exposed their ceiling, what they structurally can't do.
         They tell you <em>what</em> happened, never <em>why</em>. Flip the ticket below.
       </p>
 
@@ -677,7 +677,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <ul class="tk-cites">
             <li>Two date changes, logged as "PRD not ready" and "PM delayed brief"</li>
             <li>27 days of cumulative slip</li>
-            <li>Concurrent load on the same designer</li>
+            <li>Concurrent load</li>
             <li>The ticket's own note</li>
           </ul>
           <p class="tk-b">
@@ -820,7 +820,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           },
         ].map((l) => (
           <div class="ledger-row">
-            <p class="ledger-no"><span class="ledger-x" aria-hidden="true">✕</span><span class="sr-only">Rejected: </span>{l.no}</p>
+            <p class="ledger-no"><span class="ledger-x" aria-hidden="true">✕</span><span class="sr-only">Rejected: </span><span class="ledger-strike">{l.no}</span></p>
             <div>
               <p class="ledger-yes"><span class="sr-only">Chosen: </span>{l.yes}</p>
               <p class="ledger-b">{l.b}</p>
