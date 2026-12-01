@@ -63,13 +63,13 @@ const BRANDS = {
 
 const ROADMAP = [
   {
-    phase: "NOW", phaseLabel: "Phase 01 · Regulatory sync",
+    phase: "NEXT", phaseLabel: "Phase 01 · Regulatory sync",
     icon: ICONS.globe,
     headline: "Automatic EU law updates",
     copy: "Turns new EU AI Act and GDPR updates into live safety checks, without waiting for lawyers to rewrite rules by hand.",
   },
   {
-    phase: "NEXT", phaseLabel: "Phase 02 · Safe policy testing",
+    phase: "LATER", phaseLabel: "Phase 02 · Safe policy testing",
     icon: ICONS.flaskConical,
     headline: "Safe policy testing",
     copy: "Lets finance leaders test a new spending cap against 90 days of past bot activity before turning it on.",
@@ -250,7 +250,7 @@ const PINS: Pin[] = [
           <span class="aw-hero-live-dot" />
         </span>
       </div>
-      <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: $42,000 over budget, potential GDPR Chapter V transfer conflict.</figcaption>
+      <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: a $42,000 contract, $12,000 over the Q4 cap, with a potential GDPR Chapter V transfer conflict.</figcaption>
     </figure>
   </section>
 
@@ -748,7 +748,7 @@ const PINS: Pin[] = [
     <!-- 07. Reusable patterns + builder note -->
     <section id="s-patterns" class="r-case-section" data-reveal>
       <SectionLabel icon="validated">11 &middot; Reusable building blocks</SectionLabel>
-      <h2>Three UI patterns any AI product team can reuse.</h2>
+      <h2>Four UI patterns any AI product team can reuse.</h2>
 
       <div class="aw-patterns">
         <div class="aw-pattern">
@@ -1341,6 +1341,7 @@ const PINS: Pin[] = [
   .aw-step code {
     font-family: var(--font-mono); font-size: 0.75rem; padding: 0.1rem 0.35rem;
     border-radius: 0.3rem; background: var(--color-border); color: var(--color-ink);
+    overflow-wrap: anywhere;
   }
   .aw-step-n {
     flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%;
@@ -1428,29 +1429,17 @@ const PINS: Pin[] = [
   .aw-tstage:nth-child(2) .aw-tconnector { transition-delay: 430ms; }
   @media (prefers-reduced-motion: reduce) { .aw-tconnector { transition: none; } }
 
-  /* NOW: the live stage. Solid node sitting in a big soft blurred green
-     orb that breathes, like light bleeding out from behind it, rather
-     than a hard pulse ring. Just the glow, nothing else on top of it. */
-  .aw-tstage--now .aw-tnode {
-    position: relative; background: #4f8a7c; border-color: #4f8a7c;
-  }
-  .aw-tstage--now .aw-tnode::before {
-    content: ""; position: absolute; inset: -1.25rem; border-radius: 50%; z-index: -1;
-    background: radial-gradient(circle, color-mix(in srgb, #4f8a7c 65%, transparent) 0%, color-mix(in srgb, #4f8a7c 25%, transparent) 45%, transparent 75%);
-    filter: blur(6px);
-    animation: aw-tnode-halo 2.6s ease-in-out infinite;
-  }
-  .aw-tstage--now .aw-tnode-icon { color: #fff; }
-  .aw-tstage--now .aw-tconnector { background: linear-gradient(90deg, #4f8a7c, color-mix(in srgb, #2e63e0 70%, var(--color-border))); }
-  @keyframes aw-tnode-halo {
-    0%, 100% { opacity: 0.55; transform: scale(0.92); }
-    50% { opacity: 1; transform: scale(1.12); }
-  }
-
-  /* NEXT: committed, not live yet. Outlined in the accent colour. */
-  .aw-tstage--next .aw-tnode { border-color: #2e63e0; }
+  /* NEXT: the nearest unbuilt phase. Solid outline in the accent colour,
+     no glow or pulse: none of this is live yet, so nothing here should
+     read as if it is. */
+  .aw-tstage--next .aw-tnode { border-color: #2e63e0; border-width: 2px; }
   .aw-tstage--next .aw-tnode-icon { color: #2e63e0; }
-  .aw-tstage--next .aw-tconnector { background-image: linear-gradient(90deg, color-mix(in srgb, #2e63e0 60%, var(--color-border)) 0 6px, transparent 6px 12px); background-size: 12px 1px; background-color: transparent; }
+  .aw-tstage--next .aw-tconnector { background: linear-gradient(90deg, #2e63e0, color-mix(in srgb, #2e63e0 50%, var(--color-border))); }
+
+  /* LATER: committed direction, further out. Dotted connector. */
+  .aw-tstage--later .aw-tnode { border-color: color-mix(in srgb, #2e63e0 55%, var(--color-border)); }
+  .aw-tstage--later .aw-tnode-icon { color: color-mix(in srgb, #2e63e0 55%, var(--color-ink-2)); }
+  .aw-tstage--later .aw-tconnector { background-image: linear-gradient(90deg, color-mix(in srgb, #2e63e0 60%, var(--color-border)) 0 6px, transparent 6px 12px); background-size: 12px 1px; background-color: transparent; }
 
   /* FUTURE: a vision, drawn dashed to say so. */
   .aw-tstage--future .aw-tnode { border-style: dashed; }
@@ -1480,13 +1469,24 @@ const PINS: Pin[] = [
   .aw-footer-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
   .aw-footer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.75rem; }
   .aw-footer-body { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; max-width: 36rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .aw-tstage--now .aw-tnode::before { animation: none; }
-  }
 </style>
 
 <script>
+  import { watchVisibility } from "../../lib/motion";
+
+  // Hero live-dot: pauses its pulse once the hero scrolls off-screen,
+  // same rule the site applies to every other ambient loop.
+  function initHeroDot() {
+    const dot = document.querySelector<HTMLElement>(".aw-hero-live-dot");
+    if (!dot || dot.dataset.ready) return;
+    dot.dataset.ready = "1";
+    watchVisibility(dot, (visible) => {
+      dot.style.animationPlayState = visible ? "running" : "paused";
+    });
+  }
+  initHeroDot();
+  document.addEventListener("astro:page-load", initHeroDot);
+
   // Progress rail: highlight the dot for whichever of the 8 sections is
   // most in view. One observer, re-bound on each page load since this is
   // a single long page (no view-transition re-entry concern here, but the
