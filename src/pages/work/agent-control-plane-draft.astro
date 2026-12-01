@@ -145,28 +145,28 @@ interface PrincipleTag {
  *  prototype's real labels (US-Only scope, Needs attention filter). */
 const PINS: Pin[] = [
   {
-    x: 27, y: 17,
+    x: 23, y: 9,
     tag: "Triage",
     title: "Exception-first triage",
     body: "The queue separates Needs attention from Auto-executed, so held requests come first and compliant ones stay out of the way. Inside a request, the three cases (conflict, autopilot, low confidence) sit one click apart.",
     tradeoff: "Safe actions leave the default view. They stay one filter away, each with a receipt and a rollback window, so trusting them doesn't depend on watching them.",
   },
   {
-    x: 24, y: 24,
+    x: 23, y: 15.5,
     tag: "REQ-842",
     title: "Multi-factor risk context",
     body: "One request carries both signals: $12,000 over the Q4 budget, and a potential GDPR Chapter V conflict flagged by the InfoSec agent. The status reads Blocked, and approval stays locked until both are resolved.",
     tradeoff: "These signals usually live in separate tools. Putting them on one request means one decision with full context, not two approvals chased separately.",
   },
   {
-    x: 76, y: 48,
+    x: 76, y: 47.3,
     tag: "DPA §4.2",
     title: "Inline evidence drawer",
     body: "Clicking DPA §4.2 opens a side drawer with the vendor clause, the policy basis (POL-GDPR-007) and the GDPR articles behind it, while the budget figures stay in view.",
     tradeoff: "An earlier version used a blocking modal. It hid the budget numbers the reviewer needed next to the clause.",
   },
   {
-    x: 24, y: 53,
+    x: 23, y: 51.3,
     tag: "Steer panel",
     title: "Live steering controls",
     body: "\"Enforce US-Only Data Scope\" drops EU users' telemetry at the edge. \"Convert to 6-Month Pilot Cap\" takes the contract from $42,000 to $21,000. Each change updates the pre-flight diff and the approval lock straight away.",
@@ -267,7 +267,7 @@ const DECISIONS = [
     ex: "Never an implicit approval",
     human: "Can retry the check, reject, or route the request onward. Cannot approve while the check is unresolved.",
     next: "In the prototype, an InfoSec timeout fails closed and keeps approval locked; agent disagreement takes the conservative verdict for a person to arbitrate; low extraction confidence on REQ-844 routes to Legal.",
-    why: "No decision must never become an implicit approval.",
+    why: "An unresolved check never becomes an implicit approval. Holding costs time; guessing could cost money or a compliance breach.",
   },
 ];
 
@@ -795,7 +795,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
       <SectionLabel icon="validated">07 &middot; What it proves</SectionLabel>
       <h2>What the prototype demonstrates, and what it doesn't yet.</h2>
       <p class="aw-tight">
-        Each scenario is labelled by the strongest evidence behind it, checked against the prototype rather than the design intent.
+        Each scenario is labeled by the strongest evidence behind it, checked against the prototype rather than the design intent.
       </p>
 
       <div class="aw-cov" aria-label={COV_LABEL}>
@@ -1324,7 +1324,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-compete-cat {
     font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em;
     color: var(--color-ink); margin: 0;
-    line-height: 1.3; min-height: calc(1.3em * 2); display: flex; align-items: flex-end;
+    line-height: 1.3; min-height: calc(1.7em * 2); display: flex; align-items: flex-end;
   }
   /* height (not min-height), and no margin-top: auto on the divider below:
      that auto margin was bottom-anchoring "Why it fails" to the card's
@@ -1336,7 +1336,10 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
      card's header lands at the same fixed offset regardless of either
      text's length. */
   .aw-compete-does-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
-  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; height: calc(1.5em * 3 + 1px); overflow: hidden; }
+  /* min-height, not a clipped fixed height: the section's `p` rule wins on
+     size and leading here, so a fixed 3-line box was cutting off the third
+     line at ~1024px. Three lines' worth still keeps the row aligned. */
+  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; min-height: calc(1.7em * 3); }
   .aw-compete-blind { padding-top: 0.7rem; border-top: 1px dashed var(--color-border); margin-top: 0; }
   .aw-compete-blind-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2e63e0; margin: 0 0 0.35rem; }
   .aw-compete-blind-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
