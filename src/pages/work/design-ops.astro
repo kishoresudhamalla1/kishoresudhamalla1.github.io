@@ -83,6 +83,28 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   .stat-l { font-size: 0.875rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.3rem; }
   .stat-s { font-size: 0.8125rem; line-height: 1.55; color: var(--color-ink-3); }
 
+  /* ── proof tile: the one reported-before-build figure ── */
+  .proof-tile {
+    border: 1px solid var(--color-border); border-radius: 1rem;
+    background: var(--color-bg); padding: 1.6rem 1.4rem;
+  }
+  .proof-fn {
+    font-size: 0.75rem; line-height: 1.55; color: var(--color-ink-3);
+    border-top: 1px solid var(--color-border); padding-top: 0.7rem; margin-top: 0.7rem;
+  }
+
+  /* ── plain first-person bullet list: "what I would do next" ── */
+  .next-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+  .next-list li {
+    position: relative; padding-left: 1.3rem;
+    font-size: 0.9375rem; line-height: 1.7; color: var(--color-ink-2);
+  }
+  .next-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.65rem;
+    width: 0.4rem; height: 0.4rem; border-radius: 50%;
+    background: var(--color-ink-3);
+  }
+
   /* video */
   .demo { border: 1px solid var(--color-border); border-radius: 1.25rem; overflow: hidden;
     background: var(--color-surface); box-shadow: 0 30px 70px -40px rgba(0,0,0,.35); }
@@ -342,6 +364,43 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     font-size: 0.9375rem; line-height: 1.7; color: var(--color-ink-2);
   }
   .prd-callout b { color: var(--color-ink); font-weight: 700; }
+
+  /* ── collapsed read-more: the full PRD text, and the five lesser flags ── */
+  .rd {
+    border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-bg);
+  }
+  .rd > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 1.1rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
+    color: var(--color-ink);
+  }
+  .rd > summary::-webkit-details-marker { display: none; }
+  .rd > summary::before {
+    content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem;
+    border-right: 1px solid var(--color-ink-3); border-bottom: 1px solid var(--color-ink-3);
+    transform: rotate(-45deg); transition: transform 0.15s ease;
+  }
+  .rd[open] > summary::before { transform: rotate(45deg); margin-top: -0.15rem; }
+  .rd > summary:hover { color: var(--color-ink); }
+  .rd > summary:focus-visible { outline: 2px solid var(--color-ink-3); outline-offset: 3px; }
+  .rd-body {
+    padding: 0 1.4rem 1.6rem; border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem; margin-top: -1px;
+  }
+
+  /* ── visible placeholder for a fact that isn't known yet ── */
+  .content-needed {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    border: 1px dashed var(--color-border); border-radius: 0.75rem;
+    padding: 1rem 1.25rem; max-width: 42rem;
+    font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-3);
+    background: var(--color-surface);
+  }
+  .content-needed b {
+    color: var(--color-ink-2); font-weight: 700;
+  }
 </style>
 
   <!-- Back -->
@@ -356,12 +415,11 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <CaseHero
     eyebrow="Design ops · Systems · AI-native UX"
     title="Turning live Jira boards into clear delivery decisions."
-    lede="I designed and built a system that reads a live Jira board. The Jira sync and rule engine are shipped and in weekly use, that part is done. On the same live data, I added what I actually wanted to design: an AI that explains why a commitment moved, cites exactly what it read, and proposes one action. That part is a working prototype, the model call is stubbed. Nothing writes back until a person approves the exact change, and the system checks afterward whether the fix actually worked."
+    lede="I designed and built a system that reads a live Jira board. The Jira sync and rule engine are shipped, live at handover with 3 design managers and a VP; that part is done. On the same live data, I added what I actually wanted to design: an AI that explains why a commitment moved, cites exactly what it read, and proposes one action. That part is a working prototype, the model call is stubbed. Nothing writes back until a person approves the exact change, and the system checks afterward whether the fix actually worked."
     meta={[
-      { k: "Role", v: "UX designer, solo, end to end" },
-      { k: "Shipped", v: "Jira sync & rule engine, in daily use. AI layer is a live prototype" },
-      { k: "Scope", v: "Jira sync → intelligence layer" },
-      { k: "Users", v: "A working design org" },
+      { k: "Role", v: "Designer and builder, end to end. Requested by my manager." },
+      { k: "Users", v: "3 design managers and a VP, at handover" },
+      { k: "Shipped", v: "Sync and rule engine live from Sep 2026. AI layer: prototype." },
     ]}
     img={`${IMG}/hero-window.webp`}
     alt="Design Ops, delivery overview"
@@ -388,9 +446,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         <p class="tldr-k">In short</p>
         <p class="tldr-b">
           The weekly delivery review used to start by rebuilding the picture by hand from
-          a Jira export. It now starts from the decisions. The rule engine behind that is
-          shipped. The AI explanation layer on top is a working prototype on the same live
-          data, called out again where it matters below.
+          a Jira export. It now starts from the decisions.
         </p>
       </div>
     </div>
@@ -399,7 +455,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ WATCH ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <p class="cs-label mb-3">Shipped, in daily use</p>
+      <p class="cs-label mb-3">Shipped</p>
       <h2 class="cs-h2 mb-4 max-w-2xl">See it first.</h2>
       <p class="cs-lede max-w-2xl mb-8">
         A two minute tour of every feature, from Jira setup to the decision log. Then the
@@ -435,14 +491,14 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <h2 class="cs-h2 mb-6">Jira reports tickets.<br>It doesn't report a team.</h2>
           <p class="text-[var(--color-ink-2)] leading-relaxed mb-5">
             Running design delivery meant rebuilding the same picture by hand every week.
-            Export. Pivot. Chase. Jira's own dashboards are too generic or too heavy to
-            set up and none of them speak design ops: no hi-fi commitments, no pods, no
-            T-shirt sizing.
+            Jira's dashboards don't speak design ops: no hi-fi commitments, no pods, no
+            T-shirt sizing. Tracking delivery by hand took the design managers 30 to 45
+            minutes every week, and about half a day at each quarter's end, with
+            surprises showing up late.
           </p>
           <p class="text-[var(--color-ink-2)] leading-relaxed">
-            It cost more than time. Designers felt ambushed by Jira dates nobody had
-            looked at since they were set, and the first half of the review went to
-            arguing whose numbers were right instead of unblocking anyone's work.
+            Designers felt ambushed by dates nobody had revisited, and review time went
+            to arguing whose numbers were right instead of unblocking anyone's work.
           </p>
         </div>
 
@@ -469,10 +525,19 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     <div class="container-pg">
       <SectionLabel icon="craft">02. The PRD this shipped against</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">Written before the prototype existed.</h2>
+      <p class="cs-lede max-w-2xl mb-8">
+        I wrote a PRD before building anything, so the decisions weren't only in my head.
+        It recorded three calls: rules decide first, AI only explains, and the fix ships
+        with a way to measure whether it actually held.
+      </p>
+
+      <details class="rd mb-4">
+        <summary>Read the PRD I wrote before building (about 2 min)</summary>
+        <div class="rd-body">
       <p class="cs-lede max-w-2xl mb-12">
-        Solo and unassigned, so nobody was going to ask for this document. Wrote it anyway,
-        in the 2026 shape: the prototype above shows <em>what</em>. This is the <em>why</em>,
-        <em>how it's measured</em>, and <em>when it would get rolled back</em>.
+        My manager asked for a solution because the team was tracking delivery by hand.
+        I wrote the PRD before building so the decisions, the measurement and the
+        rollback were agreed in writing, not only in my head.
       </p>
 
       <ol class="prd">
@@ -591,9 +656,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             <p class="prd-t">Release criteria &amp; change log</p>
             <span class="prd-badge prd-badge--timeless">Timeless</span>
           </div>
-          <p class="prd-b"><b>Definition of done:</b> the Jira sync, rule engine and views ship and hold up in daily use, confirmed by using it in a real weekly review rather than a demo of one.</p>
+          <p class="prd-b"><b>Definition of done:</b> the Jira sync, rule engine and views ship and hold up under real use, confirmed by using it in a real weekly review rather than a demo of one.</p>
           <p class="prd-b">
-            <b>Change log:</b> v1, the rule engine, shipped and in daily use. v2, this AI
+            <b>Change log:</b> v1, the rule engine, shipped and live at handover. v2, this AI
             explanation, decision, approval and verification loop, is a working prototype on the
             same live data with the model call stubbed. Not built yet: a real model call,
             semantic field mapping, per-person cadence anomalies, probabilistic landing.
@@ -607,20 +672,22 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         came from, it didn't go in. The gap people used to fill with "trust me" is the one this
         page is written to close.
       </div>
+        </div>
+      </details>
     </div>
   </section>
 
 
-  <!-- ══ 03 LANDSCAPE ══ -->
+  <!-- ══ 03 LANDSCAPE + THE CEILING OF RULES, merged ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="systems">03. What already exists</SectionLabel>
-      <h2 class="cs-h2 mb-4 max-w-2xl">I checked before building anything.</h2>
+      <SectionLabel icon="systems">03. Why Jira's own dashboards were not enough</SectionLabel>
+      <h2 class="cs-h2 mb-4 max-w-2xl">I checked before building. None of it says why.</h2>
       <p class="cs-lede max-w-2xl mb-12">
-        It mostly exists in pieces. None of the pieces treats the design workflow itself as
-        the unit of analysis. Design Intelligence is not my idea. The DesignOps field has
-        argued for it for years. The need is documented and the product is not, and that
-        gap is the only thing I set out to claim.
+        What exists mostly treats a design ticket like any ticket: no hi-fi commitments,
+        no pods, no T-shirt sizing. The rule engine I built instead is deterministic and
+        auditable, but a year of real reviews exposed its ceiling: it tells you <em>what</em>
+        happened and structurally cannot tell you <em>why</em>.
       </p>
 
       <div class="land-head">
@@ -653,26 +720,30 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- ══ 04 THE CEILING OF RULES, the pivot ══ -->
-  <section class="bg-[var(--color-surface)] sec-y" data-reveal>
-    <div class="container-pg">
-      <SectionLabel icon="judgment">04. Why rules were not enough</SectionLabel>
-      <h2 class="cs-h2 mb-4 max-w-2xl">
-        Eight flags. Every one a symptom, none a cause.
-      </h2>
-      <p class="cs-lede max-w-2xl mb-10">
-        The first version was a rule engine and it works. It is deterministic and
-        auditable. But a year of real reviews exposed a ceiling: it tells you <em>what</em>
-        happened and structurally cannot tell you <em>why</em>.
-      </p>
-
-      <div class="flags mb-10">
-        {["Overdue", "Scope Changed", "Blocked", "No Update 3w+", "Missing PRD", "Due Soon", "Stale 2w+", "Dates Drifted"]
-          .map(f => <span class="flag">{f}</span>)}
+      <p class="cs-label mt-16 mb-3">Three flags, and what they actually tell you</p>
+      <div class="rows mb-4">
+        {[
+          ["Dates Drifted", "Committed date moved three times. The one flag with a full example right below."],
+          ["Overdue", "Due date passed and nothing closed it. A plain fact, no interpretation needed."],
+          ["Scope Changed", "The ticket's requirements moved after it was already estimated."],
+        ].map(([t, d]) => (
+          <div class="row">
+            <p class="row-t">{t}</p>
+            <p class="row-d">{d}</p>
+          </div>
+        ))}
       </div>
+
+      <details class="rd mb-10">
+        <summary>All eight flags</summary>
+        <div class="rd-body">
+          <div class="flags">
+            {["Overdue", "Scope Changed", "Blocked", "No Update 3w+", "Missing PRD", "Due Soon", "Stale 2w+", "Dates Drifted"]
+              .map(f => <span class="flag">{f}</span>)}
+          </div>
+        </div>
+      </details>
 
       <div class="split">
         <div class="split-col">
@@ -700,15 +771,17 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ 05 THE AI LAYER ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="impact">05. The AI layer (prototype)</SectionLabel>
-      <h2 class="cs-h2 mb-4 max-w-2xl">
-        Rules decide what's true. AI explains what it means.
-      </h2>
+      <SectionLabel icon="impact">04. The AI layer</SectionLabel>
+      <div class="flex items-center flex-wrap gap-3 mb-4">
+        <h2 class="cs-h2 max-w-2xl mb-0">
+          Rules decide what's true. AI explains what it means.
+        </h2>
+        <span class="layer-s layer-s--next">Prototype</span>
+      </div>
       <p class="cs-lede max-w-2xl mb-12">
         AI never decides whether something is at risk. It reads what the rules have
-        already flagged and adds judgement and language on top. That ordering is the whole
-        architecture. The rule engine below ships and runs weekly; the AI layer is a working
-        prototype on the same live data, with the model call stubbed.
+        already flagged and adds judgement and language on top. That ordering is the
+        whole architecture.
       </p>
 
       <figure class="pipe" data-reveal>
@@ -799,17 +872,11 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 
       <p class="cs-label mb-3">UX &amp; IA trade-offs</p>
       <p class="cs-lede max-w-2xl mb-6">
-        Three decisions the interface had to get right for a weekly review to actually use this,
+        Two decisions the interface had to get right for a weekly review to actually use this,
         not just admire it.
       </p>
-      <div class="layers layers--3 mb-4">
+      <div class="layers mb-4">
         {[
-          {
-            c: "#5b7c99",
-            icon: `<path d="M12 3 21 8l-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>`,
-            t: "Progressive disclosure across three views",
-            b: "Overview, Work View and Exec Summary layer the same data by role, so a lead spots delivery risk at a glance without opening every designer's board. Drilling down is always one click away, not the default view.",
-          },
           {
             c: "#4f8a7c",
             icon: `<path d="M7 7.5c-1.8 0-3 1.4-3 3.5v3.5h3.5v-3.5H6c0-1 .7-1.7 1.7-1.7z"/><path d="M15 7.5c-1.8 0-3 1.4-3 3.5v3.5h3.5v-3.5h-1.5c0-1 .7-1.7 1.7-1.7z"/>`,
@@ -860,20 +927,21 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       />
 
       <p class="text-sm text-[var(--color-ink-3)] mt-8 max-w-3xl">
-        <span class="font-semibold text-[var(--color-ink-2)]">Status.</span>
-        The Jira sync, the rule engine and the views are shipped and in daily use. The AI
-        layer and the loop below are a working prototype on the same data. The interaction,
-        the output shape and the citations are real and the model call is stubbed, so this
-        shows the design of the feature and not a benchmark of a model. Not built yet:
-        semantic field mapping, per-person cadence anomalies and probabilistic landing.
+        <span class="font-semibold text-[var(--color-ink-2)]">Not built yet:</span>
+        semantic field mapping, per-person cadence anomalies, probabilistic landing.
       </p>
+
+      <div class="content-needed mt-4">
+        <span aria-hidden="true">⚠</span>
+        <span><b>Content needed.</b> No real model run yet. Needed: one real output, one wrong one, what changed.</span>
+      </div>
     </div>
   </section>
 
   <!-- ══ 06 THE CLOSED LOOP ══ -->
   <section class="bg-[var(--color-surface)] sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="validated">06. Closing the loop</SectionLabel>
+      <SectionLabel icon="validated">05. Closing the loop</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">A recommendation nobody measures is just a confident opinion.</h2>
       <p class="cs-lede max-w-2xl mb-10">
         The system could explain a slip and propose a move, then nothing. No record of
@@ -946,7 +1014,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ 07 WHAT I CHOSE NOT TO BUILD ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="judgment">07. What I chose not to build</SectionLabel>
+      <SectionLabel icon="judgment">06. What I chose not to build</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">The hard part isn't the AI. It's the data you don't have.</h2>
       <p class="cs-lede max-w-2xl mb-8">
         It is easy to draw a product with a design-health score on it. It is harder to say
@@ -965,7 +1033,6 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         {[
           ["Design-system deviation", "Needs component adoption data from Figma. Meaningful, but a second integration and a second data model.", "Needs a source", "v-src"],
           ["Alignment risk", "Needs initiatives linked to product priorities and engineering commitments. That link rarely exists without deliberate tagging.", "Needs a source", "v-src"],
-          ["Research coverage", "Needs a repository with initiatives tagged to studies. Rare and rarely current.", "Needs a source", "v-src"],
           ["Strategic vs reactive mix", "There is no field for this. A person has to classify intent per initiative. That is a process change and not a feature.", "Not without process change", "v-no"],
           ["Design debt", "No agreed definition and no consistent tagging. Any number here would be invented so the system doesn't offer one.", "Not without process change", "v-no"],
         ].map(([n, d, v, cls]) => (
@@ -978,8 +1045,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       </div>
 
       <p class="quote max-w-3xl mt-12">
-        Cutting these five is the part of this work I would defend hardest. A system that
-        invents two of its numbers cannot be trusted on the other eight.
+        Cutting these four is the part of this work I would defend hardest. A system that
+        invents two of its numbers cannot be trusted on the other seven.
       </p>
     </div>
   </section>
@@ -987,7 +1054,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ 08 HOW IT WAS BUILT ══ -->
   <section class="bg-[var(--color-surface)] sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="craft">08. How it was built</SectionLabel>
+      <SectionLabel icon="craft">07. How it was built</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">Constraints chosen on purpose.</h2>
       <p class="cs-lede max-w-2xl mb-12">
         No spec, no backend and no budget for tooling. Three decisions I'd defend rather
@@ -1026,33 +1093,13 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       </div>
 
       <p class="cs-label mt-16 mb-4">What actually took the time</p>
-      <p class="cs-lede max-w-2xl mb-8">
-        The bug was never where the symptom was. Each of these started as a number that read
-        wrong, and building it myself meant following it back to the assumption underneath.
-      </p>
       <div class="rows">
         {[
-          ["A frozen “today”", "The current date was a hardcoded constant that never updated. Nothing crashed. Every date calculation quietly reported “on track” forever. Found from an offhand comment about one overdue ticket."],
           ["The same bug, found three times", "“Status says at risk, detail shows nothing” appeared in three views that each derived risk from a different definition. Seeing one problem and not three fixes kept it from coming back."],
-          ["Pagination double-counting", "Syncing pages sorted by last-updated meant a ticket edited mid-sync could shift between pages and be counted twice. Found from a user saying “Jira says 74, this shows 84” and not from any error log."],
         ].map(([t, d]) => (
           <div class="row">
             <p class="row-t">{t}</p>
             <p class="row-d">{d}</p>
-          </div>
-        ))}
-      </div>
-
-      <p class="cs-label mt-16 mb-4">Rules I held to</p>
-      <div class="cards cards--3">
-        {[
-          ["Auto-create from real data", "Never hardcode an allowlist. Whoever Jira says is assigned gets created. A fixed seed list breaks the moment real usage diverges from demo data."],
-          ["Honest by default", "No fabricated history: a workload heatmap was cut because Jira dates change constantly and any reconstruction would be untrustworthy. Empty states say what to map in Settings and not a wall of zeros."],
-          ["Report, don't edit", "The ticket panel is read-only with one “Open in Jira” link. One system of record and not two."],
-        ].map(([t, d]) => (
-          <div class="card">
-            <p class="card-t">{t}</p>
-            <p class="card-b">{d}</p>
           </div>
         ))}
       </div>
@@ -1062,11 +1109,21 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ 09 OUTCOME AND REFLECTION ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <SectionLabel icon="impact">09. What it changed</SectionLabel>
+      <SectionLabel icon="impact">08. What it changed</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">An operations problem, solved with a dashboard.</h2>
       <p class="cs-lede max-w-2xl mb-12">
         The dashboard didn't make the weekly rebuild faster. It removed the need for it.
       </p>
+
+      <div class="proof-tile mb-6">
+        <p class="stat-n">30–45 min / week</p>
+        <p class="stat-l">Spent tracking delivery by hand before</p>
+        <p class="stat-s">Plus about half a day each quarter-end</p>
+        <p class="proof-fn">
+          Reported by the design managers before the build. Not a measured
+          after-state: I left before a post-launch measurement.
+        </p>
+      </div>
 
       <div class="stat-grid">
         <div class="stat">
@@ -1087,16 +1144,36 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       </div>
 
       <div class="max-w-2xl mt-20">
+        <SectionLabel icon="validated">What I would do next</SectionLabel>
+        <h2 class="cs-h2 mb-6">If I picked this back up.</h2>
+        <ul class="next-list">
+          <li>
+            I'd bring in a PM to prioritize this against everything else competing
+            for the team's time, an engineer once it needs to scale past one local
+            proxy, and someone who owns data quality.
+          </li>
+          <li>
+            I'd pilot with one more design org alongside their existing review,
+            then widen once it holds up against a team I didn't build it for.
+          </li>
+          <li>
+            I'd measure time on the weekly and quarter-end review against the
+            30–45 minute and half-day baseline, slips caught before the review,
+            and how often the AI's explanation is accepted versus dismissed.
+          </li>
+        </ul>
+      </div>
+
+      <div class="max-w-2xl mt-20">
         <SectionLabel icon="judgment">Reflection</SectionLabel>
         <h2 class="cs-h2 mb-8">What building it taught me.</h2>
         <div class="space-y-6 text-[var(--color-ink-2)] leading-relaxed">
           <p>
-            I've spent years on the design side of the triad and for most of that time the
-            build happened after I was done. Here it didn't. What that changed was my sense
-            of where the cost sits. Most of the elapsed time wasn't layout or visual design.
-            It was making sure two views couldn't disagree and that a number meant what it
-            appeared to mean. I had always known that work existed. I ask for it
-            differently now.
+            I've spent years on the design side of the triad, and for most of that time
+            the build happened after I was done. Here it didn't, which changed my sense
+            of where the cost sits. Most of the elapsed time wasn't visual design. It was
+            making sure two views couldn't disagree and a number meant what it appeared
+            to mean.
           </p>
           <p>
             I built it in Claude Code which is worth saying plainly. Prototyping at that
