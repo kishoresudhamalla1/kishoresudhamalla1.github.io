@@ -235,7 +235,7 @@ const PINS: Pin[] = [
     </p>
 
     <div class="aw-meta-strip">
-      <span class="aw-chip"><b>Role</b> Principal Product Designer</span>
+      <span class="aw-chip"><b>Role</b> Designer and builder, self-initiated project</span>
       <span class="aw-chip"><b>Scope</b> Strategy, systems architecture, live code prototype</span>
       <span class="aw-chip"><b>Buyers</b> VP Finance &amp; InfoSec</span>
     </div>
@@ -249,6 +249,24 @@ const PINS: Pin[] = [
       </div>
       <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: $42,000 over budget, potential GDPR Chapter V transfer conflict.</figcaption>
     </figure>
+  </section>
+
+  <section class="container-pg aw-tldr-section" data-reveal>
+    <div class="aw-tldr">
+      <p class="aw-tldr-k">In short</p>
+      <p class="aw-tldr-b">
+        AI agents can approve spend and move customer data in milliseconds, with no
+        human checkpoint before it happens.
+      </p>
+      <p class="aw-tldr-b">
+        A deterministic policy engine decides what needs a human gate; AI only explains
+        the conflict, in plain language, and never approves anything itself.
+      </p>
+      <p class="aw-tldr-b">
+        Self-initiated working prototype. Policy engine is deterministic; AI text is
+        authored, no live model.
+      </p>
+    </div>
   </section>
 
   <article class="container-pg r-case">
@@ -274,6 +292,7 @@ const PINS: Pin[] = [
           </div>
         ))}
       </div>
+      <p class="aw-tight aw-stat-caption">Illustrative figures, not measured data.</p>
     </section>
 
     <!-- 02. The shift to autonomous execution -->
@@ -884,6 +903,22 @@ const PINS: Pin[] = [
 </Base>
 
 <style>
+  /* on-ramp, same pattern as the Design Ops case study's "In short" block */
+  .aw-tldr-section { padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .aw-tldr {
+    border-left: 3px solid var(--color-ink);
+    padding: 0.35rem 0 0.35rem 1.6rem;
+    max-width: 42rem;
+    display: flex; flex-direction: column; gap: 0.9rem;
+  }
+  .aw-tldr-k {
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-ink-3);
+  }
+  .aw-tldr-b {
+    font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink); margin: 0;
+  }
+
   .aw-hero { padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3rem); }
   .aw-eyebrow {
     display: flex; align-items: center; gap: 0.9rem;
@@ -976,6 +1011,7 @@ const PINS: Pin[] = [
     font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem;
   }
   .aw-tight { max-width: 34rem !important; margin-bottom: 1.5rem !important; }
+  .aw-stat-caption { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 0.75rem !important; margin-bottom: 0 !important; }
 
   /* Editorial prose for the story beats (Dana Okafor, etc.): left-aligned,
      a little larger and more generous than the standard paragraph, so a
