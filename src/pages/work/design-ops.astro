@@ -452,36 +452,6 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     </div>
   </section>
 
-  <!-- ══ WATCH ══ -->
-  <section class="sec-y" data-reveal>
-    <div class="container-pg">
-      <p class="cs-label mb-3">Shipped</p>
-      <h2 class="cs-h2 mb-4 max-w-2xl">See it first.</h2>
-      <p class="cs-lede max-w-2xl mb-8">
-        A two minute tour of every feature, from Jira setup to the decision log. Then the
-        real tool, running on sample data.
-      </p>
-
-      <div class="demo mb-4" data-reveal>
-        <FilmPlayer src={`${IMG}/ops-demo.mp4`} poster={`${IMG}/ops-demo-poster.jpg`} label="A two minute animated tour of every Design Ops feature with music: Jira setup, pods, quarter planning, delivery tracking, the work view, ticket drill-down, the executive summary, the eight rule flags, asking the board, root-cause explanations, an agent that proposes a change, the approval step, and the decision log that measures whether it worked" />
-      </div>
-      <p class="cs-label mb-12">Tour with sound. Press play.</p>
-
-      <p class="cs-lede max-w-2xl mb-6">
-        Now use it yourself. Switch the quarter, open a ticket that has slipped, regroup
-        the board by designer, ask it a question.
-      </p>
-
-      <LiveDemo
-        {/* index.html explicitly: the dev server does not resolve directory indexes
-            under public/, and naming the file works on static hosts too. */}
-        src={`${BASE}demo/design-ops/index.html`}
-        title="Design Ops dashboard, live demo running on sample data"
-        hint="The real tool, running on sample data. Change the quarter, open a ticket, use the board."
-      />
-    </div>
-  </section>
-
   <!-- ══ 01 PROBLEM ══ -->
   <section class="bg-[var(--color-surface)] sec-y" data-reveal>
     <div class="container-pg">
@@ -517,6 +487,36 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           ))}
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ══ WATCH ══ -->
+  <section class="sec-y" data-reveal>
+    <div class="container-pg">
+      <p class="cs-label mb-3">Shipped</p>
+      <h2 class="cs-h2 mb-4 max-w-2xl">See it first.</h2>
+      <p class="cs-lede max-w-2xl mb-8">
+        A two minute tour of every feature, from Jira setup to the decision log. Then the
+        real tool, running on sample data.
+      </p>
+
+      <div class="demo mb-4" data-reveal>
+        <FilmPlayer src={`${IMG}/ops-demo.mp4`} poster={`${IMG}/ops-demo-poster.jpg`} label="A two minute animated tour of every Design Ops feature with music: Jira setup, pods, quarter planning, delivery tracking, the work view, ticket drill-down, the executive summary, the eight rule flags, asking the board, root-cause explanations, an agent that proposes a change, the approval step, and the decision log that measures whether it worked" />
+      </div>
+      <p class="cs-label mb-12">Tour with sound. Press play.</p>
+
+      <p class="cs-lede max-w-2xl mb-6">
+        Now use it yourself. Switch the quarter, open a ticket that has slipped, regroup
+        the board by designer, ask it a question.
+      </p>
+
+      <LiveDemo
+        {/* index.html explicitly: the dev server does not resolve directory indexes
+            under public/, and naming the file works on static hosts too. */}
+        src={`${BASE}demo/design-ops/index.html`}
+        title="Design Ops dashboard, live demo running on sample data"
+        hint="The real tool, running on sample data. Change the quarter, open a ticket, use the board."
+      />
     </div>
   </section>
 
