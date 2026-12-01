@@ -1,7 +1,15 @@
 .labs.al-shell { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); color: var(--color-ink); }
 @media (min-width: 900px) { .labs.al-shell { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; } }
+@media (min-width: 900px) { .labs.al-shell.is-collapsed { grid-template-columns: minmax(0, 1fr); } }
 .labs .al-rail { display: flex; flex-direction: column; gap: 1.4rem; align-self: start; }
 @media (min-width: 900px) { .labs .al-rail { position: sticky; top: 5.5rem; } }
+.labs .al-rail-collapsed { display: flex; align-self: start; }
+.labs .al-seeall {
+  font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-2);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 100px;
+  padding: 0.5rem 1rem; cursor: pointer; transition: color var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter);
+}
+.labs .al-seeall:hover { color: var(--color-ink); border-color: var(--color-ink-3); }
 .labs .al-cluster ul { list-style: none; margin: 0; padding: 0; }
 .labs .al-cluster-h { margin: 0 0 0.4rem; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
 .labs .al-item { display: flex; gap: 0.6rem; width: 100%; text-align: left; font: inherit; font-size: 0.875rem; padding: 0.4rem 0.5rem; border: 0; border-radius: 0.4rem; background: none; color: var(--color-ink-2); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter); }

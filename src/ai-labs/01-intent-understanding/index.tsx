@@ -144,6 +144,7 @@ export default function IntentUnderstanding() {
           </span>
           <input type="range" min={50} max={95} step={5} value={Math.round(threshold * 100)} onChange={(e) => setThreshold(Number(e.target.value) / 100)} aria-label="Ask-first threshold" />
         </label>
+        <p className="iu-threshold-note lab-small lab-muted">Below 75% it guesses too often. Above it, it asks too much.</p>
       </Panel>
 
       {phase !== "idle" && seed && (
