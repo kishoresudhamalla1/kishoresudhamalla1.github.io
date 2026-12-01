@@ -6,6 +6,7 @@ import LiveDemo from "../../components/LiveDemo.astro";
 import CaseHero from "../../components/CaseHero.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 const IMG = "/images/work/design-ops";
 // BASE_URL is "/" at root but "/repo" (no trailing slash) when ASTRO_BASE is set,
@@ -391,6 +392,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   }
 
 </style>
+
+  <LiveDraftSwitch active="live" liveHref="/work/design-ops" draftHref="/work/design-ops-draft" />
 
   <!-- Back -->
   <div class="container-pg pt-8">

@@ -15,6 +15,7 @@ import Base from "../../layouts/Base.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
 import { HotspotInspector, type Pin } from "../../components/work/HotspotInspector.tsx";
 import { BeforeAfterShowcase } from "../../components/work/BeforeAfterShowcase.tsx";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 // Deployed Agent Control Plane prototype, built and checked into
 // public/demo/agent-control-plane/.
@@ -225,6 +226,8 @@ const PINS: Pin[] = [
       </a>
     ))}
   </nav>
+
+  <LiveDraftSwitch active="live" liveHref="/work/agent-control-plane" draftHref="/work/agent-control-plane-draft" />
 
   <!-- 1. Hero + early interactive proof -->
   <section class="container-pg aw-hero" data-reveal>
