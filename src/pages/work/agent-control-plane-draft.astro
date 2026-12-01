@@ -1,0 +1,1855 @@
+---
+/**
+ * DRAFT: storytelling rewrite of the Agent Control Plane case study, built
+ * alongside agent-control-plane.astro (the published version) rather than
+ * in place of it, for a Live/Draft review. Not in main nav or the homepage
+ * work grid, noindexed, reachable only by direct URL and the
+ * LiveDraftSwitch at the top of both pages.
+ *
+ * Same facts as the live page, re-sequenced as a story arc: stakes, why
+ * today's tools fail, the hard call (what I rejected), the decision model,
+ * the workspace, the live prototype, what it proves, and an honest close.
+ * A concept project, not a shipped Darwinbox product, so the human figures
+ * (VectorScale AI, REQ-842, Dana Okafor, etc.) are illustrative throughout.
+ * Nothing here is new information; where the live page is unmeasured or
+ * unbuilt, this page says so too.
+ */
+import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import { HotspotInspector, type Pin } from "../../components/work/HotspotInspector.tsx";
+import { BeforeAfterShowcase } from "../../components/work/BeforeAfterShowcase.tsx";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+import CompareToggle from "../../components/CompareToggle.astro";
+
+// Deployed Agent Control Plane prototype, built and checked into
+// public/demo/agent-control-plane/.
+const PROTOTYPE_URL = "/demo/agent-control-plane/index.html";
+const IMG = "/images/work/agent-control-plane";
+
+const ICONS = {
+  flame: `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`,
+  shieldAlert: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/>`,
+  bellRing: `<path d="M6 8a6 6 0 0 1 12 0c0 4.5 1.4 6 2.74 7.33A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.67C4.6 14 6 12.5 6 8Z"/><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/>`,
+  checkCircle: `<path d="M21.8 10A10 10 0 1 1 17 3.34"/><path d="m9 11 3 3L22 4"/>`,
+  layers: `<path d="m12.83 2.18 8 3.6a1 1 0 0 1 0 1.83l-8 3.6a2 2 0 0 1-1.66 0l-8-3.6a1 1 0 0 1 0-1.83l8-3.6a2 2 0 0 1 1.66 0Z"/><path d="m22 17.65-9.17 4.12a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.12a2 2 0 0 1-1.66 0L2 12.65"/>`,
+  sliders: `<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>`,
+  fileCheck: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>`,
+  gitCompare: `<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/>`,
+  scale: `<path d="M16 16h6"/><path d="M8 16H2"/><path d="M12 3v18"/><path d="M3 7h3l3 9-4.5 0z" /><path d="M15 7h3l3 9-4.5 0z"/>`,
+  network: `<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/>`,
+  globe: `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M12 2a14.5 14.5 0 0 1 0 20"/><path d="M2 12h20"/>`,
+  flaskConical: `<path d="M10 2v6.3a2 2 0 0 1-.3 1L4.2 18a2 2 0 0 0 1.7 3h12.2a2 2 0 0 0 1.7-3l-5.5-8.7a2 2 0 0 1-.3-1V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/>`,
+  gitBranch: `<circle cx="6" cy="4.5" r="2.5"/><circle cx="6" cy="19.5" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 7v10"/><path d="M6 9a8 8 0 0 0 8 8"/><path d="M18 11.5V9"/>`,
+  cart: `<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>`,
+  shieldCheck: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>`,
+  messageSquare: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,
+  users: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+  key: `<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>`,
+  lock: `<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+};
+
+/**
+ * Real brand marks (fill-based, not the stroke icons above) for the
+ * competitor-landscape section, so each tool reads as itself rather than
+ * a generic "cart" or "shield" glyph. Sourced from simple-icons (CC0),
+ * rendered in the UI as flat greyscale via currentColor, same as the
+ * reference comparison the review pointed to. Coupa and Vanta don't have
+ * a simple-icons mark; those render as a plain wordmark chip instead.
+ */
+const BRANDS = {
+  langchain: `<path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/>`,
+  weightsAndBiases: `<path d="M2.48 0a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zm19.04 0a1.55 1.55 0 1 0 0 3.101 1.55 1.55 0 0 0 0-3.101zM12 2.295a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM2.48 5.272a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96zm19.04 0a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96zM12 8.496a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zm-9.52 3.907a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zm19.04 0a1.55 1.55 0 1 0 0 3.102 1.55 1.55 0 0 0 0-3.102zM12 13.767a2.48 2.48 0 1 0 0 4.962 2.48 2.48 0 0 0 0-4.962zm-9.52 3.907a2.48 2.48 0 1 0 .001 4.962 2.48 2.48 0 0 0 0-4.962zm19.04.93a1.55 1.55 0 1 0 0 3.102 1.55 1.55 0 0 0 0-3.101zM12 20.9a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Z"/>`,
+  slack: `<path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/>`,
+  microsoftTeams: `<path d="M20.625 8.127q-.55 0-1.025-.205-.475-.205-.832-.563-.358-.357-.563-.832Q18 6.053 18 5.502q0-.54.205-1.02t.563-.837q.357-.358.832-.563.474-.205 1.025-.205.54 0 1.02.205t.837.563q.358.357.563.837.205.48.205 1.02 0 .55-.205 1.025-.205.475-.563.832-.357.358-.837.563-.48.205-1.02.205zm0-3.75q-.469 0-.797.328-.328.328-.328.797 0 .469.328.797.328.328.797.328.469 0 .797-.328.328-.328.328-.797 0-.469-.328-.797-.328-.328-.797-.328zM24 10.002v5.578q0 .774-.293 1.46-.293.685-.803 1.194-.51.51-1.195.803-.686.293-1.459.293-.445 0-.908-.105-.463-.106-.85-.329-.293.95-.855 1.729-.563.78-1.319 1.336-.756.557-1.67.861-.914.305-1.898.305-1.148 0-2.162-.398-1.014-.399-1.805-1.102-.79-.703-1.312-1.664t-.674-2.086h-5.8q-.411 0-.704-.293T0 16.881V6.873q0-.41.293-.703t.703-.293h8.59q-.34-.715-.34-1.5 0-.727.275-1.365.276-.639.75-1.114.475-.474 1.114-.75.638-.275 1.365-.275t1.365.275q.639.276 1.114.75.474.475.75 1.114.275.638.275 1.365t-.275 1.365q-.276.639-.75 1.113-.475.475-1.114.75-.638.276-1.365.276-.188 0-.375-.024-.188-.023-.375-.058v1.078h10.875q.469 0 .797.328.328.328.328.797zM12.75 2.373q-.41 0-.78.158-.368.158-.638.434-.27.275-.428.639-.158.363-.158.773 0 .41.158.78.159.368.428.638.27.27.639.428.369.158.779.158.41 0 .773-.158.364-.159.64-.428.274-.27.433-.639.158-.369.158-.779 0-.41-.158-.773-.159-.364-.434-.64-.275-.275-.639-.433-.363-.158-.773-.158zM6.937 9.814h2.25V7.94H2.814v1.875h2.25v6h1.875zm10.313 7.313v-6.75H12v6.504q0 .41-.293.703t-.703.293H8.309q.152.809.556 1.5.405.691.985 1.19.58.497 1.318.779.738.281 1.582.281.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752zm5.25-1.547v-5.203h-3.75v6.855q.305.305.691.452.387.146.809.146.469 0 .879-.176.41-.175.715-.48.304-.305.48-.715t.176-.879Z"/>`,
+  okta: `<path d="M12 0C5.389 0 0 5.35 0 12s5.35 12 12 12 12-5.35 12-12S18.611 0 12 0zm0 18c-3.325 0-6-2.675-6-6s2.675-6 6-6 6 2.675 6 6-2.675 6-6 6z"/>`,
+  awsIam: `<path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/>`,
+};
+
+const ROADMAP = [
+  {
+    phase: "NOW", phaseLabel: "Phase 01 · Regulatory sync",
+    icon: ICONS.globe,
+    headline: "Automatic EU law updates",
+    copy: "Turns new EU AI Act and GDPR updates into live safety checks, without waiting for lawyers to rewrite rules by hand.",
+  },
+  {
+    phase: "NEXT", phaseLabel: "Phase 02 · Safe policy testing",
+    icon: ICONS.flaskConical,
+    headline: "Safe policy testing",
+    copy: "Lets finance leaders test a new spending cap against 90 days of past bot activity before turning it on.",
+  },
+  {
+    phase: "FUTURE", phaseLabel: "Phase 03 · Multi-bot limits",
+    icon: ICONS.gitBranch,
+    headline: "Multi-bot spending limits",
+    copy: "When one AI bot hires helper bots, all of them stay under the same budget and privacy ceiling.",
+  },
+];
+
+const RISKS = [
+  { icon: ICONS.flame, color: "#c17a4a", stat: "$12k+", k: "Silent overspend", v: "Bots renew contracts in milliseconds, before finance ever sees the bill." },
+  { icon: ICONS.shieldAlert, color: "#2e63e0", stat: "Up to 4%", k: "Of global revenue", v: "GDPR's Chapter V caps international transfers without adequacy or safeguards; the maximum fine depends on the infringement category." },
+  { icon: ICONS.bellRing, color: "#b8604f", stat: "50+/day", k: "Blind approvals", v: "Flooding leaders with context-free Slack pings forces rubber-stamping." },
+];
+
+const COMPETITORS = [
+  {
+    n: "01",
+    category: "LLM observability",
+    logos: [
+      { name: "LangSmith", brand: BRANDS.langchain },
+      { name: "Weights & Biases", brand: BRANDS.weightsAndBiases },
+    ],
+    does: "Show AI engineers raw code traces and token speeds.",
+    blindSpot: "A finance leader cannot read code logs to check if a contract is over budget.",
+  },
+  {
+    n: "02",
+    category: "Procurement & compliance",
+    logos: [
+      { name: "Coupa" },
+      { name: "Vanta" },
+    ],
+    does: "Track slow purchase orders and annual security checklists.",
+    blindSpot: "Built for human timelines of days or weeks, not bots buying software in seconds.",
+  },
+  {
+    n: "03",
+    category: "ChatOps notifications",
+    logos: [
+      { name: "Slack", brand: BRANDS.slack },
+      { name: "Microsoft Teams", brand: BRANDS.microsoftTeams },
+    ],
+    does: "Send simple \"approve or reject\" alerts into busy chat channels.",
+    blindSpot: "Hides budget and legal risk, training busy executives to click Approve without looking.",
+  },
+  {
+    n: "04",
+    category: "Identity & access gateways",
+    logos: [
+      { name: "Okta", brand: BRANDS.okta },
+      { name: "AWS IAM", brand: BRANDS.awsIam },
+    ],
+    does: "Enforce rigid \"yes or no\" system permissions.",
+    blindSpot: "Hard blocks stall teams. They cannot guide a bot to fix a mistake on the fly.",
+  },
+];
+
+interface PrincipleTag {
+  kind: "pill" | "split" | "toggle" | "mono";
+  text?: string;
+  parts?: string[];
+}
+const PINS: Pin[] = [
+  {
+    x: 27, y: 17,
+    tag: "Triage queue",
+    title: "Exception-first triage queue",
+    body: "The top filter bar separates work into Needs Attention, Escalated and Auto-Executed, instead of one noisy event stream.",
+    tradeoff: "A VP of Finance clears high-risk blocks in two minutes, trusting that safe renewals keep running in the background unseen.",
+  },
+  {
+    x: 24, y: 24,
+    tag: "REQ-842",
+    title: "Multi-factor risk card",
+    body: "Finance and InfoSec signals live on one object. REQ-842 shows $12k over Q4 budget and a potential GDPR Chapter V transfer conflict, together.",
+    tradeoff: "Most companies split these across two tools. Combining them means one card, not two separate approvals to chase.",
+  },
+  {
+    x: 76, y: 48,
+    tag: "[DPA §4.2]",
+    title: "Inline evidence drawer",
+    body: "Clicking [DPA §4.2] slides open a right-hand drawer with the exact vendor data clause, no modal, no lost context.",
+    tradeoff: "I rejected a blocking modal here. It hid the budget numbers the approver needed to see at the same time.",
+  },
+  {
+    x: 24, y: 53,
+    tag: "Steer panel",
+    title: "Live steering toggles",
+    body: "Toggling \"Enforce EU-Only Data Scope\" or \"6-Month Pilot Cap\" updates the dollar and legal impact in real time.",
+    tradeoff: "Dead-end rejections stall launches. A pre-calculated fix lets the approver clear the block without a follow-up meeting.",
+  },
+];
+
+/**
+ * Draft-only data. The trade-off ledger folds the live page's four
+ * principles into "rejected default
+ * vs what I chose" rows, plus the two trade-offs the live page states
+ * elsewhere (model never decides; hold instead of guess). Every line is
+ * already on the live page; only the framing is new.
+ */
+const LEDGER: { no: string; yes: string; why: string; tag?: PrincipleTag }[] = [
+  {
+    no: "Let the model judge risk by how confident it sounds",
+    yes: "A deterministic engine decides. The model only explains.",
+    why: "The policy engine decides whether a rule was broken. The language model summarizes the evidence and drafts the plain-English version a reviewer reads.",
+  },
+  {
+    no: "Ask a human about everything",
+    yes: "Stay quiet when things are safe",
+    why: "Routine renewals within budget (REQ-843) run automatically. Only interrupt humans when a rule breaks.",
+    tag: { kind: "pill", text: "REQ-843 · Auto-Executed" },
+  },
+  {
+    no: "A blind \"Approve\" button in a chat ping",
+    yes: "Dollar impact next to the legal proof, on one screen",
+    why: "Context-free pings train busy executives to click Approve without looking.",
+    tag: { kind: "split", parts: ["+$12k Cap", "GDPR Ch. V"] },
+  },
+  {
+    no: "A hard yes-or-no block",
+    yes: "Offer fixes, not dead-end errors",
+    why: "Instead of just blocking a deal, calculate a safe option, like capping a pilot at six months or keeping data in Europe.",
+    tag: { kind: "toggle", text: "Enforce EU-Only Scope" },
+  },
+  {
+    no: "Guess, or default to approval, when unsure",
+    yes: "Hold the request and route it to a person",
+    why: "If the policy engine is down, a request is missing context, or two policies disagree, the system never guesses.",
+  },
+  {
+    no: "Code logs only engineers can read",
+    yes: "Leave a clear paper trail",
+    why: "Every human edit or override automatically saves a permanent receipt for auditors.",
+    tag: { kind: "mono", text: "LOG #9921 · Immutable" },
+  },
+];
+
+/** Decision table rows: same conditions and reasoning as the live page's
+ *  Decision model, one <details> each so the why can collapse. */
+const DECISIONS = [
+  {
+    id: "auto", cls: "1", level: "Level 1",
+    cond: "the action is within budget, the vendor is on the approved list, and no policy is flagged",
+    out: "Proceeds automatically",
+    ex: "e.g. REQ-843",
+    why: "Nothing crossed a threshold. There is nothing for a human to review.",
+  },
+  {
+    id: "safeguard", cls: "2", level: "Level 2",
+    cond: "a minor risk has a known safeguard, like a shorter contract term or a narrower data scope",
+    out: "The agent applies the safeguard, then proceeds",
+    ex: "e.g. a 6-month pilot, EU-only scope",
+    why: "The agent sets the constraint itself, inside limits the policy already allows. The policy engine re-evaluates the modified request before execution, not after, and never takes the agent's word that the constraint was actually applied.",
+  },
+  {
+    id: "budget", cls: "3", level: "Level 3", tag: "Adjustable by approval",
+    cond: "a budget threshold is exceeded, but the vendor, category and data handling are otherwise permitted",
+    out: "Pauses for a named human to approve or adjust",
+    ex: "e.g. REQ-842's $12,000 overage",
+    why: "This is a spending limit, not a legal rule. A person with the right authority can approve the number as it stands, or send it back lower.",
+  },
+  {
+    id: "hard", cls: "3b", level: "Level 3", tag: "Hard rule, not approvable as-is",
+    cond: "a hard policy is violated, such as a cross-border data-transfer conflict with no adequacy decision or safeguard in place",
+    out: "Pauses, but cannot be approved as written",
+    ex: "e.g. REQ-842's data transfer",
+    why: "Approving this request would mean approving the violation itself, not just the spend. The only way through is a remediation that removes the conflict, like restricting the vendor to EU-only hosting. No one signs off on the violation as it stands.",
+  },
+  {
+    id: "block", cls: "4", level: "Level 4",
+    cond: "the action falls outside the agent's granted permissions, outside any approved vendor or budget category, or carries an unresolved critical risk",
+    out: "Blocked and escalated",
+    ex: "e.g. REQ-845, section 07",
+    why: "No policy path allows it. It goes to someone with more authority than the original approver, not back to the agent.",
+  },
+  {
+    id: "hold", cls: "5", level: "Fallback",
+    cond: "the policy engine is unreachable, the agent's request is missing required fields, or two policies conflict",
+    out: "Held, routed to a human",
+    ex: "Never defaults to approval",
+    why: "The system doesn't guess when it can't resolve something itself. It defaults to a person, never to approval.",
+  },
+];
+
+const ROUTES = [
+  { label: "REQ-843: renewal within budget", to: "auto" },
+  { label: "A renewal capped to a 6-month pilot", to: "safeguard" },
+  { label: "REQ-842: the $12,000 overage", to: "budget" },
+  { label: "REQ-842: the data transfer", to: "hard" },
+  { label: "REQ-845: change a vendor's bank details", to: "block" },
+  { label: "The policy engine is down", to: "hold" },
+];
+
+const SCENARIOS = [
+  { cls: "yes", status: "Demonstrated", k: "Safe action proceeds without interruption", v: "REQ-843 renews within budget and runs automatically. See \"Stay quiet when things are safe\" in section 03 and Level 1 in section 04." },
+  { cls: "yes", status: "Demonstrated", k: "Approval required, with a clear reason", v: "The whole live prototype walkthrough: REQ-842 pauses, the evidence drawer names the exact budget and policy conflict." },
+  { cls: "yes", status: "Demonstrated", k: "Remediation offers a fix, not a dead end", v: "The steering panel's EU-only scope and 6-month pilot cap toggles, live in the prototype." },
+  { cls: "partial", status: "Described only", k: "Policy violation is blocked and explained", v: "Named as Level 4 of the autonomy spectrum. No concrete blocked-and-explained example is built into the prototype itself." },
+  { cls: "partial", status: "Described only", k: "Agent attempts to share restricted data", v: "Framed today as a data-residency policy conflict inside REQ-842, not as its own standalone scenario." },
+  { cls: "partial", status: "Described only", k: "Escalation to a higher-authority approver", v: "Named in Level 4 (\"escalated\"). No second-approver handoff is shown anywhere in the case study." },
+  { cls: "designed", status: "Designed, not built", k: "Permission denied: agent exceeds its own authority", v: "Worked through below as REQ-845. Not in the live prototype, which has no permission-denied state to click through." },
+  { cls: "no", status: "Not yet covered", k: "Execution failure after approval, and recovery", v: "Nothing in the design addresses what happens if an approved action fails partway, or how the user would recover from it." },
+];
+---
+
+<Base
+  title="Agent Control Plane (Draft) | Kishore Sudhamalla"
+  description="Draft rewrite: AI agents can spend money and move data at machine speed. A self-initiated prototype of the human checkpoint that sits in between."
+  noindex={true}
+>
+  <LiveDraftSwitch active="draft" liveHref="/work/agent-control-plane" draftHref="/work/agent-control-plane-draft" />
+
+  <!-- Progress rail: eight story beats, click to jump -->
+  <nav class="aw-rail" aria-label="Case study sections">
+    {[
+      { id: "s-stakes", label: "01 The stakes" },
+      { id: "s-gap", label: "02 Why today's tools fail" },
+      { id: "s-call", label: "03 The hard call" },
+      { id: "s-model", label: "04 Decision model" },
+      { id: "s-craft", label: "05 The workspace" },
+      { id: "s-try", label: "06 Try it" },
+      { id: "s-proof", label: "07 What it proves" },
+      { id: "s-next", label: "08 What's real, what's next" },
+    ].map((s) => (
+      <a href={`#${s.id}`} class="aw-rail-dot" data-rail-target={s.id} aria-label={s.label}>
+        <span class="aw-rail-tip">{s.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <!-- HOOK: the stakes in one screenful -->
+  <section class="container-pg aw-hero" data-reveal>
+    <p class="aw-eyebrow"><span class="aw-rule"></span>Self-initiated prototype &middot; AI governance &middot; Enterprise SaaS</p>
+    <h1 class="aw-title">AI agents can now spend money at machine speed. Nobody can review at machine speed.</h1>
+    <p class="aw-lede">
+      Agents renew contracts, buy software and move customer data in milliseconds. I designed the layer in between: a control plane that lets routine actions run, pauses the risky ones, and gives a leader the dollar impact, the legal evidence and a one-click fix on a single screen.
+    </p>
+
+    <div class="aw-meta-strip">
+      <span class="aw-chip"><b>Role</b> Designer and builder, self-initiated project</span>
+      <span class="aw-chip"><b>Scope</b> Strategy, systems architecture, live code prototype</span>
+      <span class="aw-chip"><b>Buyers</b> VP Finance &amp; InfoSec</span>
+    </div>
+
+    <figure class="aw-hero-shot">
+      <div class="aw-hero-frame">
+        <img src={`${IMG}/hero.png`} alt="Agent Control Plane showing REQ-842 (VectorScale AI Enterprise) paused at Human Gate, Budget + GDPR Chapter V transfer conflict" />
+      </div>
+      <figcaption class="aw-hero-caption">REQ-842 paused at the Human Gate: a $42,000 contract, $12,000 over the Q4 cap, with a potential GDPR Chapter V transfer conflict.</figcaption>
+    </figure>
+  </section>
+
+  <!-- The honest frame, stated up front as scope, not as a disclaimer -->
+  <section class="container-pg aw-real-section" data-reveal>
+    <div class="aw-real">
+      <div class="aw-real-col">
+        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--built"></span>Built</p>
+        <p class="aw-real-v">A working prototype of the whole decision flow, in code. You can click through it in section 06.</p>
+      </div>
+      <div class="aw-real-col">
+        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--rule"></span>Deterministic by design</p>
+        <p class="aw-real-v">A policy engine decides what needs a human gate. AI only explains the conflict in plain language, and never approves anything itself.</p>
+      </div>
+      <div class="aw-real-col">
+        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--not"></span>Not yet</p>
+        <p class="aw-real-v">No live model: the explanation text is authored. No connected finance backend. No customer has used it.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="container-pg r-case">
+    <!-- 01. The stakes -->
+    <section id="s-stakes" class="r-case-section" data-reveal>
+      <SectionLabel icon="impact">01 &middot; The stakes</SectionLabel>
+      <h2>Before lunch, Dana is asked to approve a $42,000 contract she can't actually see.</h2>
+      <p class="aw-story">
+        Dana Okafor is a VP of Finance. An AI procurement bot asks her to approve a $42,000 VectorScale contract. Hidden in the fine print: it blows her Q4 budget by $12,000, and the vendor's default hosting region raises a potential GDPR Chapter V international-transfer conflict that needs a lawyer's read, not a guess. In a normal Slack ping, Dana sees none of this.
+      </p>
+      <p class="aw-tight">
+        Flip between the two views. Same request, same moment, very different decision.
+      </p>
+
+      <CompareToggle
+        id="acp-dana"
+        label="Compare what Dana sees"
+        labels={["What Dana gets today", "What the control plane shows"]}
+        caption="Illustrative mock-ups of the scenario above. Dana, REQ-842 and VectorScale AI are a stress-test scenario I built for the design, not a real customer incident."
+      >
+        <div slot="a" class="aw-mock aw-mock--chat">
+          <div class="aw-mock-msg">
+            <span class="aw-mock-avatar" aria-hidden="true">PB</span>
+            <div class="aw-mock-msg-body">
+              <p class="aw-mock-from">Procurement Bot <span>now</span></p>
+              <p class="aw-mock-text">Approve VectorScale AI Enterprise contract? <b>$42,000</b></p>
+              <div class="aw-mock-btns">
+                <span class="aw-mock-btn aw-mock-btn--primary">Approve</span>
+                <span class="aw-mock-btn">Reject</span>
+              </div>
+            </div>
+          </div>
+          <p class="aw-mock-missing">Not shown: the $12,000 over budget. Where the customer data will be hosted. Any way to fix the deal instead of rejecting it.</p>
+        </div>
+        <div slot="b" class="aw-mock aw-mock--plane">
+          <div class="aw-mock-head">
+            <span class="aw-mock-id">REQ-842</span>
+            <span class="aw-mock-title">VectorScale AI Enterprise</span>
+            <span class="aw-mock-status">Awaiting authorization</span>
+          </div>
+          <div class="aw-mock-rows">
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Spend</span>
+              <span class="aw-mock-row-v">$42,000 &middot; <b class="aw-warn">+$12,000 over Q4 cap</b></span>
+              <span class="aw-mock-row-tag">Adjustable by approval</span>
+            </div>
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Data</span>
+              <span class="aw-mock-row-v">Potential GDPR Chapter V transfer conflict <code>[DPA §4.2]</code></span>
+              <span class="aw-mock-row-tag aw-mock-row-tag--hard">Hard rule</span>
+            </div>
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Fixes</span>
+              <span class="aw-mock-row-v aw-mock-fixes">
+                <span class="aw-mtag-toggle"><span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>Enforce EU-only data scope</span>
+                <span class="aw-mtag-toggle"><span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>6-month pilot cap</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </CompareToggle>
+
+      <div class="aw-stat-strip aw-stat-strip--spaced">
+        {RISKS.map((r) => (
+          <div class="aw-stat">
+            <svg class="aw-stat-icon" style={`color:${r.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
+            <p class="aw-stat-num">{r.stat}</p>
+            <p class="aw-stat-k">{r.k}</p>
+            <p class="aw-stat-v">{r.v}</p>
+          </div>
+        ))}
+      </div>
+      <p class="aw-tight aw-stat-caption">Illustrative figures, not measured data.</p>
+    </section>
+
+    <!-- 02. The gap: why today's controls and tools break -->
+    <section id="s-gap" class="r-case-section" data-reveal>
+      <SectionLabel icon="context">02 &middot; Why today's tools fail</SectionLabel>
+      <h2>Every control we have assumes a human pulls the trigger.</h2>
+      <div class="aw-shift">
+        <div class="aw-shift-col">
+          <p class="aw-shift-k">Traditional enterprise software</p>
+          <ul class="aw-shift-list">
+            <li>Humans initiate actions.</li>
+            <li>Humans review information.</li>
+            <li>Humans approve transactions.</li>
+            <li>Systems execute predefined instructions.</li>
+          </ul>
+        </div>
+        <div class="aw-shift-col aw-shift-col--agentic">
+          <p class="aw-shift-k">Agentic enterprise software</p>
+          <ul class="aw-shift-list">
+            <li>Agents initiate actions.</li>
+            <li>Agents coordinate with other agents.</li>
+            <li>Agents access business systems.</li>
+            <li>Agents execute workflows autonomously.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aw-tight">
+        Take that assumption away and you need three new things: policy that enforces itself, oversight that doesn't wait for a human to notice, and a way to step in that doesn't grind the workflow to a halt. Before designing anything, I checked whether the tools companies already use could do it. Each one breaks in its own way.
+      </p>
+
+      <div class="aw-compete">
+        {COMPETITORS.map((c) => (
+          <div class="aw-compete-card">
+            <p class="aw-compete-n">{c.n}</p>
+            <div class="aw-compete-logos">
+              {c.logos.map((l) => (
+                <span class="aw-compete-logo" title={l.name}>
+                  {l.brand ? (
+                    <svg class="aw-compete-logo-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={l.brand} />
+                  ) : (
+                    <span class="aw-compete-logo-mono" aria-hidden="true">{l.name[0]}</span>
+                  )}
+                  <span class="sr-only">{l.name}</span>
+                </span>
+              ))}
+            </div>
+            <p class="aw-compete-cat">{c.category}</p>
+            <div>
+              <p class="aw-compete-does-k">What it does</p>
+              <p class="aw-compete-does">{c.does}</p>
+            </div>
+            <div class="aw-compete-blind">
+              <p class="aw-compete-blind-k">Why it fails</p>
+              <p class="aw-compete-blind-v">{c.blindSpot}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="aw-core">
+        <p class="aw-core-badge">The missing piece</p>
+        <h3 class="aw-core-title">Companies are forced to choose between turning AI off or letting it run unchecked.</h3>
+        <p class="aw-core-body">
+          I designed the missing middle layer: a workspace that pauses risky actions, explains the exact money and legal trade-offs in plain English, and lets leaders adjust the deal before it goes through.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03. The hard call: what I rejected and what I chose -->
+    <section id="s-call" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">03 &middot; The hard call</SectionLabel>
+      <h2>The model explains. It never decides.</h2>
+      <p class="aw-story">
+        The tempting design was to let the language model judge risk: read the contract, score its own confidence, approve when it felt sure. I rejected that first, before drawing a single screen. Whether an agent can act alone should never come down to how confident a model sounds. It comes down to policy, risk and permissions, checked the same way every time.
+      </p>
+      <p class="aw-tight">Every other rule followed from that one. Each row is a default I turned down, and what replaced it.</p>
+
+      <div class="aw-ledger" role="list">
+        <div class="aw-ledger-head" aria-hidden="true">
+          <span>The obvious default</span>
+          <span>What I chose instead</span>
+        </div>
+        {LEDGER.map((l) => (
+          <div class="aw-ledger-row" role="listitem">
+            <p class="aw-ledger-no"><span class="aw-ledger-x" aria-hidden="true">&times;</span><span class="sr-only">Rejected: </span>{l.no}</p>
+            <div class="aw-ledger-yes">
+              <p class="aw-ledger-yes-t"><span class="sr-only">Chosen: </span>{l.yes}</p>
+              <p class="aw-ledger-yes-b">{l.why}</p>
+              {l.tag && l.tag.kind === "pill" && <span class="aw-mtag aw-mtag--good">{l.tag.text}</span>}
+              {l.tag && l.tag.kind === "split" && (
+                <span class="aw-mtag-split">
+                  <span class="aw-mtag">{l.tag.parts![0]}</span>
+                  <span class="aw-mtag">{l.tag.parts![1]}</span>
+                </span>
+              )}
+              {l.tag && l.tag.kind === "toggle" && (
+                <span class="aw-mtag-toggle">
+                  <span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>
+                  {l.tag.text}
+                </span>
+              )}
+              {l.tag && l.tag.kind === "mono" && <span class="aw-mtag aw-mtag--mono">{l.tag.text}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="aw-tight aw-arch-intro">
+        Behind the screen, one interceptor turns department budgets and local laws into checks that run before anything executes. This is how I'd architect it, not a diagram of something already running in production.
+      </p>
+
+      <div class="aw-arch" role="img" aria-label="Architecture diagram: Finance rules and country policies feed into a Control Plane Interceptor, which branches into Auto-Execute or Pause and Steer">
+        <div class="aw-arch-col">
+          <div class="aw-arch-node aw-arch-node--input">
+            <p class="aw-arch-node-k">Input</p>
+            <p class="aw-arch-node-v">Finance rules<br/><span class="aw-arch-mono">Q4 dept caps</span></p>
+          </div>
+          <div class="aw-arch-node aw-arch-node--input">
+            <p class="aw-arch-node-k">Input</p>
+            <p class="aw-arch-node-v">Country policies<br/><span class="aw-arch-mono">GDPR §4.2</span></p>
+          </div>
+        </div>
+
+        <svg class="aw-arch-wires aw-arch-wires--in" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 20 Q 30 20 30 50 Q 30 80 60 80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M0 80 Q 30 80 30 50 Q 30 20 60 20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+
+        <div class="aw-arch-node aw-arch-node--core">
+          <p class="aw-arch-node-k">Core</p>
+          <p class="aw-arch-node-v">Control Plane<br/>Interceptor</p>
+        </div>
+
+        <svg class="aw-arch-wires aw-arch-wires--out" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 20 Q 30 20 30 50 Q 30 80 60 80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M0 80 Q 30 80 30 50 Q 30 20 60 20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+
+        <div class="aw-arch-col">
+          <div class="aw-arch-node aw-arch-node--good">
+            <p class="aw-arch-node-k">Output</p>
+            <p class="aw-arch-node-v">Auto-execute<br/><span class="aw-arch-mono">REQ-843</span></p>
+          </div>
+          <div class="aw-arch-node aw-arch-node--warn">
+            <p class="aw-arch-node-k">Output</p>
+            <p class="aw-arch-node-v">Pause &amp; steer<br/><span class="aw-arch-mono">REQ-842</span></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="rd aw-rd">
+        <summary>Zoom out: the five layers around the interceptor</summary>
+        <div class="rd-body">
+          <div class="aw-layers">
+            <div class="aw-layer">
+              <p class="aw-layer-n">01</p>
+              <p class="aw-layer-k">Agent execution</p>
+              <p class="aw-layer-v">Procurement, finance and security agents carry out tasks.</p>
+            </div>
+            <div class="aw-layer">
+              <p class="aw-layer-n">02</p>
+              <p class="aw-layer-k">Interception</p>
+              <p class="aw-layer-v">Captures the requested action, agent identity, intent and execution context.</p>
+            </div>
+            <div class="aw-layer">
+              <p class="aw-layer-n">03</p>
+              <p class="aw-layer-k">Policy &amp; risk evaluation</p>
+              <p class="aw-layer-v">Deterministic checks against budget, data residency, permissions and risk class.</p>
+            </div>
+            <div class="aw-layer">
+              <p class="aw-layer-n">04</p>
+              <p class="aw-layer-k">Decision &amp; intervention</p>
+              <p class="aw-layer-v">Autonomous path executes and logs. Human path pauses, presents evidence, re-evaluates.</p>
+            </div>
+            <div class="aw-layer">
+              <p class="aw-layer-n">05</p>
+              <p class="aw-layer-k">Audit &amp; learning</p>
+              <p class="aw-layer-v">Decision history, policy version, human intervention and outcome, for traceability.</p>
+            </div>
+          </div>
+          <p class="aw-tight">
+            The policy engine decides whether a rule was broken, not the language model. The model's job stops at summarizing evidence and drafting a plain-English explanation for whoever has to review it. When something doesn't fit cleanly, say the policy engine is down, a request is missing context, or two policies disagree, the system doesn't guess. It holds the request and sends it to a human instead of defaulting to approval.
+          </p>
+          <p class="aw-tight aw-mb0">
+            Two gaps live here and are listed with the other open problems in section 08: delegated authority sits inside Layer 03 rather than as its own layer, and nothing yet verifies that an approved action executed the way it was approved.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 04. Decision model: autonomy levels + the rule table -->
+    <section id="s-model" class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">04 &middot; Decision model</SectionLabel>
+      <h2>Four levels of autonomy. One deterministic table decides which one applies.</h2>
+      <p class="aw-tight">
+        The autonomy level is an output, not an input. The engine checks the same conditions in the same order every time: is the action inside the agent's granted permissions, does it fit organizational policy (budget, data residency, vendor allowlist), and does it clear the risk threshold for its category. It returns a status, a reason code and the evidence. A language model only turns that into the sentence a person reads.
+      </p>
+
+      <div class="aw-autonomy">
+        <div class="aw-autolevel aw-autolevel--1">
+          <p class="aw-autolevel-n">Level 1</p>
+          <p class="aw-autolevel-k">Autonomous execution</p>
+          <p class="aw-autolevel-v">Low-risk actions inside approved permissions, budgets and policy boundaries proceed without a human.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--2">
+          <p class="aw-autolevel-n">Level 2</p>
+          <p class="aw-autolevel-k">Supervised execution</p>
+          <p class="aw-autolevel-v">Actions that need extra verification, monitoring or constraints proceed once those safeguards are met.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--3">
+          <p class="aw-autolevel-n">Level 3</p>
+          <p class="aw-autolevel-k">Human authorization</p>
+          <p class="aw-autolevel-v">Actions with material financial, privacy or business impact pause and request sign-off from an authorized human.</p>
+        </div>
+        <div class="aw-autolevel aw-autolevel--4">
+          <p class="aw-autolevel-n">Level 4</p>
+          <p class="aw-autolevel-k">Block and escalate</p>
+          <p class="aw-autolevel-v">Prohibited actions, missing authority, or an unresolved critical risk cannot proceed and are escalated instead.</p>
+        </div>
+      </div>
+
+      <div class="aw-router" data-router>
+        <p class="aw-router-k">Route a request through the table</p>
+        <div class="aw-router-chips">
+          {ROUTES.map((r) => (
+            <button type="button" class="aw-router-chip" data-route={r.to} aria-pressed="false">{r.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="aw-dec-list">
+        {DECISIONS.map((d) => (
+          <details class={`aw-dec aw-dec--${d.cls}`} data-dec={d.id}>
+            <summary class="aw-dec-sum">
+              <span class="aw-dec-level">{d.level}{d.tag && <span class="aw-dec-tag"> &middot; {d.tag}</span>}</span>
+              <span class="aw-dec-cond"><b>If</b> {d.cond}</span>
+              <span class="aw-dec-out">{d.out}</span>
+              <span class="aw-dec-ex">{d.ex}</span>
+            </summary>
+            <div class="aw-dec-why">
+              <p class="aw-dec-why-k">Why</p>
+              <p>{d.why}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p class="aw-tight aw-dec-hint">Each row opens to show the reasoning behind it.</p>
+
+      <div class="aw-callout">
+        <p class="aw-callout-k">How REQ-842 runs through the table</p>
+        <p>
+          Dana's request hits two rows at once, and that is the point of the design. The $12,000 overage is a spending limit: over cap, but adjustable by approval, so it pauses for Dana rather than blocking outright or proceeding unseen. The data-residency conflict is a hard rule: no approval clears it. Only the EU-only hosting remediation in the steering panel does.
+        </p>
+        <p class="aw-mb0">
+          The decision reaches Dana three ways: the queue status ("Awaiting authorization," not a generic "pending"), the evidence drawer citing the exact policy and clause that triggered the pause, and the lifecycle chip on the request itself.
+        </p>
+      </div>
+      <p class="aw-tight aw-note">
+        The prototype's drawer text is authored copy, not generated live by a connected model. This section describes the intended boundary, not a mechanism the prototype demonstrates end to end.
+      </p>
+    </section>
+
+    <!-- 05. The workspace: anatomy + what changed from the AI's first draft -->
+    <section id="s-craft" class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">05 &middot; The workspace</SectionLabel>
+      <h2>Dana's screen, one decision at a time.</h2>
+      <p class="aw-tight">Click a pin to open the decision behind it, and the trade-off it cost.</p>
+
+      <HotspotInspector
+        client:visible
+        imageSrc={`${IMG}/anatomy-annotated.png`}
+        imageAlt="Agent Control Plane workspace with the evidence drawer open, four numbered hotspots over the triage queue, risk card, evidence drawer and steering panel"
+        pins={PINS}
+      />
+
+      <h3 class="aw-h3">The first draft came from AI. The decisions didn't.</h3>
+      <p class="aw-tight">AI builds fast, but its first instinct is to dump every piece of data onto the screen. Drag the slider to see how I stripped away 14 rows of engineering clutter, replaced blocking pop-ups with a slide-over drawer, and added live fix toggles.</p>
+
+      <BeforeAfterShowcase
+        client:visible
+        beforeSrc="/images/acp-draft-1.png"
+        afterSrc="/images/acp-final.webp"
+        pins={[
+          { x: 35, y: 9, label: "Sorts the risky requests from the safe ones automatically." },
+          { x: 89, y: 52, label: "Shows the legal proof in a slide-over panel instead of a blocking pop-up." },
+          { x: 49, y: 54, label: "Turns a dead-end rejection into a one-click fix." },
+        ]}
+      />
+
+      <div class="bas-delta">
+        <div class="bas-delta-col">
+          <p class="bas-delta-k">Screen layout</p>
+          <p class="bas-delta-v"><span class="bas-delta-from">14 dense log rows</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">3 clear priority groups</span></p>
+        </div>
+        <div class="bas-delta-col">
+          <p class="bas-delta-k">Reading contracts</p>
+          <p class="bas-delta-v"><span class="bas-delta-from">Blocking pop-up window</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">Slide-over proof drawer</span></p>
+        </div>
+        <div class="bas-delta-col">
+          <p class="bas-delta-k">Fixing mistakes</p>
+          <p class="bas-delta-v"><span class="bas-delta-from">Dead-end Reject button</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">One-click fix toggles</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Try it: live prototype -->
+    <section id="s-try" class="r-case-section" data-reveal>
+      <SectionLabel icon="film">06 &middot; Try it</SectionLabel>
+      <h2>Be Dana for a minute. Clear REQ-842 without rejecting it.</h2>
+      <p class="aw-tight">
+        A functional concept prototype built for this case study, not a production deployment. It runs the decision flow end to end, without a connected finance or procurement backend.
+      </p>
+
+      <div class="aw-steps">
+        <span class="aw-step"><span class="aw-step-n">1</span>Click <code>REQ-842</code> in the queue</span>
+        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+        <span class="aw-step"><span class="aw-step-n">2</span>Click <code>[DPA §4.2]</code> to inspect the vendor's data clause</span>
+        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+        <span class="aw-step"><span class="aw-step-n">3</span>Toggle remediation fixes to clear the block</span>
+      </div>
+
+      <div class="aw-embed">
+        <div class="aw-embed-bar">
+          <span class="aw-embed-label">Agent Control Plane: Enterprise Spend &amp; Compliance Governance</span>
+          <a href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer" class="aw-embed-open">
+            Open fullscreen
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="aw-embed-frame">
+          <iframe src={PROTOTYPE_URL} title="Agent Control Plane live prototype" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <p class="aw-lifecycle-k">Every request moves through these states</p>
+      <div class="aw-lifecycle">
+        {["Evaluating", "Policy conflict detected", "Awaiting authorization", "Remediation selected", "Re-evaluating", "Approved", "Blocked", "Escalated"].map((s) => (
+          <span class="aw-lifecycle-state">{s}</span>
+        ))}
+      </div>
+    </section>
+
+    <!-- 07. What it proves: scenario coverage + the worked-through REQ-845 -->
+    <section id="s-proof" class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">07 &middot; What it proves</SectionLabel>
+      <h2>What the prototype actually proves, and what it doesn't yet.</h2>
+      <p class="aw-tight">
+        Nine interaction scenarios matter for a system like this. Execution failure and the recovery that follows it are one open gap, not two, so they share a row: eight rows, counted honestly rather than rounded up.
+      </p>
+
+      <div class="aw-cov" aria-label="Coverage: 3 demonstrated, 3 described only, 1 designed but not built, 1 not yet covered">
+        <div class="aw-cov-bar" aria-hidden="true">
+          {SCENARIOS.map((s) => <span class={`aw-cov-seg aw-cov-seg--${s.cls}`}></span>)}
+        </div>
+        <div class="aw-cov-legend">
+          <span class="aw-cov-key aw-cov-key--yes"><b>3</b> Demonstrated</span>
+          <span class="aw-cov-key aw-cov-key--partial"><b>3</b> Described only</span>
+          <span class="aw-cov-key aw-cov-key--designed"><b>1</b> Designed, not built</span>
+          <span class="aw-cov-key aw-cov-key--no"><b>1</b> Not yet covered</span>
+        </div>
+      </div>
+
+      <div class="aw-scenarios">
+        {SCENARIOS.map((s) => (
+          <div class={`aw-scenario aw-scenario--${s.cls}`}>
+            <span class="aw-scenario-status">{s.status}</span>
+            <p class="aw-scenario-k">{s.k}</p>
+            <p class="aw-scenario-v">{s.v}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="aw-walkthrough">
+        <p class="aw-walkthrough-kicker">Worked through, not built: REQ-845</p>
+        <h3 class="aw-walkthrough-title">An agent asks for something it was never granted.</h3>
+        <p class="aw-tight">
+          This is a scenario I designed to specify the behavior, not a state you can click through in the prototype above. I'm keeping that distinction explicit rather than letting a well-written walkthrough read as a built feature.
+        </p>
+        <div class="aw-steps">
+          <span class="aw-step"><span class="aw-step-n">1</span>Procurement Agent requests <code>payments.update_routing</code> for VectorScale AI's bank details</span>
+          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+          <span class="aw-step"><span class="aw-step-n">2</span>Interception layer checks the agent's permission set, before risk or policy evaluation runs</span>
+          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
+          <span class="aw-step"><span class="aw-step-n">3</span>Capability absent. Blocked, with no approval state offered</span>
+        </div>
+        <div class="aw-decision aw-decision--compact">
+          <div class="aw-decision-row aw-decision-row--4">
+            <p class="aw-decision-cond"><b>What the agent asked for</b><br />Change the payment routing and bank account on file for an approved vendor, VectorScale AI Enterprise.</p>
+            <p class="aw-decision-out">Blocked outright</p>
+            <p class="aw-decision-why"><b>Missing permission:</b> <code>payments.update_routing</code>, a Treasury-tier capability. Procurement Agent's granted scope covers requesting and renewing contracts, not changing where money is sent. <b>This is not a threshold to raise.</b> No amount of budget headroom or vendor trust changes a role boundary, which is why this never reaches the approval drawer REQ-842 uses.</p>
+          </div>
+        </div>
+        <p class="aw-tight">
+          The legitimate next step is shown in the block itself, not implied: <b>request the capability</b>, routed to the identity administrator who manages agent permissions, as its own separate request. Nothing is granted by that request landing. It only starts a review that a person, not this agent and not an approval click, has to decide. A language model never enters this path at all, since the permission check is a lookup against a role-scoped list, not a judgment call.
+        </p>
+        <p class="aw-tight aw-walkthrough-log-intro">
+          The attempt itself still gets a permanent record, the same way an approved action would:
+        </p>
+        <span class="aw-mtag aw-mtag--mono aw-mtag--wrap">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>
+        <p class="aw-tight aw-walkthrough-log-note aw-mb0">
+          A blocked attempt is evidence of the boundary holding, not a dead end that disappears once the request is refused.
+        </p>
+      </div>
+    </section>
+
+    <!-- 08. Reflection: what's real, open problems, what I'd build next -->
+    <section id="s-next" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">08 &middot; What's real, what's next</SectionLabel>
+      <h2>A prototype that knows where its edges are.</h2>
+      <p class="aw-tight">
+        I built this on my own, with AI helping me move faster. There was no research team, no usability lab and no production dashboard to pull numbers from, so here is exactly what sits behind it, and what is still a bet.
+      </p>
+      <div class="aw-research-grid">
+        <div class="aw-research-col">
+          <p class="aw-research-k">Grounded in</p>
+          <p class="aw-research-v">How enterprise governance already works elsewhere: policy engines, audit trails, approval routing, plus public GDPR Chapter V guidance.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Inferred problem</p>
+          <p class="aw-research-v">Once agents can actually spend money and move data, the old approval flow built for a human's pace stops working.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Design hypothesis</p>
+          <p class="aw-research-v">Show someone the risk and a fix already worked out, and they'll resolve it faster than if you just blocked them and said no.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Still to validate</p>
+          <p class="aw-research-v">Every bit of this, in front of real finance and InfoSec reviewers, wired to a policy engine that's actually live.</p>
+        </div>
+      </div>
+
+      <h3 class="aw-h3">Four problems I haven't designed yet</h3>
+      <ol class="aw-gaps">
+        <li>
+          <p class="aw-gaps-t">Execution failure after approval, and recovery. <span class="aw-gaps-next">Next up</span></p>
+          <p>Right now nothing happens after a request reaches "Approved." If an approved action fails partway, the design says nothing about what the user sees or how they recover.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">Verifying that execution matched the approval.</p>
+          <p>Approval authorizes an action; it doesn't prove the action executed as approved. Nothing compares what Dana signed off on (vendor, amount, contract terms) against what actually ran once the request left the queue.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">A formal exception path.</p>
+          <p>Someone with legal authority who could override a hard policy outright and put their name on that call. I haven't designed who that person is, what stops the exception from quietly becoming the default, or how it would be audited differently from an ordinary approval.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">Delegated authority as its own layer.</p>
+          <p>Who granted this specific agent its permissions, and for how long. Today it lives inside Layer 03's policy checks.</p>
+        </li>
+      </ol>
+
+      <h3 class="aw-h3">If I kept going</h3>
+      <p class="aw-tight">Rules that stay fixed in a document don't survive a world where both laws and AI bots change every week. None of these phases is built; this is the order I'd take them in.</p>
+      <div class="aw-timeline aw-timeline--plan">
+        {ROADMAP.map((r, i) => (
+          <div class="aw-tstage">
+            <div class="aw-tstage-head">
+              <div class="aw-tnode">
+                <svg class="aw-tnode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
+              </div>
+              {i < ROADMAP.length - 1 && <span class="aw-tconnector" aria-hidden="true" />}
+            </div>
+            <span class="aw-phase">Phase 0{i + 1}</span>
+            <p class="aw-tstage-tag">{r.headline}</p>
+            <p class="aw-tstage-copy">{r.copy}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="aw-tight aw-research-metrics-intro">What I'd measure, if this ever got there. None of it has happened yet:</p>
+      <ul class="aw-metrics">
+        <li>How long it takes to resolve an exception.</li>
+        <li>What share of policy-compliant actions get through without a human.</li>
+        <li>How often the system flags something that turns out fine (false positives).</li>
+        <li>How often a suggested fix actually gets used.</li>
+        <li>How many decisions end up with a complete audit trail.</li>
+      </ul>
+
+      <details class="rd aw-rd">
+        <summary>Four reusable patterns that came out of this</summary>
+        <div class="rd-body">
+          <div class="aw-patterns">
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.gitCompare} />
+                <p class="aw-pattern-k">Before-and-after impact check</p>
+              </div>
+              <div class="aw-diff-table">
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Spend</span>
+                  <span class="aw-diff-from">$42,000</span>
+                  <span class="aw-diff-arrow">&rarr;</span>
+                  <span class="aw-diff-to">$21,000</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Region</span>
+                  <span class="aw-diff-from">US-East</span>
+                  <span class="aw-diff-arrow">&rarr;</span>
+                  <span class="aw-diff-to">EU-Frankfurt</span>
+                </div>
+              </div>
+              <p class="aw-pattern-body">Shows the exact financial and privacy change before money leaves the account.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.scale} />
+                <p class="aw-pattern-k">Low-confidence legal routing</p>
+              </div>
+              <div class="aw-pattern-conf">
+                <span class="aw-pattern-conf-tag">REQ-844 &middot; how certain</span>
+                <span class="aw-pattern-conf-score">61%</span>
+              </div>
+              <div class="aw-pattern-conf-bar"><div class="aw-pattern-conf-bar-fill" style="width:61%"></div></div>
+              <span class="aw-mtag aw-mtag--warn">[REDACTED §7.3]</span>
+              <p class="aw-pattern-body">Flags missing contract text automatically and routes it to Legal instead of guessing.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.network} />
+                <p class="aw-pattern-k">Step-by-step bot handoff</p>
+              </div>
+              <div class="aw-pattern-chain">
+                <span class="aw-pattern-node aw-pattern-node--ok">&check; Buying Bot</span>
+                <span class="aw-pattern-arrow">&rarr;</span>
+                <span class="aw-pattern-node aw-pattern-node--ok">&check; Finance Bot</span>
+                <span class="aw-pattern-arrow">&rarr;</span>
+                <span class="aw-pattern-node aw-pattern-node--flag">! Security Flag</span>
+              </div>
+              <p class="aw-pattern-body">Shows which AI helper triggered a warning, so teams know who to fix.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.fileCheck} />
+                <p class="aw-pattern-k">Policy-aware action preview</p>
+              </div>
+              <div class="aw-diff-table">
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Intent</span>
+                  <span class="aw-diff-to">Renew VectorScale, 12 mo.</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Permissions</span>
+                  <span class="aw-diff-to">spend.write, data.export</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Policies</span>
+                  <span class="aw-diff-to">Q4 cap, data residency</span>
+                </div>
+              </div>
+              <p class="aw-pattern-body">Shows what the agent is about to do, which permissions it needs, and which policies constrain it, before it executes, not after.</p>
+            </div>
+          </div>
+          <p class="aw-tight aw-pattern-note aw-mb0">
+            Reusable UX patterns, not a finished design system. Each still needs validation against a real backend and real policy engine before reuse elsewhere.
+          </p>
+        </div>
+      </details>
+
+      <div class="aw-footer-card">
+        <p class="aw-footer-k">My role, and why it's in code</p>
+        <h3 class="aw-footer-title">I owned this end to end, and built it in code instead of Figma.</h3>
+        <p class="aw-footer-body">
+          Strategy, framing the problem, the UX architecture, interaction design, and the working prototype, built with AI assistance in Claude Code. Static frames cannot show how annoying 50 alerts feel, or whether a slide-over drawer actually saves time. A working prototype let me test real numbers, break my own assumptions, and prove the interaction before handing it off. No part of it has shipped to a real customer, so there's no adoption number or business outcome to report yet.
+        </p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+
+  .aw-hero { padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3rem); }
+  .aw-eyebrow {
+    display: flex; align-items: center; gap: 0.9rem;
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 0 0 1.5rem;
+  }
+  .aw-rule { width: 2.25rem; height: 1px; background: var(--color-ink-3); flex-shrink: 0; }
+  .aw-title {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    font-size: clamp(2rem, 5vw, 3.5rem); color: var(--color-ink); margin: 0 0 1.25rem; max-width: 46rem;
+  }
+  .aw-lede {
+    font-size: clamp(1rem, 1.5vw, 1.1875rem); line-height: 1.55; color: var(--color-ink-2);
+    max-width: 38rem; margin: 0 0 1.75rem;
+  }
+
+  .aw-meta-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2rem; }
+  .aw-chip {
+    font-size: 0.8125rem; color: var(--color-ink-2);
+    padding: 0.5rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .aw-chip b { color: var(--color-ink); font-weight: 600; margin-right: 0.3rem; }
+
+  .aw-hero-shot { margin: 0.5rem 0 0; }
+  .aw-hero-frame { position: relative; border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; background: var(--color-surface); }
+  .aw-hero-frame img {
+    display: block; width: 100%; height: auto; object-fit: cover; object-position: top;
+    animation: aw-hero-zoom 1.4s var(--ease-enter) both;
+  }
+  @keyframes aw-hero-zoom {
+    from { transform: scale(1.035); }
+    to { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .aw-hero-frame img { animation: none; } }
+  .aw-hero-caption { margin: 0.9rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3); }
+
+
+  /* Progress rail: a thin fixed strip of dots down the right edge marking
+     which of the 8 sections is in view. Desktop only; there's no room
+     for it once the layout narrows, and the page is short enough on
+     mobile that it adds little. */
+  .aw-rail {
+    display: none;
+  }
+  @media (min-width: 1240px) {
+    .aw-rail {
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      position: fixed; right: 1.75rem; top: 50%; transform: translateY(-50%); z-index: 40;
+    }
+  }
+  .aw-rail-dot {
+    position: relative; display: block; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+    background: var(--color-border); transition: background-color 200ms ease, transform 200ms ease;
+  }
+  .aw-rail-dot:hover, .aw-rail-dot:focus-visible { transform: scale(1.3); background: var(--color-ink-3); }
+  .aw-rail-dot.is-active { background: var(--color-ink); transform: scale(1.4); }
+  .aw-rail-tip {
+    position: absolute; right: calc(100% + 0.75rem); top: 50%; transform: translateY(-50%);
+    white-space: nowrap; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+    color: #fff; background: #111110; padding: 0.35rem 0.6rem; border-radius: 0.4rem;
+    opacity: 0; pointer-events: none; transition: opacity 160ms ease;
+  }
+  .aw-rail-dot:hover .aw-rail-tip, .aw-rail-dot:focus-visible .aw-rail-tip { opacity: 1; }
+
+  .r-case { padding-block: 0 clamp(4rem, 8vw, 6rem); }
+  .r-case-section > :is(p, h2, h3, .r-decisions) { max-width: var(--measure); }
+  .r-case-section { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .r-case-section h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -0.02em;
+    color: var(--color-ink); margin: 0 0 1.25rem;
+  }
+  .r-case-section p {
+    font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem;
+  }
+  .aw-tight { max-width: 34rem !important; margin-bottom: 1.5rem !important; }
+  .aw-stat-caption { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 0.75rem !important; margin-bottom: 0 !important; }
+
+  /* Editorial prose for the story beats (Dana Okafor, etc.): left-aligned,
+     a little larger and more generous than the standard paragraph, so a
+     human moment reads differently from a system description. */
+  .aw-story {
+    max-width: 38rem !important; font-size: 1.0625rem !important; line-height: 1.6 !important;
+    color: var(--color-ink) !important; margin-bottom: 2rem !important;
+  }
+
+  /* Staggered child reveal: the section itself already fades up as one
+     block via [data-reveal]; these grids additionally stagger their own
+     items a beat apart once the parent section is revealed, so a row of
+     cards reads as "arriving" left to right instead of popping as a slab. */
+  .aw-stat, .aw-compete-card, .aw-pcard, .aw-pattern, .aw-tstage {
+    transition: opacity 500ms var(--ease-enter), transform 500ms var(--ease-enter);
+  }
+  .r-case-section:not(.revealed) .aw-stat,
+  .r-case-section:not(.revealed) .aw-compete-card,
+  .r-case-section:not(.revealed) .aw-pcard,
+  .r-case-section:not(.revealed) .aw-pattern,
+  .r-case-section:not(.revealed) .aw-tstage {
+    opacity: 0; transform: translateY(10px);
+  }
+  .aw-stat:nth-child(2), .aw-compete-card:nth-child(2), .aw-pcard:nth-child(2), .aw-pattern:nth-child(2), .aw-tstage:nth-child(2) { transition-delay: 90ms; }
+  .aw-stat:nth-child(3), .aw-compete-card:nth-child(3), .aw-pcard:nth-child(3), .aw-pattern:nth-child(3), .aw-tstage:nth-child(3) { transition-delay: 180ms; }
+  .aw-compete-card:nth-child(4), .aw-pcard:nth-child(4) { transition-delay: 270ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .aw-stat, .aw-compete-card, .aw-pcard, .aw-pattern, .aw-tstage { transition: none; }
+  }
+
+  /* 01. Enterprise risk: big-number + icon stat strip, no boxed cards */
+  .aw-stat-strip {
+    display: grid; grid-template-columns: 1fr; max-width: none;
+    border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 760px) { .aw-stat-strip { grid-template-columns: repeat(3, 1fr); } }
+  .aw-stat {
+    padding: 1.5rem 1.75rem; border-top: 1px solid var(--color-border);
+  }
+  .aw-stat:first-child { border-top: none; }
+  @media (min-width: 760px) {
+    .aw-stat { border-top: none; border-left: 1px solid var(--color-border); }
+    .aw-stat:first-child { border-left: none; }
+  }
+  .aw-stat-icon { width: 1.5rem; height: 1.5rem; margin-bottom: 1rem; }
+  .aw-stat-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.25rem); letter-spacing: -0.02em; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .aw-stat-k { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .aw-stat-v { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  /* 02. The shift to autonomous execution: a plain two-column comparison,
+     deliberately simpler than the bordered grids around it. */
+  .aw-shift { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: none; margin-bottom: 1.5rem; }
+  @media (min-width: 640px) { .aw-shift { grid-template-columns: 1fr 1fr; } }
+  .aw-shift-col { padding: 1.25rem 1.4rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .aw-shift-col--agentic { border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); background: color-mix(in srgb, #2e63e0 5%, var(--color-surface)); }
+  .aw-shift-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.9rem; }
+  .aw-shift-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .aw-shift-list li { font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); padding-left: 1.1rem; position: relative; }
+  .aw-shift-list li::before { content: "\2192"; position: absolute; left: 0; color: var(--color-ink-3); }
+  .aw-shift-col--agentic .aw-shift-list li::before { color: #2e63e0; }
+
+  /* 04. Five-layer architecture summary beneath the interceptor diagram */
+  .aw-layers { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  @media (min-width: 640px) { .aw-layers { grid-template-columns: repeat(5, 1fr); } }
+  .aw-layer { background: var(--color-bg); padding: 1.1rem 1.1rem; }
+  .aw-layer-n { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-layer-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .aw-layer-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  /* 05. Autonomy spectrum: four levels, escalating left to right */
+  .aw-autonomy { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; }
+  @media (min-width: 760px) { .aw-autonomy { grid-template-columns: repeat(4, 1fr); } }
+  .aw-autolevel { background: var(--color-bg); padding: 1.3rem 1.3rem; border-top: 2px solid var(--color-border); }
+  .aw-autolevel-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-autolevel-k { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
+  .aw-autolevel-v { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0 0 0.75rem; }
+  .aw-autolevel-ex { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-3); margin: 0; }
+  .aw-autolevel--1 { border-top-color: #4f8a7c; }
+  .aw-autolevel--2 { border-top-color: #2e63e0; }
+  .aw-autolevel--3 { border-top-color: #c17a4a; }
+  .aw-autolevel--4 { border-top-color: #b8604f; }
+
+  /* Decision model: one row per branch of the table, left border color
+     reusing the same four autonomy-level colors plus a fifth neutral tone
+     for the "system can't resolve this itself" fallback row, so the table
+     reads as a continuation of the spectrum above rather than a new
+     visual language. */
+  .aw-decision { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  .aw-decision-row {
+    background: var(--color-bg); padding: 1rem 1.25rem; border-left: 3px solid var(--color-ink-3);
+    display: grid; grid-template-columns: 1fr; gap: 0.3rem;
+  }
+  @media (min-width: 760px) { .aw-decision-row { grid-template-columns: 2fr 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
+  .aw-decision-cond { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+  .aw-decision-cond b { color: var(--color-ink); font-weight: 700; }
+  .aw-decision-out { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
+  .aw-decision-why { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
+  /* The budget-overage and hard-policy rows look alike (both "pause for a
+     human") unless the kind of rule is named up front: one a person can
+     approve as written, the other only clears via a remediation that
+     removes the conflict. This tag is the distinction, read before the
+     condition itself. */
+  .aw-decision-tag {
+    grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0;
+  }
+  .aw-decision-row--1 { border-left-color: #4f8a7c; }
+  .aw-decision-row--2 { border-left-color: #2e63e0; }
+  .aw-decision-row--3 { border-left-color: #c17a4a; }
+  .aw-decision-row--3b { border-left-color: #8a6a9e; }
+  .aw-decision-row--4 { border-left-color: #b8604f; }
+  .aw-decision-row--5 { border-left-color: var(--color-ink-3); }
+
+  /* Scenario coverage: same row-list shape as the decision model, status
+     pill instead of a left border, so the two "ledger" sections read as a
+     family without introducing a third table style. */
+  .aw-scenarios { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin: 1.5rem 0; }
+  .aw-scenario { background: var(--color-bg); padding: 1rem 1.25rem; display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
+  @media (min-width: 760px) { .aw-scenario { grid-template-columns: 9rem 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
+  .aw-scenario-status {
+    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.6rem; border-radius: 999px; width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
+  }
+  .aw-scenario-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
+  .aw-scenario-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
+  .aw-scenario--yes .aw-scenario-status { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 35%, var(--color-border)); }
+  .aw-scenario--partial .aw-scenario-status { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); }
+  .aw-scenario--no .aw-scenario-status { color: #b8604f; border-color: color-mix(in srgb, #b8604f 35%, var(--color-border)); }
+  /* A fourth status, distinct from both "Demonstrated" (live in the
+     prototype) and "Described only" (named in passing): this one has a
+     full worked-through spec below it, just not a clickable state in the
+     embedded app. Plum keeps it visually apart from the other three. */
+  .aw-scenario--designed .aw-scenario-status { color: #8a6a9e; border-color: color-mix(in srgb, #8a6a9e 35%, var(--color-border)); }
+
+  /* Permission-denied walkthrough: reuses the step-chip and decision-row
+     patterns from the Decision model and Working product sections above,
+     set inside a bordered card so it reads as a distinct, self-contained
+     worked example rather than a continuation of the matrix rows. */
+  .aw-walkthrough {
+    margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-surface);
+  }
+  .aw-walkthrough-kicker {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #8a6a9e; margin: 0 0 0.6rem;
+  }
+  .aw-walkthrough-title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.85rem; }
+  .aw-walkthrough .aw-steps { margin: 1.25rem 0; }
+  .aw-walkthrough .aw-decision--compact { margin: 1.25rem 0; }
+  .aw-walkthrough-log-intro { margin-bottom: 0.75rem; }
+  .aw-walkthrough-log-note { margin-top: 0.85rem; }
+
+  /* 08. Lifecycle state chips, above the walkthrough steps */
+  .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
+  .aw-lifecycle-state {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em;
+    padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
+  }
+
+  /* 09. Note under the reusable pattern grid */
+  .aw-pattern-note { margin-top: 1.25rem !important; }
+
+  /* 11. Research, assumptions, scope */
+  .aw-research-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: none; margin-bottom: 1.5rem; }
+  @media (min-width: 640px) { .aw-research-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .aw-research-grid { grid-template-columns: repeat(4, 1fr); } }
+  .aw-research-col { padding: 1.1rem 1.2rem; border-left: 2px solid var(--color-border); }
+  .aw-research-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .aw-research-v { font-size: 0.8125rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+  .aw-research-metrics-intro { margin-bottom: 0.75rem !important; }
+  .aw-metrics { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 34rem; }
+  .aw-metrics li { font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); padding-left: 1.1rem; position: relative; }
+  .aw-metrics li::before { content: "\2192"; position: absolute; left: 0; color: var(--color-ink-3); }
+
+  /* 03. Competitive landscape grid + core problem callout */
+  .aw-compete { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; margin-bottom: 1.5rem; }
+  @media (min-width: 560px) { .aw-compete { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .aw-compete { grid-template-columns: repeat(4, 1fr); } }
+  .aw-compete-card {
+    background: var(--color-bg); padding: 1.25rem 1.3rem; display: flex; flex-direction: column; gap: 0.7rem;
+    transition: opacity 500ms var(--ease-enter), transform 500ms var(--ease-enter), background-color 160ms ease;
+    position: relative; z-index: 1;
+  }
+  .aw-compete-card:hover { background: var(--color-surface); z-index: 2; }
+  .aw-compete-n { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; color: var(--color-ink-3); margin: 0; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  /* Real product marks, flattened to one greyscale tone via currentColor
+     so the row reads as a quiet reference strip rather than branded pill
+     buttons. Width is auto (not a fixed square) because logos like AWS's
+     wordmark and Okta's circle have very different aspect ratios; height
+     is fixed so the row still lines up. Full name still reaches assistive
+     tech via the sr-only span + title. Coupa and Vanta have no public
+     icon mark in any catalog (checked), so rather than guess at a logo
+     that might be wrong, they get a plain circular monogram in the same
+     icon slot - visually consistent with the row, honest about not being
+     their real mark. */
+  .aw-compete-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .aw-compete-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 1.5rem; color: var(--color-ink-3); flex-shrink: 0; opacity: 0.85;
+    transition: opacity var(--dur-micro, 160ms) var(--ease-enter);
+  }
+  .aw-compete-card:hover .aw-compete-logo { opacity: 1; }
+  .aw-compete-logo-mark { height: 100%; width: auto; max-width: 3.5rem; flex-shrink: 0; }
+  .aw-compete-logo-mono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--color-border);
+    background: var(--color-surface); color: var(--color-ink-3);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; line-height: 1;
+  }
+  /* The category is this card's title, not another eyebrow label, so it
+     needs to outrank "What it does" / "Why it fails" instead of matching
+     their small grey mono caps (the flat hierarchy the review flagged).
+     Same display-font treatment as the architecture layers and autonomy
+     levels below on this page. Fixed to two lines' worth of height so a
+     label that wraps (e.g. "Procurement & compliance") doesn't push
+     "What it does" down and break the shared baseline across the row. */
+  .aw-compete-cat {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em;
+    color: var(--color-ink); margin: 0;
+    line-height: 1.3; min-height: calc(1.3em * 2); display: flex; align-items: flex-end;
+  }
+  /* height (not min-height), and no margin-top: auto on the divider below:
+     that auto margin was bottom-anchoring "Why it fails" to the card's
+     own full height, so a SHORT blind-spot line pushed its own header
+     further down (more empty space above it) while a long one pulled its
+     header up - the header's position tracked that card's own footer
+     text, not a shared baseline. Giving "does" a true fixed height and
+     letting "Why it fails" sit in normal flow right after it means every
+     card's header lands at the same fixed offset regardless of either
+     text's length. */
+  .aw-compete-does-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
+  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; height: calc(1.5em * 3 + 1px); overflow: hidden; }
+  .aw-compete-blind { padding-top: 0.7rem; border-top: 1px dashed var(--color-border); margin-top: 0; }
+  .aw-compete-blind-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b8604f; margin: 0 0 0.35rem; }
+  .aw-compete-blind-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  .aw-core {
+    max-width: none; padding: 1.75rem 2rem; border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: color-mix(in srgb, #2e63e0 5%, var(--color-surface));
+  }
+  .aw-core-badge { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2e63e0; margin: 0 0 0.9rem; }
+  .aw-core-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.35; color: var(--color-ink); margin: 0 0 0.9rem; max-width: 42rem; }
+  .aw-core-body { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; max-width: 42rem; }
+
+  /* 03. Principle + micro-UI strip (a column rhythm, not boxed cards,
+     deliberately different from section 01's row strip and section 02's
+     bordered grid). */
+  .aw-arch-intro { margin-top: 2rem !important; }
+  .aw-principles { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: none; }
+  @media (min-width: 640px) { .aw-principles { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .aw-principles { grid-template-columns: repeat(4, 1fr); } }
+  .aw-pcard {
+    padding: 1.4rem 1.4rem 0; border-top: 2px solid var(--color-ink);
+    transition: opacity 500ms var(--ease-enter), transform 500ms var(--ease-enter), border-top-color 160ms ease;
+  }
+  .aw-pcard:hover { border-top-color: #2e63e0; }
+  .aw-pcard:hover .aw-pcard-icon { color: #2e63e0; }
+  .aw-pcard-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .aw-pcard-icon { width: 1.375rem; height: 1.375rem; color: var(--color-ink-2); transition: color 160ms ease; }
+  .aw-pcard-n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-ink-3); }
+  .aw-pcard-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.85rem; }
+  .aw-pcard-rule { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0.85rem 0 0; }
+
+  /* micro-UI tags shared by principles + pattern cards */
+  .aw-mtag {
+    display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 0.4rem; border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
+  }
+  .aw-mtag--good { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 40%, var(--color-border)); background: color-mix(in srgb, #4f8a7c 8%, var(--color-surface)); }
+  .aw-mtag--warn { color: #c17a4a; border-color: color-mix(in srgb, #c17a4a 40%, var(--color-border)); background: color-mix(in srgb, #c17a4a 8%, var(--color-surface)); margin-top: 0.75rem; }
+  .aw-mtag--mono { letter-spacing: 0.02em; }
+  .aw-mtag-split { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; }
+  .aw-mtag-toggle {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.8125rem; font-weight: 500; color: var(--color-ink);
+  }
+  .aw-mtag-toggle-switch {
+    position: relative; width: 1.75rem; height: 1rem; border-radius: 999px; background: #4f8a7c; flex-shrink: 0;
+  }
+  .aw-mtag-toggle-dot { position: absolute; top: 0.1rem; right: 0.1rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #fff; }
+
+  /* 4. Architecture diagram */
+  .aw-arch { display: flex; align-items: center; gap: 0; max-width: none; overflow-x: auto; padding: 0.5rem 0; }
+  .aw-arch-col { display: flex; flex-direction: column; gap: 0.75rem; flex-shrink: 0; }
+  .aw-arch-node {
+    min-width: 9.5rem; padding: 0.9rem 1.1rem; border-radius: 0.75rem; border: 1px solid var(--color-border);
+    background: var(--color-surface); flex-shrink: 0;
+  }
+  .aw-arch-node-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.4rem; }
+  .aw-arch-node-v { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-ink); margin: 0; }
+  .aw-arch-mono { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--color-ink-3); }
+  .aw-arch-node--core { background: var(--color-ink); border-color: var(--color-ink); }
+  .aw-arch-node--core .aw-arch-node-k, .aw-arch-node--core .aw-arch-node-v { color: var(--color-bg); }
+  .aw-arch-node--good { border-color: color-mix(in srgb, #4f8a7c 45%, var(--color-border)); background: color-mix(in srgb, #4f8a7c 8%, var(--color-surface)); }
+  .aw-arch-node--warn { border-color: color-mix(in srgb, #c17a4a 45%, var(--color-border)); background: color-mix(in srgb, #c17a4a 8%, var(--color-surface)); }
+  .aw-arch-wires { width: 2.5rem; height: 6rem; color: var(--color-ink-3); flex-shrink: 0; }
+  .aw-arch-wires path {
+    stroke-dasharray: 110; stroke-dashoffset: 110;
+    transition: stroke-dashoffset 900ms var(--ease-enter);
+  }
+  .aw-arch-wires--in path { transition-delay: 150ms; }
+  .aw-arch-wires--out path { transition-delay: 450ms; }
+  .r-case-section:not(.revealed) .aw-arch-wires path { stroke-dashoffset: 110; }
+  .r-case-section.revealed .aw-arch-wires path { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .aw-arch-wires path { transition: none; stroke-dashoffset: 0; } }
+
+  /* 5. Hotspot inspector section spacing handled in work-interactive.css */
+
+  /* 5b. Visual evolution slider spacing handled in work-interactive.css;
+     .bas-delta here just needs to sit flush under .bas-frame. */
+  .aw-tight + :global(.bas-frame) { margin-top: 0.5rem; }
+
+  /* 06. Working product: walkthrough steps + embed */
+  .aw-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.5rem; max-width: none; }
+  .aw-step {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8125rem; color: var(--color-ink-2);
+    padding: 0.55rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--color-border); background: var(--color-surface);
+  }
+  .aw-step code {
+    font-family: var(--font-mono); font-size: 0.75rem; padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem; background: var(--color-border); color: var(--color-ink);
+  }
+  .aw-step-n {
+    flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700;
+    background: var(--color-ink); color: var(--color-bg);
+  }
+  .aw-step-arrow { color: var(--color-ink-3); flex-shrink: 0; }
+
+  .aw-embed { max-width: none; border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; }
+  .aw-embed-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.7rem 1rem; border-bottom: 1px solid var(--color-border); background: var(--color-surface);
+  }
+  .aw-embed-label { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--color-ink-3); }
+  .aw-embed-open { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink); text-decoration: none; }
+  .aw-embed-open:hover { color: var(--color-ink-2); }
+  .aw-embed-frame { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--color-surface); }
+  .aw-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* 07. Reusable pattern cards: tactile mini UI widgets, boxed grid (this
+     one deliberately keeps the bordered-card look, since neither
+     neighbouring section uses it). */
+  .aw-patterns { display: grid; grid-template-columns: 1fr; gap: 1px; max-width: none; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; }
+  @media (min-width: 760px) { .aw-patterns { grid-template-columns: repeat(3, 1fr); } }
+  .aw-pattern {
+    background: var(--color-bg); padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;
+    transition: opacity 500ms var(--ease-enter), transform 500ms var(--ease-enter), background-color 160ms ease;
+  }
+  .aw-pattern:hover { background: var(--color-surface); }
+  .aw-pattern-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+  .aw-pattern-icon { width: 1.125rem; height: 1.125rem; color: var(--color-ink-3); flex-shrink: 0; }
+  .aw-pattern-k { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); margin: 0; }
+  .aw-pattern-body { font-size: 0.8125rem; line-height: 1.55; color: var(--color-ink-2); margin: 0.5rem 0 0; }
+
+  .aw-diff-table { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.5rem; overflow: hidden; }
+  .aw-diff-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; background: var(--color-surface); font-family: var(--font-mono); font-size: 0.75rem; }
+  .aw-diff-label { color: var(--color-ink-3); flex-shrink: 0; width: 3.2rem; }
+  .aw-diff-from { color: var(--color-ink-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 50%, transparent); }
+  .aw-diff-arrow { color: var(--color-ink-3); }
+  .aw-diff-to { color: #4f8a7c; font-weight: 700; }
+
+  .aw-pattern-conf { display: flex; align-items: baseline; justify-content: space-between; }
+  .aw-pattern-conf-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3); }
+  .aw-pattern-conf-score { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: #c17a4a; }
+  .aw-pattern-conf-bar { height: 0.35rem; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+  .aw-pattern-conf-bar-fill { height: 100%; border-radius: 999px; background: #c17a4a; transition: width 900ms var(--ease-enter) 200ms; }
+  .r-case-section:not(.revealed) .aw-pattern-conf-bar-fill { width: 0 !important; }
+  @media (prefers-reduced-motion: reduce) { .aw-pattern-conf-bar-fill { transition: none; } }
+
+  .aw-pattern-chain { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .aw-pattern-arrow { color: var(--color-ink-3); font-size: 0.8125rem; }
+  .aw-pattern-node {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--color-ink-2);
+    padding: 0.3rem 0.6rem; border-radius: 0.4rem; border: 1px solid var(--color-border); background: var(--color-surface);
+  }
+  .aw-pattern-node--ok { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 40%, var(--color-border)); }
+  .aw-pattern-node--flag { color: #b8604f; border-color: color-mix(in srgb, #b8604f 40%, var(--color-border)); background: color-mix(in srgb, #b8604f 8%, var(--color-surface)); }
+
+  /* 08. Future vision: an actual connected timeline, not a card grid.
+     Each stage draws its own "incoming" connector on the node's right
+     edge, spanning the full width of its own column, so three equal
+     columns concatenate into one continuous track with no gaps. */
+  .aw-timeline { display: flex; flex-direction: column; max-width: none; }
+  @media (min-width: 760px) { .aw-timeline { flex-direction: row; } }
+
+  .aw-tstage { flex: 1; padding: 0 1.75rem 0 0; }
+  .aw-tstage-head { position: relative; height: 2.75rem; margin-bottom: 1.1rem; }
+  .aw-tnode {
+    position: relative; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    background: var(--color-bg); border: 1.5px solid var(--color-border);
+  }
+  .aw-tnode-icon { width: 1.25rem; height: 1.25rem; color: var(--color-ink-3); }
+  .aw-tconnector {
+    position: absolute; top: 50%; left: 2.75rem; right: -1.75rem; height: 1px;
+    transform: translateY(-50%) scaleX(0); transform-origin: left center; background: var(--color-border); z-index: 1;
+    transition: transform 700ms var(--ease-enter);
+  }
+  /* The track draws itself left to right as the section reveals, a beat
+     behind each node's own fade-up. */
+  .r-case-section:not(.revealed) .aw-tconnector { transform: translateY(-50%) scaleX(0); }
+  .r-case-section.revealed .aw-tconnector { transform: translateY(-50%) scaleX(1); }
+  .aw-tstage:nth-child(1) .aw-tconnector { transition-delay: 260ms; }
+  .aw-tstage:nth-child(2) .aw-tconnector { transition-delay: 430ms; }
+  @media (prefers-reduced-motion: reduce) { .aw-tconnector { transition: none; } }
+
+  /* NEXT / FUTURE phase styles from the live page are unused here: the
+     draft draws every phase as a plan (see .aw-timeline--plan). */
+  .aw-tstage--next .aw-tnode { border-color: #2e63e0; }
+  .aw-tstage--next .aw-tnode-icon { color: #2e63e0; }
+  .aw-tstage--next .aw-tconnector { background-image: linear-gradient(90deg, color-mix(in srgb, #2e63e0 60%, var(--color-border)) 0 6px, transparent 6px 12px); background-size: 12px 1px; background-color: transparent; }
+
+  /* FUTURE: a vision, drawn dashed to say so. */
+  .aw-tstage--future .aw-tnode { border-style: dashed; }
+
+  .aw-phase {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em;
+    padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-3);
+    margin-bottom: 0.9rem;
+  }
+  .aw-phase--now { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 40%, var(--color-border)); background: color-mix(in srgb, #4f8a7c 8%, var(--color-surface)); }
+  .aw-phase--next { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 40%, var(--color-border)); background: color-mix(in srgb, #2e63e0 8%, var(--color-surface)); }
+  .aw-phase--future { color: var(--color-ink-3); }
+  .aw-tstage-tag { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.6rem; }
+  .aw-tstage-title { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .aw-tstage-copy { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  @media (max-width: 759px) {
+    .aw-tstage { padding: 0 0 2rem; }
+    .aw-tconnector { display: none; }
+  }
+
+  /* 7. Builder note footer card */
+  .aw-footer-card {
+    max-width: none; padding: 1.75rem 2rem; border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-surface);
+  }
+  .aw-footer-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .aw-footer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.75rem; }
+  .aw-footer-body { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; max-width: 36rem; }
+
+
+  /* ════════════════════════════════════════════════════════════════
+     Draft-only additions. Everything above this line is carried over
+     from agent-control-plane.astro unchanged, so both versions share
+     one visual language; everything below is new for the storytelling
+     rewrite. Only opacity and transform animate.
+     ════════════════════════════════════════════════════════════════ */
+
+  .aw-mb0 { margin-bottom: 0 !important; }
+  .aw-h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.125rem;
+    letter-spacing: -0.01em; color: var(--color-ink); margin: 2.75rem 0 0.9rem;
+  }
+  .aw-note { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; }
+
+  /* "What's real here": the TL;DR, reframed as scope. Three columns, one
+     status dot each, read in a single glance under the hero. */
+  .aw-real-section { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .aw-real {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--color-border); border: 1px solid var(--color-border);
+    border-radius: 0.875rem; overflow: hidden;
+  }
+  @media (min-width: 760px) { .aw-real { grid-template-columns: repeat(3, 1fr); } }
+  .aw-real-col { background: var(--color-bg); padding: 1.2rem 1.35rem; }
+  .aw-real-k {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-ink); margin: 0 0 0.5rem;
+  }
+  .aw-real-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; flex-shrink: 0; }
+  .aw-real-dot--built { background: #4f8a7c; }
+  .aw-real-dot--rule { background: #2e63e0; }
+  .aw-real-dot--not { background: transparent; border: 1.5px solid var(--color-ink-3); }
+  .aw-real-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  /* Dana's two views: illustrative mock-ups inside CompareToggle */
+  .aw-mock {
+    border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-surface); padding: 1.25rem; max-width: 40rem;
+  }
+  .aw-mock-msg { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .aw-mock-avatar {
+    flex-shrink: 0; width: 2.1rem; height: 2.1rem; border-radius: 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--color-ink); color: var(--color-bg);
+    font-size: 0.6875rem; font-weight: 700;
+  }
+  .aw-mock-msg-body { min-width: 0; }
+  .aw-mock-from { font-size: 0.875rem; font-weight: 700; color: var(--color-ink) !important; margin: 0 0 0.2rem !important; }
+  .aw-mock-from span { font-weight: 400; font-size: 0.75rem; color: var(--color-ink-3); margin-left: 0.35rem; }
+  .aw-mock-text { font-size: 0.9375rem !important; line-height: 1.5 !important; color: var(--color-ink) !important; margin: 0 0 0.75rem !important; }
+  .aw-mock-btns { display: flex; gap: 0.5rem; }
+  .aw-mock-btn {
+    font-size: 0.8125rem; font-weight: 600; padding: 0.4rem 0.95rem; border-radius: 0.4rem;
+    border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-ink);
+  }
+  .aw-mock-btn--primary { background: #4f8a7c; border-color: #4f8a7c; color: #fff; }
+  .aw-mock-missing {
+    margin: 1.1rem 0 0 !important; padding-top: 0.9rem; border-top: 1px dashed var(--color-border);
+    font-size: 0.8125rem !important; line-height: 1.55 !important; color: #b8604f !important;
+  }
+  .aw-mock-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 1rem; }
+  .aw-mock-id { font-size: 0.75rem; font-weight: 700; color: var(--color-ink-3); }
+  .aw-mock-title { font-size: 0.9375rem; font-weight: 700; color: var(--color-ink); }
+  .aw-mock-status {
+    font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.25rem 0.55rem; border-radius: 999px; color: #c17a4a;
+    border: 1px solid color-mix(in srgb, #c17a4a 40%, var(--color-border));
+    background: color-mix(in srgb, #c17a4a 8%, var(--color-surface));
+  }
+  .aw-mock-rows { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.5rem; overflow: hidden; }
+  .aw-mock-row {
+    display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.35rem 0.75rem; align-items: center;
+    background: var(--color-bg); padding: 0.7rem 0.85rem; font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-2);
+  }
+  @media (min-width: 640px) { .aw-mock-row { grid-template-columns: 3.5rem 1fr auto; } }
+  .aw-mock-row-k { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-3); }
+  .aw-mock-row-v code { font-family: var(--font-code); font-size: 0.75rem; padding: 0.05rem 0.3rem; border-radius: 0.25rem; background: var(--color-border); color: var(--color-ink); }
+  .aw-mock-row-tag {
+    grid-column: 2; justify-self: start;
+    font-size: 0.625rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #c17a4a;
+  }
+  @media (min-width: 640px) { .aw-mock-row-tag { grid-column: auto; } }
+  .aw-mock-row-tag--hard { color: #8a6a9e; }
+  .aw-warn { color: #b8604f; font-weight: 700; }
+  .aw-mock-fixes { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .aw-stat-strip--spaced { margin-top: 2.25rem; }
+
+  /* 03. Trade-off ledger: rejected default on the left, choice on the
+     right. Stacks on mobile with the rejected line first. */
+  .aw-ledger { border-top: 1px solid var(--color-border); max-width: none; margin-bottom: 1rem; }
+  .aw-ledger-head { display: none; }
+  @media (min-width: 760px) {
+    .aw-ledger-head {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem; padding: 0.75rem 0;
+      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+  .aw-ledger-row {
+    display: grid; grid-template-columns: 1fr; gap: 0.6rem; padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 760px) { .aw-ledger-row { grid-template-columns: 1fr 1.6fr; gap: 2rem; } }
+  .aw-ledger-no {
+    display: flex; gap: 0.5rem; align-items: baseline;
+    font-size: 0.9375rem !important; line-height: 1.45 !important; color: var(--color-ink-3) !important; margin: 0 !important;
+    text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent);
+  }
+  .aw-ledger-x { color: #b8604f; font-weight: 700; text-decoration: none; display: inline-block; }
+  .aw-ledger-yes { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+  .aw-ledger-yes-t { font-family: var(--font-display); font-weight: 700; font-size: 1rem !important; letter-spacing: -0.01em; color: var(--color-ink) !important; margin: 0 !important; }
+  .aw-ledger-yes-b { font-size: 0.875rem !important; line-height: 1.55 !important; color: var(--color-ink-2) !important; margin: 0 0 0.2rem !important; }
+
+  /* Collapsed "show your work" blocks: same convention as Design Ops */
+  .rd {
+    border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-bg); max-width: none; margin: 1.75rem 0 0;
+  }
+  .rd > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 1.1rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
+    color: var(--color-ink);
+  }
+  .rd > summary::-webkit-details-marker { display: none; }
+  .rd > summary::before {
+    content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem;
+    border-right: 1px solid var(--color-ink-3); border-bottom: 1px solid var(--color-ink-3);
+    transform: rotate(-45deg); transition: transform var(--dur-micro) var(--ease-enter);
+  }
+  .rd[open] > summary::before { transform: rotate(45deg); }
+  .rd > summary:focus-visible { outline: 2px solid var(--color-ink-3); outline-offset: 3px; }
+  .rd-body { padding: 1.5rem 1.4rem 1.6rem; border-top: 1px solid var(--color-border); }
+  .rd-body .aw-layers { margin-top: 0; }
+  .rd-body .aw-patterns { margin-bottom: 1.25rem; }
+  @media (prefers-reduced-motion: reduce) { .rd > summary::before { transition: none; } }
+
+  /* 04. Decision router + accordion rows. The summary line carries the
+     condition and the outcome, so a skimmer gets every decision without
+     opening anything; only the reasoning is collapsed. */
+  .aw-router { margin: 2rem 0 0.9rem; max-width: none; display: none; }
+  :global(.js) .aw-router { display: block; }
+  .aw-router-k {
+    font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-ink-3) !important; margin: 0 0 0.6rem !important;
+  }
+  .aw-router-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .aw-router-chip {
+    font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer;
+    padding: 0.45rem 0.85rem; border-radius: 999px;
+    border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink-2);
+    transition: color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
+  }
+  .aw-router-chip:hover { color: var(--color-ink); border-color: var(--color-ink-3); }
+  .aw-router-chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+
+  .aw-dec-list {
+    display: flex; flex-direction: column; gap: 1px; max-width: none;
+    background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden;
+    margin-top: 1rem;
+  }
+  .aw-dec { position: relative; background: var(--color-bg); border-left: 3px solid var(--color-ink-3); }
+  /* Router highlight: an overlay that fades in, so only opacity animates. */
+  .aw-dec::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--dec-c, var(--color-ink-3)) 9%, transparent);
+    opacity: 0; transition: opacity var(--dur-normal) var(--ease-enter);
+  }
+  .aw-dec.is-match::after { opacity: 1; }
+  .aw-dec--1 { --dec-c: #4f8a7c; border-left-color: #4f8a7c; }
+  .aw-dec--2 { --dec-c: #2e63e0; border-left-color: #2e63e0; }
+  .aw-dec--3 { --dec-c: #c17a4a; border-left-color: #c17a4a; }
+  .aw-dec--3b { --dec-c: #8a6a9e; border-left-color: #8a6a9e; }
+  .aw-dec--4 { --dec-c: #b8604f; border-left-color: #b8604f; }
+  .aw-dec--5 { --dec-c: var(--color-ink-3); }
+  .aw-dec-sum {
+    position: relative; z-index: 1;
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 0.35rem;
+    padding: 1rem 2.75rem 1rem 1.25rem;
+  }
+  .aw-dec-sum::-webkit-details-marker { display: none; }
+  .aw-dec-sum::after {
+    content: ""; position: absolute; right: 1.25rem; top: 1.35rem; width: 0.45rem; height: 0.45rem;
+    border-right: 1px solid var(--color-ink-3); border-bottom: 1px solid var(--color-ink-3);
+    transform: rotate(45deg); transition: transform var(--dur-micro) var(--ease-enter);
+  }
+  .aw-dec[open] > .aw-dec-sum::after { transform: rotate(-135deg); }
+  .aw-dec-sum:focus-visible { outline: 2px solid var(--color-ink-3); outline-offset: -3px; }
+  @media (min-width: 860px) {
+    .aw-dec-sum { grid-template-columns: 2fr 1.15fr 0.9fr; align-items: center; gap: 0.35rem 1.25rem; }
+    .aw-dec-sum::after { top: 50%; margin-top: -0.3rem; }
+    .aw-dec[open] > .aw-dec-sum::after { margin-top: -0.1rem; }
+  }
+  .aw-dec-level {
+    grid-column: 1 / -1; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3);
+  }
+  .aw-dec-tag { color: var(--dec-c, var(--color-ink-3)); }
+  .aw-dec-cond { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); }
+  .aw-dec-cond b { color: var(--color-ink); font-weight: 700; }
+  .aw-dec-out { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); }
+  .aw-dec-ex { font-size: 0.75rem; color: var(--color-ink-3); }
+  .aw-dec-why { position: relative; z-index: 1; padding: 0 1.25rem 1.1rem; }
+  .aw-dec-why-k { font-size: 0.625rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 0.3rem !important; }
+  .aw-dec-why p:last-child { font-size: 0.875rem !important; line-height: 1.6 !important; margin: 0 !important; max-width: 46rem; }
+  .aw-dec-hint { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 0.75rem !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .aw-dec::after, .aw-dec-sum::after { transition: none; }
+  }
+
+  .aw-callout {
+    max-width: 44rem; padding: 1.4rem 1.6rem; margin: 1.75rem 0 1.25rem;
+    border-left: 3px solid var(--color-ink); background: var(--color-surface); border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .aw-callout-k { font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 0.6rem !important; }
+  .aw-callout p { font-size: 0.9375rem; line-height: 1.65; }
+
+  /* 06. Lifecycle states, now under the embed as a legend */
+  .aw-lifecycle-k { font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 1.5rem 0 0.6rem !important; }
+  .aw-lifecycle { margin-bottom: 0; }
+
+  /* 07. Coverage bar: eight equal segments, one per scenario row, filling
+     left to right on reveal (scaleX only). */
+  .aw-cov { max-width: none; margin: 0 0 1.25rem; }
+  .aw-cov-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; height: 0.55rem; }
+  .aw-cov-seg {
+    border-radius: 2px; background: var(--color-border); transform-origin: left center;
+    transition: transform var(--dur-slow) var(--ease-enter);
+  }
+  .aw-cov-seg--yes { background: #4f8a7c; }
+  .aw-cov-seg--partial { background: #2e63e0; }
+  .aw-cov-seg--designed { background: #8a6a9e; }
+  .aw-cov-seg--no { background: transparent; border: 1.5px dashed #b8604f; }
+  .r-case-section:not(.revealed) .aw-cov-seg { transform: scaleX(0); }
+  .aw-cov-seg:nth-child(2) { transition-delay: 40ms; }
+  .aw-cov-seg:nth-child(3) { transition-delay: 80ms; }
+  .aw-cov-seg:nth-child(4) { transition-delay: 120ms; }
+  .aw-cov-seg:nth-child(5) { transition-delay: 160ms; }
+  .aw-cov-seg:nth-child(6) { transition-delay: 200ms; }
+  .aw-cov-seg:nth-child(7) { transition-delay: 240ms; }
+  .aw-cov-seg:nth-child(8) { transition-delay: 280ms; }
+  @media (prefers-reduced-motion: reduce) { .aw-cov-seg { transition: none; } }
+  .aw-cov-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; }
+  .aw-cov-key { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--color-ink-2); }
+  .aw-cov-key b { font-weight: 700; color: var(--color-ink); }
+  .aw-cov-key::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 2px; flex-shrink: 0; }
+  .aw-cov-key--yes::before { background: #4f8a7c; }
+  .aw-cov-key--partial::before { background: #2e63e0; }
+  .aw-cov-key--designed::before { background: #8a6a9e; }
+  .aw-cov-key--no::before { border: 1.5px dashed #b8604f; }
+  .aw-mtag--wrap { white-space: normal; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; }
+  /* Long capability names (payments.update_routing) widened the whole page
+     on phones; let step chips and their code wrap inside the column. */
+  .aw-step { max-width: 100%; }
+  .aw-step code { overflow-wrap: anywhere; }
+  .aw-decision-why code { overflow-wrap: anywhere; }
+
+  /* 08. Open problems: a numbered list, first one marked as next */
+  .aw-gaps { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: gap; max-width: 44rem; border-top: 1px solid var(--color-border); }
+  .aw-gaps li { counter-increment: gap; position: relative; padding: 1.1rem 0 1.1rem 2.5rem; border-bottom: 1px solid var(--color-border); }
+  .aw-gaps li::before {
+    content: counter(gap); position: absolute; left: 0; top: 1.1rem;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px dashed var(--color-ink-3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; color: var(--color-ink-3);
+  }
+  .aw-gaps p { margin: 0 !important; font-size: 0.875rem; line-height: 1.6; }
+  .aw-gaps .aw-gaps-t { font-size: 0.9375rem !important; font-weight: 700; color: var(--color-ink) !important; margin-bottom: 0.3rem !important; }
+  .aw-gaps-next {
+    display: inline-block; margin-left: 0.4rem; vertical-align: 0.1em;
+    font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.15rem 0.45rem; border-radius: 999px; color: #2e63e0;
+    border: 1px solid color-mix(in srgb, #2e63e0 40%, var(--color-border));
+  }
+
+  /* Plan timeline: every phase drawn dashed, since none is built yet */
+  .aw-timeline--plan { margin-bottom: 2rem; }
+  .aw-timeline--plan .aw-tnode { border-style: dashed; }
+  .aw-footer-card { margin-top: 2.5rem; }
+  .aw-footer-body { max-width: 44rem; }
+</style>
+
+<script>
+  // Re-bound on astro:page-load because the Live/Draft switch arrives here
+  // through a view transition; a dataset flag stops the first load binding
+  // twice (the direct call and the initial page-load event).
+
+  // Progress rail: highlight the dot for whichever section is in view.
+  function initRail() {
+    const rail = document.querySelector<HTMLElement>(".aw-rail");
+    if (!rail || rail.dataset.bound) return;
+    rail.dataset.bound = "1";
+    const map = new Map<string, HTMLAnchorElement>();
+    rail.querySelectorAll<HTMLAnchorElement>("[data-rail-target]").forEach((d) => map.set(d.dataset.railTarget!, d));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => map.get(e.target.id)?.classList.toggle("is-active", e.isIntersecting)),
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    map.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  // Decision router: pick an example request, the matching row of the
+  // deterministic table opens and is highlighted. Same input, same row.
+  function initRouter() {
+    const router = document.querySelector<HTMLElement>("[data-router]");
+    if (!router || router.dataset.bound) return;
+    router.dataset.bound = "1";
+    const chips = Array.from(router.querySelectorAll<HTMLButtonElement>("[data-route]"));
+    const rows = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-dec]"));
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const on = chip.getAttribute("aria-pressed") !== "true";
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(on && c === chip)));
+        rows.forEach((r) => {
+          const match = on && r.dataset.dec === chip.dataset.route;
+          r.classList.toggle("is-match", match);
+          r.open = match;
+        });
+      });
+    });
+  }
+
+  function init() {
+    initRail();
+    initRouter();
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
