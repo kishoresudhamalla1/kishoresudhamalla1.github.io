@@ -669,12 +669,13 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <div class="tk-head">
             <span class="tk-key">Ticket</span>
             <span class="tk-flag">Overdue</span>
-            <span class="tk-flag">Dates Drifted</span>
+            <span class="tk-flag">Lo-Fi Overdue</span>
           </div>
-          <p class="tk-big">Hi-Fi date passed. Committed dates moved twice.</p>
+          <p class="tk-big">Two committed dates have passed.</p>
           <p class="tk-b">
-            Both true, both derived by rule from Jira's dates and changelog. That is also
-            where the information stops. Nothing here says whether to chase the designer, the PM or the reviewer,
+            The changelog also records two date moves, enough to trip the engine's Dates
+            Drifted flag. All true, all derived by rule. That is also where the information
+            stops. Nothing here says whether to chase the designer, the PM or the reviewer,
             or whether setting a new date will just move again.
           </p>
         </div>
@@ -701,8 +702,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <p class="cs-label mt-14 mb-3">Three of the eight flags, and what they tell you</p>
       <div class="rows mb-6">
         {[
-          ["Overdue", "A committed Hi-Fi date has passed and the ticket isn't done. A plain fact, no interpretation needed."],
-          ["Dates Drifted", "Committed dates have moved two or more times. The second flag in the example above."],
+          ["Overdue", "A committed date has passed and the ticket isn't done. A plain fact, no interpretation needed."],
+          ["Dates Drifted", "Committed dates have moved two or more times, as on the ticket above."],
           ["Scope Changed", "Scope was added after the work was already committed."],
         ].map(([t, d]) => (
           <div class="row">
@@ -723,8 +724,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             <p class="text-sm text-[var(--color-ink-3)] mt-5 max-w-2xl">
               The rule engine's full flag set. The demo below surfaces a subset: missed
               committed dates (split into Lo-Fi, Hi-Fi and Final Review) and idle tickets
-              count toward At Risk, while drift shows on the card as information rather
-              than as a risk.
+              count toward At Risk, while drift can show on the card as information
+              rather than as a risk.
             </p>
           </div>
         </details>
@@ -934,7 +935,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             t: "The weekly paragraph",
             reads: "The same counts the executive summary cards use",
             why: "A templated sentence reads like mail-merge. The value is in knowing what to leave out.",
-            stand: "A template filled from those counts. Its closing decision line is one of two fixed sentences",
+            stand: "Those counts set in fixed wording. Its closing decision line is one of two fixed sentences",
           },
           {
             n: "03",
