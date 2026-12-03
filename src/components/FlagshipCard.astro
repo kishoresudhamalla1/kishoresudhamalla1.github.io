@@ -17,15 +17,10 @@ interface Props {
   shotAlt: string;
   shotLabel: string;
   shotRatio?: string;
-  /** The URL shown in the preview's fake browser chrome bar. Defaults to the
-   *  case study's own page on the live domain; pass the prototype's own path
-   *  when the card's visual is a live demo instead of a screenshot. */
-  chromeUrl?: string;
 }
 const {
   title, description, tags, href, prototypeHref, shotSrc,
-  shotAlt, shotLabel, shotRatio = "16 / 9",
-  chromeUrl = `kishoresudhamalla.com${href}`,
+  shotAlt, shotLabel, shotRatio = "16 / 10",
 } = Astro.props;
 ---
 
@@ -46,10 +41,6 @@ const {
   </div>
 
   <a href={href} class="fc-visual" aria-hidden="true" tabindex="-1">
-    <div class="fc-chrome">
-      <span class="fc-dot"></span><span class="fc-dot"></span><span class="fc-dot"></span>
-      <span class="fc-chrome-url">{chromeUrl}</span>
-    </div>
     <ShotPlaceholder
       src={shotSrc}
       ratio={shotRatio}
@@ -95,17 +86,6 @@ const {
      never gets cropped if the frame's width ever runs narrower than the
      screenshot's own ratio. */
   .fc-visual :global(.shot-ph--filled img) { object-position: left top; }
-  .fc-chrome {
-    display: flex; align-items: center; gap: 0.4rem;
-    padding: 0.6rem 0.8rem;
-    background: color-mix(in srgb, var(--color-ink) 5%, var(--color-surface));
-    border-bottom: 1px solid var(--color-border);
-  }
-  .fc-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-border); }
-  .fc-chrome-url {
-    margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.6875rem;
-    letter-spacing: 0.02em; color: var(--color-ink-3);
-  }
 
   .fc-title { margin: 0 0 0.75rem; }
   .fc-title a {
