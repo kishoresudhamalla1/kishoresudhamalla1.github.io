@@ -472,9 +472,9 @@ const si = (icon: keyof typeof SECTION_ICON) =>
           <p class="r-role-text">
             Led design direction for Darwinbox Super Agent's move from an intent-based
             chatbot to an agentic chat experience, partnering with a junior designer:
-            defining where the system acts autonomously, where it assists and where
-            human-in-the-loop approval is required, along with the permission boundaries,
-            explainability and failure-recovery behaviour around every autonomous action.
+            defining where the system acts on its own, where it assists, and where it needs
+            a person to review and approve first, along with what it's allowed to do,
+            how it explains itself, and what happens when an action fails.
           </p>
           <p class="r-role-text">
             Setting design direction across seven product areas: Time Management, Core,
@@ -593,9 +593,10 @@ const si = (icon: keyof typeof SECTION_ICON) =>
           </p>
           <p class="r-role-text">
             Then added the layer I actually wanted to design: an AI that explains <em>why</em> a
-            commitment slipped, cites the changelog entries and comments it read, proposes one
-            action, and only writes to Jira after a person approves the exact record. It measures
-            whether the intervention held, and reports its own recommendations when they failed.
+            commitment slipped, cites the changelog entries and comments it read, and proposes one
+            action. The write to Jira is designed but not yet built, so nothing changes without a
+            person approving the exact record first. It measures whether the intervention held,
+            and reports its own recommendations when they failed.
           </p>
         </div>
       </div>
