@@ -20,11 +20,11 @@ const PROTOTYPE_URL = "/demo/agent-control-plane/index.html";
 // still exists at /work/chatbot-to-agentic (noindex, unlinked).
 
 const QUESTIONS = [
-  { q: "What does the agent know?", preview: "It reads the ticket's changelog, the comment thread and the current policy. Nothing more." },
-  { q: "What can it decide?", preview: "It can flag a risk and suggest a reason. It never changes a date or a status itself." },
-  { q: "What should it do?", preview: "Write one sentence explaining the risk, cite exactly what it read, then stop." },
-  { q: "When should a human step in?", preview: "Before anything writes back to Jira. Every time, no exceptions." },
-  { q: "How do we know it worked?", preview: "It checks its own advice against what actually happened, and says so when it was wrong." },
+  { q: "What does the agent know?", preview: "The ticket's date changes and their recorded reasons, its notes, and the flags the rules already raised. Nothing more." },
+  { q: "What can it decide?", preview: "Nothing on its own. It explains a risk and suggests one action. It never changes a date or a status." },
+  { q: "What should it do?", preview: "Explain the risk in one sentence, show exactly what it read, then stop." },
+  { q: "When should a human step in?", preview: "Before anything is written. A person approves the exact record first, every time." },
+  { q: "How do we know it worked?", preview: "It checks its advice against what happened next, and says so when it was wrong." },
 ];
 const STATS = [
   { n: "16+", l: "Years in design" },
@@ -34,8 +34,8 @@ const STATS = [
 
 // The AI Lab section's cards: just enough to choose where to go. The AI Lab page has the full story for each.
 const LAB = [
-  { k: "Built · Shipped Sep 2026", title: "Design Ops", blurb: "Rules decide what's true. AI explains it, and writes back only once a person approves.", href: "/work/design-ops" },
-  { k: "Interactive prototype", title: "Agent Control Plane", blurb: "Where a person decides before an agent spends money or moves data.", href: "/work/agent-control-plane" },
+  { k: "Shipped · AI layer prototype", title: "Design Ops", blurb: "A live Jira tool that flags delivery risks with fixed rules, and an AI prototype that explains why they happened.", href: "/work/design-ops" },
+  { k: "Interactive prototype", title: "Agent Control Plane", blurb: "A person decides before an AI agent spends money or moves customer data.", href: "/work/agent-control-plane" },
   { k: "Interactive · Simulated", title: "22 agent UX patterns", blurb: "Twenty-two moments between people and AI, each one you can click through.", href: "/ai-lab/patterns" },
 ];
 
@@ -61,7 +61,7 @@ const THINK_ICONS = [
     </h1>
 
     <p class="r-lede enter" style="--tier:1">
-      Founding Product Designer at Darwinbox. I helped take it from an early-market startup to a platform running in 120+ countries. Now I design and prototype AI-native enterprise systems: multi-agent workflows, approval boundaries, and the governance that keeps an autonomous system accountable.
+      Founding Product Designer at Darwinbox, where I helped grow an early startup into an HR platform used in 120+ countries. Now I design and build AI products for enterprise teams, from product direction through to a working prototype.
     </p>
 
     <div class="r-stats enter" style="--tier:1">
@@ -86,9 +86,9 @@ const THINK_ICONS = [
 
     <div class="r-work-grid">
       <FlagshipCard
-        title="Stopping AI Agents Before They Overspend or Break Privacy Laws"
-        description="AI agents can buy software and move customer data in milliseconds. I designed a human checkpoint that catches budget overruns and privacy conflicts in real time, giving leaders a one-click fix instead of a dead-end block."
-        tags={["Enterprise SaaS", "AI Governance", "Systems Architecture", "Live Prototype"]}
+        title="Letting AI agents work without losing control of spend and data"
+        description="An independent product concept with a working coded prototype. Safe agent actions run on their own. Risky ones pause, show the budget and privacy evidence side by side, and offer a fix instead of a flat no."
+        tags={["Enterprise SaaS", "AI agents", "System design", "Working prototype"]}
         href="/work/agent-control-plane"
         prototypeHref={PROTOTYPE_URL}
         shotSrc="/images/work/agent-control-plane/flagship-queue-2col.webp"
@@ -97,8 +97,8 @@ const THINK_ICONS = [
       />
 
       <FlagshipCard
-        title="Eight years of enterprise complexity. One system had to make sense of it."
-        description="One dashboard framework, configured per role, for 1.6M+ end users across 120+ countries. The same screen adapts for an employee, a manager or an HR admin, showing only what each person needs to see. Shipped and in daily use."
+        title="Redesigning an eight-year-old Time Management product"
+        description="Shipped and in daily use. One dashboard framework gives employees, managers and HR business partners their own view of time, attendance and leave, for 1.6M+ end users across 120+ countries."
         tags={["Product design", "Systems thinking", "Enterprise UX"]}
         href="/work/time-management"
         shotSrc="/images/work/time-management/tm-manager-dashboard-poster.jpg"
@@ -108,7 +108,7 @@ const THINK_ICONS = [
 
       <FlagshipCard
         title="From Flows to Journeys to AI Playbooks"
-        description="The AI proposes a plan and the admin approves it before anything runs. We looked at letting the AI act on its own with a review afterward, and rejected it. A person should decide before the change happens, not after."
+        description="Flows handled single HR requests. Journeys, released and in use by clients, connects them into one guided experience. AI Playbooks, still in build, suggests a Journey and waits for the admin's approval."
         tags={["Product strategy", "Workflow design", "AI-native experiences"]}
         href="/work/flows-journeys-playbooks"
         shotSrc="/images/work/journeys/journeys-hero-crop.webp"
@@ -123,27 +123,24 @@ const THINK_ICONS = [
     <SectionLabel icon="context">A little about how I work</SectionLabel>
     <div class="r-prose-rail">
       <p class="r-prose-lead">Most enterprise redesigns fail at the trade-off, not the pixel.</p>
-      <p>A screen looks broken long before anyone agrees on what the system underneath it should actually do.</p>
-      <p>I spend most of my time there: naming the real constraint, trading speed against correctness, and deciding what the system should own versus what a person has to.</p>
-      <p>AI raises the stakes on that same question.</p>
-      <p>It's no longer just what a person can click. It's what the system is allowed to decide on its own, what it has to surface for approval first, and what it has to let someone undo.</p>
-      <p class="r-prose-close">That's the work I actually want.</p>
+      <p>A screen can look broken long before anyone agrees on what the product underneath it should do.</p>
+      <p>That is where I spend most of my time: finding the real constraint, weighing speed against correctness, and deciding what the system should handle and what a person should.</p>
+      <p class="r-prose-close">Then I design it, and often build it, until it holds up.</p>
     </div>
   </section>
 
   <!-- How I think about AI-native products -->
   <section class="container-pg r-think" data-reveal>
-    <SectionLabel icon="systems">How I think about AI-native products</SectionLabel>
+    <SectionLabel icon="systems">How I think about AI products</SectionLabel>
     <div class="r-think-head">
       <p class="r-think-lead">Most AI features bolt a chat box onto an existing workflow and call it done.</p>
       <div class="r-think-copy">
-        <p>That's not the same as rethinking how someone actually gets the work done.</p>
-        <p>The real design question is what the system should decide on its own, what it should surface for a person to approve, and what it should never touch without a human in the loop.</p>
-        <p>None of that works unless the person using it can always tell what's happening, and step in when it matters.</p>
+        <p>The real design work is deciding what the AI does on its own, what it asks a person to approve, and what it never touches.</p>
+        <p>And the person using it should always be able to see what is happening, and step in when it matters.</p>
       </div>
     </div>
 
-    <p class="r-think-intro">I think about AI experiences through a few simple questions.</p>
+    <p class="r-think-intro">I work through five questions.</p>
     <ol class="r-think-steps" aria-label="Questions I ask about an AI experience">
       {QUESTIONS.map((item, i) => (
         <li class="r-step">
@@ -159,9 +156,7 @@ const THINK_ICONS = [
         </li>
       ))}
     </ol>
-    <p class="r-think-note">Example answers from Design Ops, not a live system.</p>
-
-    <p class="r-think-close">That's where I spend a lot of my time.</p>
+    <p class="r-think-note">Example answers from the Design Ops AI prototype.</p>
   </section>
 
   <!-- AI Lab -->
@@ -171,9 +166,9 @@ const THINK_ICONS = [
 
     <div class="r-lab-split">
       <div class="r-prose-inline">
-        <p>Figma shows what a product could look like. It doesn't show how an AI feature actually behaves once it's wired to real data and a real person has to trust it.</p>
-        <p>The AI Lab is where I build that part. Working prototypes I can click, break and watch react, not just a flow diagram of one.</p>
-        <p>The card on the right is a small piece of Design Ops, the same decision a reviewer makes every week. Try it.</p>
+        <p>Figma shows what a product could look like. It doesn't show how an AI feature behaves with real data, or whether a person will trust it.</p>
+        <p>The AI Lab is where I build that part: working prototypes I can click, break and change, not flow diagrams.</p>
+        <p>The card on the right is a small piece of Design Ops, the decision a reviewer makes every week. Try it.</p>
       </div>
 
       <div class="r-signal" data-signal>
@@ -210,7 +205,7 @@ const THINK_ICONS = [
   <section id="contact" class="r-talk" data-reveal>
     <div class="container-pg">
       <h2 class="r-talk-head">Let's talk</h2>
-      <p class="r-talk-p">If you're building complex products, rethinking enterprise workflows or figuring out what AI-native experiences should actually look like, I'd love to compare notes.</p>
+      <p class="r-talk-p">If you're building complex enterprise products, or working out what AI should do inside them, I'd like to compare notes.</p>
       <a href="mailto:build@kishoresudhamalla.com" class="r-btn r-btn-primary">Get in touch</a>
     </div>
   </section>
