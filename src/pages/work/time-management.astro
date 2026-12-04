@@ -37,11 +37,11 @@ import ContentNeeded from "../../components/ContentNeeded.astro";
 const IMG = "/images/work/time-management";
 ---
 
-<Base title="Redesigning Global Time Management | Kishore Sudhamalla" description="Time, attendance and payroll-adjacent infrastructure for a platform operating in 120+ countries, redesigned with zero dedicated investment in eight years behind it.">
+<Base title="Redesigning an eight-year-old Time Management product | Kishore Sudhamalla" description="How I led the redesign of Darwinbox's time, attendance and leave product, used in 120+ countries, after eight years without a redesign.">
   <CaseHero
     eyebrow="Case study 01 · Darwinbox"
-    title="Eight years of enterprise complexity. One system had to make sense of it."
-    lede="Time, attendance and leave for a platform in 120+ countries. The goal was never to remove the complexity. It was to make the right information and action clear to whichever role was looking: an employee, a manager or an HRBP."
+    title="Redesigning an eight-year-old Time Management product"
+    lede="Darwinbox's time, attendance and leave product, used in 120+ countries, had grown dense over eight years. The goal wasn't to remove the complexity. It was to show each person what they need to know and act on, whether they are an employee, a manager or an HR business partner (HRBP)."
     meta={[
       { k: "Role", v: "Senior Manager, UX · leading and hands-on" },
       { k: "Team", v: "2 designers · 2 PMs · 2 frontend devs" },
@@ -67,19 +67,19 @@ const IMG = "/images/work/time-management";
     <div class="r-exec-grid">
       <div>
         <p class="r-exec-k">Context</p>
-        <p class="r-exec-v">Darwinbox's time, attendance and payroll-adjacent module, used daily across 120+ countries, with no dedicated redesign in eight years.</p>
+        <p class="r-exec-v">Darwinbox's time, attendance and leave module, which feeds payroll. Used daily across 120+ countries, with no dedicated redesign in eight years.</p>
       </div>
       <div>
         <p class="r-exec-k">Problem</p>
-        <p class="r-exec-v">Eight years of incremental requests had made a powerful module dense. No role, employee, manager or HRBP, had a single view of their own time data, so managers kept re-deriving what needed attention instead of being told.</p>
+        <p class="r-exec-v">Eight years of small additions had made a powerful module dense. No one, employee, manager or HRBP, had a single view of their own time data, so managers had to work out for themselves what needed attention.</p>
       </div>
       <div>
         <p class="r-exec-k">My role &amp; the core decisions</p>
-        <p class="r-exec-v">Led design as Senior Manager, UX, with a team of 2 designers, 2 PMs and 2 frontend developers over roughly a year. I set the information architecture and drove the two decisions below it: one shared dashboard framework instead of three separate screens, and a 2-column layout over a 3-column one.</p>
+        <p class="r-exec-v">Led design as Senior Manager, UX, with a team of 2 designers, 2 PMs and 2 frontend developers over roughly a year. I decided how the information was organised for each role, and drove two key decisions: one shared dashboard framework instead of three separate screens, and a 2-column layout instead of 3.</p>
       </div>
       <div>
         <p class="r-exec-k">Outcome</p>
-        <p class="r-exec-v">Shipped and validated with enterprise clients across SEA and MENA before global rollout. The layout pattern was later reused elsewhere on the platform, and Darwinbox's Gartner Workforce Management rating improved over this period. Numbers and attribution in Impact, below.</p>
+        <p class="r-exec-v">Shipped, and taken to enterprise clients across SEA and MENA before global rollout. The layout was later reused elsewhere on the platform, and Darwinbox's Gartner Workforce Management score improved over this period. Numbers and attribution in Impact, below.</p>
       </div>
     </div>
   </section>
@@ -105,7 +105,7 @@ const IMG = "/images/work/time-management";
         <p class="r-proof-eyebrow">Manager review time &middot; estimate</p>
         <p class="r-proof-value">~45 &rarr; 5-10 min</p>
         <p class="r-proof-label">Per manager, on the new experience &middot; per review</p>
-        <p class="r-proof-source">Estimate, not a measured result. Before: managers pulled attendance and leave data across multiple tools and reports and scanned it by hand. After: the dashboard surfaces exceptions and insights upfront.</p>
+        <p class="r-proof-source">Estimate, not a measured result. Before: managers pulled attendance and leave data from several tools and reports and scanned it by hand. After: the dashboard shows exceptions and insights upfront.</p>
       </div>
       <div class="r-proof-tile">
         <p class="r-proof-eyebrow">Gartner · Workforce Management</p>
@@ -119,9 +119,9 @@ const IMG = "/images/work/time-management";
   <section class="container-pg r-led" data-reveal>
     <SectionLabel icon="judgment">How I led it</SectionLabel>
     <ul class="r-point-list r-point-list--tight">
-      <li>Design direction: I set the information architecture and drove the two decisions below.</li>
+      <li>Design direction: I decided how information was organised across the three roles, and drove the two decisions below.</li>
       <li>Team: a staff designer, two PMs, two frontend developers.</li>
-      <li>The contested call: the PMs wanted to ship the revamp as a visual and UI refresh. Changing the experience meant API and backend work, and in a module tied directly to payroll, they were worried about breaking something. I made the case for changing the experience instead, backed by the discovery sessions I'd run with managers and employees. It added a month. We shipped it as a patch release with the previous experience kept as is, and told clients it was a switch to the new experience that wouldn't disrupt their existing flow.</li>
+      <li>The contested call: the PMs wanted a visual refresh. Changing the experience meant API and backend work, and in a module tied directly to payroll, they worried about breaking something. I made the case for changing the experience, backed by discovery sessions I'd run with managers and employees. It added a month. We shipped it as a patch release that kept the previous experience in place, so clients could switch to the new one without disrupting their existing flow.</li>
     </ul>
   </section>
 
@@ -129,9 +129,9 @@ const IMG = "/images/work/time-management";
     <!-- Stage 2: Context & enterprise complexity -->
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="context">Context &amp; complexity</SectionLabel>
-      <h2>An operational system, not a feature backlog.</h2>
+      <h2>Every time and attendance exception ends up in payroll.</h2>
       <p>
-        Time Management is Darwinbox's time, attendance, leave and payroll-dependent module. Every customer configures its own mix of compliance rules, shift structures and approval chains, so the same screens have to hold up under materially different conditions from one tenant to the next.
+        Time Management covers time, attendance and leave, and payroll depends on it. Every customer sets up its own compliance rules, shift patterns and approval chains, so the same screens have to work under very different conditions from one customer to the next.
       </p>
 
       <div class="r-quick-stats">
@@ -143,9 +143,9 @@ const IMG = "/images/work/time-management";
       <p>The difficulty was never any single screen:</p>
 
       <ul class="r-point-list">
-        <li>Attendance, leave and payroll depend on each other, so every exception, a missed clock-in, an unapproved leave, a roster conflict, sits upstream of a payroll run.</li>
-        <li>Eight years of incremental requests had produced a system that was powerful but dense.</li>
-        <li>Managers absorbed that density as exception fatigue, constantly re-deriving what needed attention instead of being told.</li>
+        <li>Attendance, leave and payroll depend on each other, so every exception (a missed clock-in, an unapproved leave, a roster conflict) affects a payroll run.</li>
+        <li>Eight years of small additions had produced a system that was powerful but dense.</li>
+        <li>Managers felt that density most. They had to work out what needed attention every time, instead of being told.</li>
       </ul>
     </section>
 
@@ -171,14 +171,14 @@ const IMG = "/images/work/time-management";
           <p class="r-role-v">Attendance and leave patterns at the org level, replacing a manually assembled report.</p>
         </div>
       </div>
-      <p class="r-sys-note">One data foundation, three decision contexts, not three systems. These are role-based patterns observed in the product and in client conversations, not a formal persona study.</p>
+      <p class="r-sys-note">The same data, shown three ways, in one system. These roles come from patterns seen in the product and in client conversations, not a formal persona study.</p>
     </section>
 
     <!-- Stage 3: Systems thinking & information architecture -->
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="systems">Systems thinking</SectionLabel>
-      <h2>Untangling the data hierarchy before a screen got drawn.</h2>
-      <p>Research surfaced the same structural gap everywhere: no central view of time data existed for any role, so a manager or employee had to already know what they were looking for before they could find it.</p>
+      <h2>Mapping the data before drawing any screens.</h2>
+      <p>Research showed the same gap everywhere: no role had a central view of its time data, so a manager or employee had to know what they were looking for before they could find it.</p>
       <ul class="r-point-list r-point-list--tight">
         <li><b>Primary research:</b> three Indian enterprise clients, across manufacturing, e-grocery and food retail.</li>
         <li><b>Secondary analysis:</b> Kronos, Workday, BambooHR and ZingHR.</li>
@@ -190,10 +190,10 @@ const IMG = "/images/work/time-management";
       </blockquote>
       <div class="r-arch-row">
         <p>
-          The real problem was not a missing feature. There was no information layer above the policies, shift rosters and exception queues, no single view that resolved "what do I need to decide right now" for any of the three roles depending on it. Before drawing a screen, we mapped how those data points related, so the dashboard could read the system instead of sitting bolted on top of it.
+          The real problem was not a missing feature. Nothing sat above the policies, shift rosters and exception queues to answer the question every role had: "what do I need to deal with right now?" Before drawing a screen, we mapped how that data connected, so the dashboard would be built on the system rather than bolted on top of it.
         </p>
 
-        <svg class="r-arch-diagram" viewBox="0 0 640 300" role="img" aria-label="Diagram: raw systems (policies, shift rosters, exception queues, approval chains) feed a unified information and exception layer, which in turn drives the employee, manager and HRBP role views">
+        <svg class="r-arch-diagram" viewBox="0 0 640 300" role="img" aria-label="Diagram: raw systems (policies, shift rosters, exception queues, approval chains) feed one shared summary layer, which in turn drives the employee, manager and HRBP role views">
           <defs>
             <marker id="r-arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" class="r-arch-arrowhead" />
@@ -209,7 +209,7 @@ const IMG = "/images/work/time-management";
           <path class="r-arch-link" d="M541,124 L541,76" />
 
           <rect class="r-arch-label-bg" x="-4" y="102" width="300" height="17" />
-          <text class="r-arch-tier-label" x="0" y="114">Unified information &amp; exception layer</text>
+          <text class="r-arch-tier-label" x="0" y="114">Shared summary layer</text>
           <g class="r-arch-node r-arch-node--mid"><rect x="0" y="124" width="640" height="54" rx="10" /><text x="320" y="155">One view: what needs a decision, right now</text></g>
 
           <path class="r-arch-link" d="M80,228 L80,182" />
@@ -227,16 +227,16 @@ const IMG = "/images/work/time-management";
       </div>
 
       <p class="r-sys-note">
-        This was also the platform's first ground-up revamp, a pivot from building to listening. So the layout study wasn't scoped to Time Management alone: it was run to settle a pattern every module could reuse.
+        This was also the platform's first ground-up revamp, a shift from building features to listening to users. So the layout study wasn't only for Time Management: it was run to settle a pattern every module could reuse.
       </p>
     </section>
 
     <!-- The configuration boundary -->
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="craft">Where the line gets drawn</SectionLabel>
-      <h2>Flexibility where it matters. Consistency where it counts.</h2>
-      <p>Every customer configures its own compliance rules, shift structures and approval chains. That's the product. None of that means the dashboard should look different customer to customer.</p>
-      <p class="r-sub-label" style="margin-top: 0;">The configuration boundary</p>
+      <h2>Customers set their own rules. The layout stays the same.</h2>
+      <p>Every customer sets up its own compliance rules, shift patterns and approval chains. That's the product. It doesn't mean the dashboard should look different from one customer to the next.</p>
+      <p class="r-sub-label" style="margin-top: 0;">What customers can change, and what stays fixed</p>
       <div class="r-boundary">
         <div class="r-boundary-col">
           <p class="r-boundary-k">Customer-specific business rules</p>
@@ -248,7 +248,7 @@ const IMG = "/images/work/time-management";
           </ul>
         </div>
         <div class="r-boundary-col r-boundary-col--fixed">
-          <p class="r-boundary-k">Consistent experience architecture</p>
+          <p class="r-boundary-k">Consistent layout</p>
           <p class="r-boundary-sub">Fixed, because every role still needs to find the same thing in the same place</p>
           <ul class="r-point-list r-point-list--tight">
             <li>The 2-column dashboard structure (below)</li>
@@ -257,15 +257,15 @@ const IMG = "/images/work/time-management";
           </ul>
         </div>
       </div>
-      <p>A customer's business logic changes what data they see. It shouldn't change where they have to look for it. The column decision below is one place that rule held firm.</p>
+      <p>A customer's rules change what data they see. They shouldn't change where people look for it. The column decision below is one place that rule held.</p>
 
       <div class="r-decisions">
         <div class="r-decision-prose">
           <p class="r-decision-tag">Decision 1</p>
-          <p>A dashboard needed primary time data plus context: schedule, team comparison, exceptions, without splitting a manager's attention.</p>
+          <p>A dashboard needed the main time data plus context (schedule, team comparison, exceptions) without splitting a manager's attention.</p>
           <ul class="r-point-list r-point-list--tight">
             <li><b>Considered:</b> a 3-column layout, one column per concern. Looked flexible on paper, but meant scanning three places to answer one question.</li>
-            <li><b>Shipped:</b> 2 columns instead, one primary view and one context panel. Less sits on screen at once, but there's a clear order of what to look at first.</li>
+            <li><b>Shipped:</b> 2 columns instead, one main view and one context panel. Less sits on screen at once, but it's clear what to look at first.</li>
           </ul>
         </div>
 
@@ -289,7 +289,7 @@ const IMG = "/images/work/time-management";
           <p>Employees, managers and HRBPs each needed a different view of the same time data.</p>
           <ul class="r-point-list r-point-list--tight">
             <li><b>Before:</b> the existing module handled that with separate, inconsistent screens per role.</li>
-            <li><b>Shipped:</b> one dashboard framework instead, configured per role and permission set. Cost more upfront than shipping one role's view first, but left one information model to maintain instead of three.</li>
+            <li><b>Shipped:</b> one dashboard framework instead, configured for each role and its permissions. It cost more upfront than shipping one role's view first, but left one structure to maintain instead of three.</li>
             <li><b>Result:</b> all three dashboards shipped from it, with zero module switching.</li>
           </ul>
         </div>
@@ -303,7 +303,7 @@ const IMG = "/images/work/time-management";
           <p class="r-decision-tag">Beyond this module</p>
           <p class="r-pattern-lead">One layout, reused across the platform.</p>
           <p>
-            Neither decision stayed local to Time Management. The 2-column structure, one workspace plus one context panel, was formalized into a reusable pattern now standard for manager views elsewhere, including Journeys (status and assignment). Same bones, different data. The roster column sits at the same fraction of the frame in both, measured against the real screens, not just a visual resemblance.
+            Neither decision stayed inside Time Management. The 2-column structure, one workspace plus one context panel, became a reusable pattern that is now standard for manager views elsewhere, including Journeys (status and assignment). Same structure, different data. The roster column takes up the same share of the screen in both, measured against the real screens, not just a visual resemblance.
           </p>
           <!-- TODO [VERIFY]: a Learning Management screenshot showing the
                same two-panel structure was claimed here previously but
@@ -339,13 +339,13 @@ const IMG = "/images/work/time-management";
           <div class="r-media-frame">
             <img src={`${IMG}/before/old-attendance.webp`} alt="Attendance module before the redesign" loading="lazy" />
           </div>
-          <figcaption>Before: attendance with no information layer above it, transactional screens only, no synthesis for the person reading them.</figcaption>
+          <figcaption>Before: attendance as a list of transactions, with no summary for the person reading it.</figcaption>
         </figure>
         <figure>
           <div class="r-media-frame">
             <img src={`${IMG}/before/old-roster.webp`} alt="Roster view before the redesign" loading="lazy" />
           </div>
-          <figcaption>Before: the roster view carried the same density problem, with no exception surfaced above the raw data.</figcaption>
+          <figcaption>Before: the roster view had the same density problem, with no exceptions pulled out of the raw data.</figcaption>
         </figure>
       </div>
 
@@ -357,7 +357,7 @@ const IMG = "/images/work/time-management";
               <source src={`${IMG}/tm-employee.mp4`} type="video/mp4" />
             </video>
           </div>
-          <figcaption>Employee dashboard, shipped. One view in place of per-task screens, cutting the clicks needed to answer "where do things stand."</figcaption>
+          <figcaption>Employee dashboard, shipped. One view instead of a screen per task, so it takes fewer clicks to answer "where do things stand?"</figcaption>
         </figure>
         <figure>
           <div class="r-media-frame">
@@ -366,7 +366,7 @@ const IMG = "/images/work/time-management";
               <source src={`${IMG}/tm-manager.mp4`} type="video/mp4" />
             </video>
           </div>
-          <figcaption>Manager dashboard, shipped. Exceptions and team context surface automatically, closing the exception-handling loop on-screen instead of in a manager's head.</figcaption>
+          <figcaption>Manager dashboard, shipped. Exceptions and team context appear automatically, so managers can act on them without piecing the picture together themselves.</figcaption>
         </figure>
         <figure>
           <div class="r-media-frame">
@@ -380,7 +380,7 @@ const IMG = "/images/work/time-management";
       </div>
 
       <p class="r-craft-note">
-        Mobile and responsive behaviour: the product is used globally across desktop and mobile by frontline and field employees.
+        Mobile and responsive behaviour mattered: frontline and field employees around the world use the product on desktop and mobile.
       </p>
     </section>
 
@@ -388,7 +388,7 @@ const IMG = "/images/work/time-management";
     <section class="r-case-section r-wide" data-reveal>
       <SectionLabel icon="validated">Validated in market</SectionLabel>
       <h2>Taken to enterprise clients across SEA and MENA before rollout.</h2>
-      <p>Delivered over roughly a year, with a staff designer and myself hands-on, owning design direction and client validation.</p>
+      <p>Delivered over roughly a year, with a staff designer and me hands-on. I owned design direction and client validation.</p>
       <ul class="r-point-list r-point-list--tight">
         <li><b>Team:</b> two frontend developers and two product managers, covering Leave and Attendance.</li>
         <li><b>Before global rollout:</b> a UX roadshow across Singapore, the Philippines, Indonesia and Dubai, UAE, presenting the shipped direction to client teams and collecting their reactions in the room.</li>
@@ -496,7 +496,7 @@ const IMG = "/images/work/time-management";
       </ul>
       <p>That took real time, every time, and it was easy to miss a pattern buried in a spreadsheet.</p>
       <p>
-        The redesigned dashboard puts that work on the screen instead of on the manager, system-detected rather than manager-derived. The shift is from "go find out" to "it's already here":
+        The redesigned dashboard does that work for the manager. The system finds the exceptions instead of the manager hunting for them. The shift is from "go find out" to "it's already here":
       </p>
 
       <figure class="r-impact" data-impact>
@@ -513,7 +513,7 @@ const IMG = "/images/work/time-management";
           <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not something a manager has to cross-check against a roster by hand.</li>
           <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same attendance view as everyone present. No separate exception report to pull.</li>
           <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> The system flags things like employees overdue for time off or repeatedly clocking in late, judgment calls that used to depend on a manager noticing, now surfaced automatically.</li>
-          <li data-idx="5"><b>A full reportee record, on demand.</b> Picking one report surfaces their attendance for the rolling month, average work duration, and the insights the system noticed, not just lateness or leave, but someone consistently overworking too, so a manager can tell them to take a break, all in one glance instead of a separate pull-up.</li>
+          <li data-idx="5"><b>A full reportee record, on demand.</b> Picking one person shows their attendance for the last month, average working hours, and what the system noticed. That covers lateness and leave, and also someone who is consistently overworking, so a manager can tell them to take a break. All in one view, with no separate report to pull up.</li>
         </ol>
       </figure>
 
@@ -545,7 +545,7 @@ const IMG = "/images/work/time-management";
       </div>
 
       <p class="r-sys-close">
-        Scaled across the same 120+ countries and customer-specific compliance configurations described at the start: one information architecture, three roles served from it, and a system built to take on the next jurisdiction without a redesign.
+        It works across the same 120+ countries and customer-specific compliance setups described at the start: one structure serving three roles, built to take on the next country without another redesign.
       </p>
     </section>
 
@@ -556,13 +556,13 @@ const IMG = "/images/work/time-management";
       <p class="r-judgment-lead">What I would change if I ran it back.</p>
       <ul class="r-point-list">
         <li>
-          <b>Commit to the data model earlier.</b> We lost weeks chasing the theoretical flexibility of a three-column layout. The data hierarchy had already given us the answer; we just spent too long trying to make paper flexibility win over structural clarity.
+          <b>Commit to the data model earlier.</b> We lost weeks chasing the flexibility a three-column layout promised on paper. The data mapping had already given us the answer; we spent too long ignoring it.
         </li>
         <li>
-          <b>Get real-world eyes on wireframes, not polished code.</b> Taking our roadshow prototype out across Singapore, the Philippines, and Dubai delivered our most useful validation, but it landed too late in the cycle. Because the screens were nearly final, strong client feedback had to go into a backlog ticket instead of shaping the architecture. Showing rougher concepts sooner would have let the market actually steer the build rather than just applaud the finish line.
+          <b>Show clients wireframes, not polished screens.</b> The roadshow across Singapore, the Philippines and Dubai gave us our most useful feedback, but it came too late. Because the screens were nearly final, strong client feedback went into the backlog instead of shaping the structure. Showing rougher concepts sooner would have let clients steer the build, not just react to the finished result.
         </li>
       </ul>
-      <p class="r-ai-link">The same information-layer thinking carries into my agentic AI work. See the <a href="/ai-lab">AI Lab</a>.</p>
+      <p class="r-ai-link">I use the same approach in my AI work: work out what each person needs to decide before designing the screen. See the <a href="/ai-lab">AI Lab</a>.</p>
     </section>
   </article>
 </Base>
