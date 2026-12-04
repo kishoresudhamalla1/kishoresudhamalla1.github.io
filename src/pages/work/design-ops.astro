@@ -648,7 +648,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
           <p class="prd-b"><b>Exposure:</b> one working design org, Jira sync live, used weekly in the delivery review.</p>
           <p class="prd-b"><b>Ramp gate:</b> earns continued use by removing the manual rebuild, not by clearing a target number set in advance.</p>
-          <p class="prd-b"><b>Kill switch:</b> unnecessary by design. The ticket panel is read-only with one "Open in Jira" link, and nothing writes until a person approves the exact record, so there's no autonomous action to roll back.</p>
+          <p class="prd-b"><b>Kill switch:</b> unnecessary by design. The ticket panel is read-only with one "Open in Jira" link, and nothing writes until a person approves the exact record, so there is nothing acting on its own to roll back.</p>
         </li>
 
         <li class="prd-item">
@@ -890,7 +890,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           {
             c: "#c17a4a",
             icon: `<path d="M12 3.4 19 6v5.6c0 4.3-2.9 7.3-7 8.6-4.1-1.3-7-4.3-7-8.6V6l7-2.6z"/><path d="m9 12 2.1 2.1L15.3 9.8"/>`,
-            t: "An approval bar, not an autonomous agent",
+            t: "An approval bar, not an agent acting alone",
             b: "The write path shows the exact record before anything happens and commits nothing without a click. Jira stays the single system of record; the tool proposes, it never decides.",
           },
         ].map(l => (
