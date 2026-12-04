@@ -20,11 +20,9 @@ const PROTOTYPE_URL = "/demo/agent-control-plane/index.html";
 // still exists at /work/chatbot-to-agentic (noindex, unlinked).
 
 const QUESTIONS = [
-  { q: "What does the agent know?", preview: "The ticket's date changes and their recorded reasons, its notes, and the flags the rules already raised. Nothing more." },
-  { q: "What can it decide?", preview: "Nothing on its own. It explains a risk and suggests one action. It never changes a date or a status." },
-  { q: "What should it do?", preview: "Explain the risk in one sentence, show exactly what it read, then stop." },
-  { q: "When should a human step in?", preview: "Before anything is written. A person approves the exact record first, every time." },
-  { q: "How do we know it worked?", preview: "It checks its advice against what happened next, and says so when it was wrong." },
+  { q: "What can AI do on its own?", preview: "Let it handle routine tasks within clear rules." },
+  { q: "When should a person step in?", preview: "Ask for approval when an action affects money, data or important decisions." },
+  { q: "How can people understand what happened?", preview: "Show what the AI did, why it did it and how to correct it when needed." },
 ];
 const STATS = [
   { n: "16+", l: "Years in design" },
@@ -41,11 +39,9 @@ const LAB = [
 
 // One icon per question (24px grid, drawn as strokes), in the same order as QUESTIONS.
 const THINK_ICONS = [
-  '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', // what does it know: sees
-  '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>', // what can it decide: weighs
-  '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>', // what should it do: steps
-  '<path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>', // when does a human step in: a person
-  '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', // how do we know it worked: checked
+  '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>', // what can AI do on its own: weighs, within rules
+  '<path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>', // when should a person step in: a person
+  '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', // how can people understand what happened: checked
 ];
 ---
 
@@ -122,10 +118,8 @@ const THINK_ICONS = [
   <section class="container-pg r-prose" data-reveal>
     <SectionLabel icon="context">A little about how I work</SectionLabel>
     <div class="r-prose-rail">
-      <p class="r-prose-lead">Most enterprise redesigns fail at the trade-off, not the pixel.</p>
-      <p>A screen can look broken long before anyone agrees on what the product underneath it should do.</p>
-      <p>That is where I spend most of my time: finding the real constraint, weighing speed against correctness, and deciding what the system should handle and what a person should.</p>
-      <p class="r-prose-close">Then I design it, and often build it, until it holds up.</p>
+      <p class="r-prose-lead">I start by understanding the problem, the people using the product and the constraints behind it.</p>
+      <p class="r-prose-close">I work through the important decisions with product and engineering teams, design the experience and build prototypes to test how things work.</p>
     </div>
   </section>
 
@@ -133,14 +127,10 @@ const THINK_ICONS = [
   <section class="container-pg r-think" data-reveal>
     <SectionLabel icon="systems">How I think about AI products</SectionLabel>
     <div class="r-think-head">
-      <p class="r-think-lead">Most AI features bolt a chat box onto an existing workflow and call it done.</p>
-      <div class="r-think-copy">
-        <p>The real design work is deciding what the AI does on its own, what it asks a person to approve, and what it never touches.</p>
-        <p>And the person using it should always be able to see what is happening, and step in when it matters.</p>
-      </div>
+      <p class="r-think-lead">AI should make work easier, not make people guess what is happening.</p>
     </div>
 
-    <p class="r-think-intro">I work through five questions.</p>
+    <p class="r-think-intro">When I design AI experiences, I focus on three questions.</p>
     <ol class="r-think-steps" aria-label="Questions I ask about an AI experience">
       {QUESTIONS.map((item, i) => (
         <li class="r-step">
@@ -156,7 +146,6 @@ const THINK_ICONS = [
         </li>
       ))}
     </ol>
-    <p class="r-think-note">Example answers from the Design Ops AI prototype.</p>
   </section>
 
   <!-- AI Lab -->
