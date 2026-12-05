@@ -10,6 +10,7 @@
 import Base from "../layouts/Base.astro";
 import FlagshipCard from "../components/FlagshipCard.astro";
 import SectionLabel from "../components/SectionLabel.astro";
+import LiveConceptTabs from "../components/LiveConceptTabs.astro";
 
 // Deployed Agent Control Plane prototype. Also used on the case study page's
 // "Try live prototype" / embed.
@@ -50,6 +51,7 @@ const THINK_ICONS = [
   <section class="r-hero-wrap">
   <div class="r-hero-grid" data-cursor-grid aria-hidden="true"></div>
   <div class="container-pg r-hero">
+    <LiveConceptTabs active="live" />
     <p class="r-eyebrow enter" style="--tier:0">Principal Product Designer</p>
     <h1 class="r-h1 enter" style="--tier:0">
       I design complex enterprise products

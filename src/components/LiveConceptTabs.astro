@@ -1,0 +1,38 @@
+---
+/**
+ * Small two-tab switcher between the live homepage and /concept, a
+ * scripted exploration of a chat-style hero pattern. Not part of the
+ * main site nav (see Nav.astro) since it's specific to this one
+ * experiment, not a permanent section.
+ */
+interface Props {
+  active: "live" | "concept";
+}
+const { active } = Astro.props;
+---
+
+<div class="lc-tabs" role="tablist" aria-label="Homepage version">
+  <a href="/" role="tab" aria-selected={active === "live"} class={active === "live" ? "is-active" : ""}>Live</a>
+  <a href="/concept" role="tab" aria-selected={active === "concept"} class={active === "concept" ? "is-active" : ""}>Concept</a>
+</div>
+
+<style>
+  .lc-tabs {
+    display: inline-flex; gap: 0.25rem; margin: 1.25rem auto 0;
+    padding: 0.25rem; border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+  }
+  .lc-tabs a {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 0.4rem 0.9rem; border-radius: 999px;
+    color: var(--color-ink-3); text-decoration: none;
+    transition: color var(--dur-micro, 160ms) var(--ease-enter), background-color var(--dur-micro, 160ms) var(--ease-enter);
+  }
+  .lc-tabs a:hover { color: var(--color-ink-2); }
+  .lc-tabs a.is-active {
+    color: var(--color-ink); background: var(--color-bg);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+</style>

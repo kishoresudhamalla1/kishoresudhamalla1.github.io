@@ -1,0 +1,233 @@
+---
+/**
+ * Concept exploration: a chat-style hero pattern (ask a suggested question,
+ * get a written answer, then scroll into a condensed work list), inspired by
+ * salmanshah.design. Deliberately scripted, not a live LLM call: this site
+ * deploys as a static build with no server runtime, and a real API-backed
+ * chat would risk answering outside the facts already confirmed elsewhere
+ * on this portfolio. See ANSWERS below: every line traces to about.astro,
+ * resume.astro or a real case study, nothing invented for this page.
+ */
+import Base from "../layouts/Base.astro";
+import LiveConceptTabs from "../components/LiveConceptTabs.astro";
+
+const PROMPTS = [
+  "Why should a team hire you?",
+  "What's your best work?",
+  "How do you approach AI product design?",
+  "What have you actually shipped?",
+];
+
+const ANSWERS: Record<string, string> = {
+  "Why should a team hire you?":
+    "16+ years in design, 11+ of those on enterprise products. I was a founding designer at Darwinbox and helped take it from an early startup to an HR platform used in 120+ countries. I work as a Principal IC: I lead through the craft and the decisions, not by managing a team of designers.",
+  "What's your best work?":
+    "Two different kinds of proof. Design Ops is shipped and running on real data: fixed rules decide what's true, AI explains why a delivery slipped, and a person approves before anything changes. Agent Control Plane is a working coded prototype, not shipped: a workbench where a person decides before an AI agent is allowed to spend money or touch customer data.",
+  "How do you approach AI product design?":
+    "Three questions, in this order. What can AI do on its own, within clear rules? When does a person need to step in, like anything touching money, data or an important decision? And how can people see what the AI did and correct it? I'd rather answer these before drawing a single screen.",
+  "What have you actually shipped?":
+    "The Time Management redesign at Darwinbox: one dashboard framework replacing three separate screens, used daily by 1M+ users across 120+ countries, taken to enterprise clients across SEA and MENA before global rollout. And Design Ops, a live tool that flags delivery risk from fixed rules, with an AI layer that explains the reasoning.",
+};
+
+const FALLBACK =
+  "I'd rather not guess at that one. Try one of the questions above, or see the full case studies and résumé for the details.";
+---
+
+<Base title="Concept: chat hero exploration | Kishore Sudhamalla" description="A scripted exploration of a chat-style hero pattern, built from this portfolio's own confirmed facts." noindex={true}>
+  <section class="container-pg cp-hero" data-reveal>
+    <LiveConceptTabs active="concept" />
+
+    <div class="cp-clock" aria-live="off">
+      <span class="cp-clock-label">Your local time</span>
+      <span class="cp-clock-time" data-clock>&nbsp;</span>
+    </div>
+
+    <p class="cp-eyebrow">Concept exploration</p>
+    <h1 class="cp-h1">
+      Designing <em>complex systems</em> for teams that need to trust what AI does.
+    </h1>
+
+    <div class="cp-chat">
+      <div class="cp-chat-answer" data-answer hidden>
+        <p class="cp-chat-answer-text" data-answer-text></p>
+      </div>
+
+      <form class="cp-chat-form" data-chat-form>
+        <input type="text" class="cp-chat-input" placeholder="Ask me anything about my work" aria-label="Ask a question" data-chat-input />
+        <button type="submit" class="cp-chat-send">Ask</button>
+      </form>
+
+      <div class="cp-prompts">
+        {PROMPTS.map((p) => <button type="button" class="cp-prompt" data-prompt={p}>{p}</button>)}
+      </div>
+
+      <p class="cp-chat-note">Scripted answers from this portfolio's own confirmed facts, not a live AI. No server call is made.</p>
+    </div>
+  </section>
+
+  <section class="container-pg cp-work" data-reveal>
+    <p class="cp-section-label">Selected work</p>
+    <ol class="cp-work-list">
+      <li>
+        <a href="/work/agent-control-plane">
+          <span class="cp-work-n">01</span>
+          <span class="cp-work-body">
+            <span class="cp-work-title">Agent Control Plane</span>
+            <span class="cp-work-desc">Working prototype. A person decides before an AI agent spends money or moves customer data.</span>
+          </span>
+          <span class="cp-work-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href="/work/time-management">
+          <span class="cp-work-n">02</span>
+          <span class="cp-work-body">
+            <span class="cp-work-title">Time Management</span>
+            <span class="cp-work-desc">Shipped. One dashboard framework for 1M+ daily users across 120+ countries, after eight years without a redesign.</span>
+          </span>
+          <span class="cp-work-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href="/work/flows-journeys-playbooks">
+          <span class="cp-work-n">03</span>
+          <span class="cp-work-body">
+            <span class="cp-work-title">Flows, Journeys and Playbooks</span>
+            <span class="cp-work-desc">Released and in use by clients. One guided experience in place of separate HR requests.</span>
+          </span>
+          <span class="cp-work-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+</Base>
+
+<script>
+  function initConceptChat() {
+    const form = document.querySelector<HTMLFormElement>("[data-chat-form]");
+    const input = document.querySelector<HTMLInputElement>("[data-chat-input]");
+    const answerBox = document.querySelector<HTMLElement>("[data-answer]");
+    const answerText = document.querySelector<HTMLElement>("[data-answer-text]");
+    const prompts = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-prompt]"));
+    if (!form || !input || !answerBox || !answerText || form.dataset.wired) return;
+    form.dataset.wired = "1";
+
+    const ANSWERS: Record<string, string> = JSON.parse(
+      document.getElementById("cp-answers")?.textContent || "{}"
+    );
+    const FALLBACK = document.getElementById("cp-fallback")?.textContent || "";
+
+    function show(question: string) {
+      const match = ANSWERS[question];
+      answerText!.textContent = match || FALLBACK;
+      answerBox!.hidden = false;
+    }
+
+    prompts.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.prompt || "";
+        input!.value = q;
+        show(q);
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const typed = input!.value.trim();
+      if (!typed) return;
+      const key = Object.keys(ANSWERS).find(
+        (q) => q.toLowerCase() === typed.toLowerCase()
+      );
+      show(key || typed);
+    });
+
+    function tick() {
+      const el = document.querySelector<HTMLElement>("[data-clock]");
+      if (!el) return;
+      el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    tick();
+    setInterval(tick, 1000 * 15);
+  }
+  initConceptChat();
+  document.addEventListener("astro:page-load", initConceptChat);
+</script>
+
+<script type="application/json" id="cp-answers" set:html={JSON.stringify(ANSWERS)} />
+<script type="application/json" id="cp-fallback" set:html={JSON.stringify(FALLBACK)} />
+
+<style>
+  .cp-hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); max-width: 52rem; }
+
+  .cp-clock {
+    display: flex; align-items: baseline; gap: 0.5rem; margin: 1.5rem 0 0;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3);
+  }
+  .cp-clock-time { color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+
+  .cp-eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 1.75rem 0 1.25rem;
+  }
+  .cp-h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.03em; line-height: 1.1;
+    color: var(--color-ink); margin: 0 0 2rem;
+  }
+  .cp-h1 em { font-style: italic; color: var(--color-ink-2); }
+
+  .cp-chat {
+    border: 1px solid var(--color-border); border-radius: 1.25rem;
+    padding: 1.5rem; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+  }
+  .cp-chat-answer {
+    margin-bottom: 1.25rem; padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cp-chat-answer-text { font-size: 0.9375rem; line-height: 1.65; color: var(--color-ink); margin: 0; }
+
+  .cp-chat-form { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+  .cp-chat-input {
+    flex: 1; min-width: 0; padding: 0.7rem 1rem; border-radius: 0.75rem;
+    border: 1px solid var(--color-border); background: var(--color-bg);
+    color: var(--color-ink); font-size: 0.875rem;
+  }
+  .cp-chat-input:focus { outline: 2px solid var(--color-ink-3); outline-offset: 1px; }
+  .cp-chat-send {
+    padding: 0.7rem 1.1rem; border-radius: 0.75rem; border: none;
+    background: var(--color-ink); color: var(--color-bg);
+    font-size: 0.8125rem; font-weight: 500; cursor: pointer;
+    transition: opacity var(--dur-micro, 160ms) var(--ease-enter);
+  }
+  .cp-chat-send:hover { opacity: 0.85; }
+
+  .cp-prompts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.75rem; }
+  .cp-prompt {
+    padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--color-border);
+    background: var(--color-bg); color: var(--color-ink-2); font-size: 0.8125rem;
+    cursor: pointer; transition: border-color var(--dur-micro, 160ms) var(--ease-enter), color var(--dur-micro, 160ms) var(--ease-enter);
+  }
+  .cp-prompt:hover { border-color: var(--color-ink-3); color: var(--color-ink); }
+
+  .cp-chat-note { font-size: 0.75rem; color: var(--color-ink-3); margin: 0; }
+
+  .cp-work { padding-block: 0 clamp(3rem, 6vw, 4.5rem); max-width: 52rem; }
+  .cp-section-label {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 0 0 1rem;
+  }
+  .cp-work-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
+  .cp-work-list li { border-bottom: 1px solid var(--color-border); }
+  .cp-work-list a {
+    display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 0.25rem;
+    text-decoration: none; transition: opacity var(--dur-micro, 160ms) var(--ease-enter);
+  }
+  .cp-work-list a:hover { opacity: 0.7; }
+  .cp-work-n { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-3); flex-shrink: 0; }
+  .cp-work-body { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 0; }
+  .cp-work-title { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--color-ink); }
+  .cp-work-desc { font-size: 0.8125rem; color: var(--color-ink-2); line-height: 1.5; }
+  .cp-work-arrow { color: var(--color-ink-3); flex-shrink: 0; }
+</style>
