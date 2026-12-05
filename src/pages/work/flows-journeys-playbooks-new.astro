@@ -1,0 +1,506 @@
+---
+/**
+ * NEW: storytelling rewrite of the Flows -> Journeys -> AI Playbooks case
+ * study, built alongside flows-journeys-playbooks.astro (the published
+ * version) for a Live/New review, per the implementation brief. Not in main
+ * nav or the homepage work grid, noindexed, reachable only by direct URL and
+ * the LiveDraftSwitch at the top of both pages.
+ *
+ * Follows the Clear Thinking Storytelling Framework (claim, problem,
+ * investigation, decision, execution, outcome) as narrative shape, not as
+ * six labelled headings. Every fact traces to the live page's existing
+ * content or to the brief itself (role, team, the 20% -> 70% implementation
+ * figure, the three creation paths, the AI Playbooks review-before-assign
+ * decision). Nothing beyond that is invented. Real product screenshots
+ * (public/images/work/journeys/*) are reused for the Journeys sections;
+ * everything the brief calls out as a conceptual visual (the evolution
+ * diagram, the problem map, the scope-comparison, the roadshow, the
+ * implementation metric, the AI Playbook screens) uses ShotPlaceholder
+ * until real assets exist, per rule 12 (no invented screenshots).
+ */
+import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import DecisionBlock from "../../components/DecisionBlock.astro";
+import ConfidentialityNotice from "../../components/ConfidentialityNotice.astro";
+import ScreenGallery from "../../components/ScreenGallery.astro";
+import ShotPlaceholder from "../../components/ShotPlaceholder.astro";
+import FlowsMorph from "../../components/FlowsMorph.astro";
+import SignalChain from "../../components/SignalChain.astro";
+import FilmPlayer from "../../components/FilmPlayer.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+
+const J = "/images/work/journeys";
+---
+
+<Base
+  title="From Flows to Journeys to AI Playbooks (New) | Kishore Sudhamalla"
+  description="New: a storytelling rewrite of the Flows, Journeys and AI Playbooks case study, built for review alongside the live version."
+  noindex={true}
+>
+  <LiveDraftSwitch
+    active="draft"
+    liveHref="/work/flows-journeys-playbooks"
+    draftHref="/work/flows-journeys-playbooks-new"
+    draftLabel="New"
+  />
+
+  <!-- SECTION 01: HERO -->
+  <section class="container-pg fp-hero" data-reveal>
+    <p class="fp-eyebrow"><span class="fp-rule"></span>Product transformation &middot; Enterprise UX</p>
+    <h1 class="fp-title">From Flows to Journeys to AI Playbooks</h1>
+    <p class="fp-lede">Turning transactional workflows into guided employee experiences, and exploring how AI can help create them.</p>
+    <p class="fp-claim">
+      We had a workflow engine that could execute business processes. But employees couldn't understand the process as a whole, and administrators struggled to configure it. I helped turn that capability into a guided product experience, then worked beyond launch to help clients understand its value and implement it.
+    </p>
+
+    <ShotPlaceholder
+      label="Flows → Journeys → AI Playbooks: a conceptual visual showing individual tasks and transactions becoming connected, guided activities, becoming AI-assisted preparation with administrator approval."
+      alt="Product evolution from Flows to Journeys to AI Playbooks"
+      ratio="21 / 9"
+    />
+
+    <dl class="fp-meta">
+      <div><dt>Role</dt><dd>Senior Manager, UX Design</dd></div>
+      <div><dt>Contribution</dt><dd>Product strategy, requirements, IA, interaction design, leadership alignment, hands-on execution, engineering collaboration, post-launch adoption</dd></div>
+      <div><dt>Collaboration</dt><dd>1 PM, 1 CoE partner, 3 engineers, an intern designer (left during the project), UX research and design leadership on the roadshows, CS leadership</dd></div>
+      <div><dt>Status</dt><dd>Journeys: shipped and implemented by clients &middot; AI Playbooks: in progress, early concept, not client validated</dd></div>
+    </dl>
+  </section>
+
+  <article class="container-pg r-case fp-case">
+    <!-- SECTION 02: THE STARTING POINT -->
+    <section id="s-start" class="r-case-section" data-reveal>
+      <SectionLabel icon="context">01 &middot; The starting point</SectionLabel>
+      <h2>We could automate a task. We couldn't guide someone through the entire process.</h2>
+      <p>
+        Flows had been part of Darwinbox since the early days of the product. They powered everyday business transactions such as IT asset requests, software access, permission requests, employee onboarding, confirmation and offboarding. They worked well at executing individual tasks.
+      </p>
+      <p>
+        But a collection of working Flows didn't necessarily create a good end-to-end experience. Consider a new employee joining an organization: several activities needed to happen (documentation, approvals, notifications, equipment requests and other administrative tasks), and employees often had to depend on HR to understand what was happening and what they needed to do next. The experience was transactional rather than guided.
+      </p>
+      <p>
+        There was a second problem on the administrator side. Creating a business process meant configuring different pieces across workflows, approvals and notifications, and administrators often needed help from Customer Success or implementation teams just to get things configured. We had the capability to execute processes, but the experience around creating, connecting and completing those processes needed to improve.
+      </p>
+
+      <div class="fp-shots-row">
+        <ShotPlaceholder label="Original Flows admin configuration screen" alt="Original Flows admin configuration screen" ratio="4 / 3" />
+        <ShotPlaceholder label="Original employee-facing Flow experience" alt="Original employee-facing Flow experience" ratio="4 / 3" />
+      </div>
+      <ShotPlaceholder
+        label="Disconnected process diagram: separate tasks, notifications and approvals, with no connected employee journey."
+        alt="Diagram showing disconnected Flows with no single guided employee journey"
+        ratio="21 / 9"
+      />
+    </section>
+
+    <!-- SECTION 03: REFRAMING THE OPPORTUNITY -->
+    <section id="s-reframe" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">02 &middot; Reframing the opportunity</SectionLabel>
+      <h2>The opportunity was bigger than making Flows look better.</h2>
+      <p>
+        As part of the broader product experience revamp, I looked at the problem from two perspectives.
+      </p>
+
+      <div class="fp-problem-map">
+        <div class="fp-problem-col">
+          <p class="fp-problem-k">For employees</p>
+          <ul class="fp-problem-list">
+            <li>Understand what needs to happen next.</li>
+            <li>See the activities connected to a larger process.</li>
+            <li>Complete tasks without repeatedly reaching out to HR.</li>
+            <li>Have a consistent experience across the journey.</li>
+          </ul>
+        </div>
+        <div class="fp-problem-center" aria-hidden="true">
+          <span>Journeys</span>
+        </div>
+        <div class="fp-problem-col">
+          <p class="fp-problem-k">For administrators</p>
+          <ul class="fp-problem-list">
+            <li>Start with a ready-made process instead of configuring everything from scratch.</li>
+            <li>Bring related activities together.</li>
+            <li>Configure and manage the experience more easily.</li>
+            <li>Get better visibility into the process and its progress.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        Competitor experiences also showed an emerging direction towards more guided and connected workflows. This helped validate the opportunity. My focus was to translate that opportunity into a product direction for Darwinbox.
+      </p>
+      <blockquote class="r-pullquote">Flows answered "how do we execute this task?" Journeys needed to answer "how do we guide someone through the entire process?"</blockquote>
+    </section>
+
+    <!-- SECTION 04: THE DECISION THAT CHANGED THE SCOPE -->
+    <section id="s-scope" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">03 &middot; The decision that changed the scope</SectionLabel>
+      <h2>I challenged the idea that this was only a UI refresh.</h2>
+      <p>
+        When I initially discussed the direction with Product and Engineering, the expectation was closer to a UI improvement on top of the existing Flows capability. I disagreed with that approach. A better interface alone wouldn't solve the employee experience problem: we needed relevant business and process data to be available in the right context so employees could understand and act on what was expected of them.
+      </p>
+      <p>
+        I worked with Product and Engineering to make the case for changes beyond the UI, including the API changes needed to support the experience, and worked with leadership to align on the broader product direction. This changed the scope from improving how Flows looked to creating a more complete experience around them.
+      </p>
+
+      <div class="fp-compare">
+        <div class="fp-compare-col">
+          <p class="fp-compare-k">Initial direction</p>
+          <ul class="fp-compare-list">
+            <li>Improve the existing interface.</li>
+            <li>Preserve the existing configuration model.</li>
+            <li>Limited change to employee context.</li>
+          </ul>
+        </div>
+        <div class="fp-compare-col fp-compare-col--chosen">
+          <p class="fp-compare-k">Where the scope landed</p>
+          <ul class="fp-compare-list">
+            <li>Improve the underlying experience.</li>
+            <li>Surface relevant process information.</li>
+            <li>Connect administrator configuration to employee experience.</li>
+            <li>Support a guided end-to-end process.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="fp-note">
+        I shaped the product direction and helped build leadership alignment for the wider technical scope. The API implementation was a cross-functional effort with Engineering, not work I did alone.
+      </p>
+    </section>
+
+    <!-- SECTION 05: DESIGNING JOURNEYS -->
+    <section id="s-design" class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">04 &middot; Designing Journeys</SectionLabel>
+      <h2>One product, two connected experiences.</h2>
+      <p>
+        Journeys became a guided layer built on top of existing Flows. The design needed to serve two different users without treating their needs as separate products. Administrators needed a way to create and configure a Journey without assembling every component from scratch. Employees needed a clear view of their Journey, the activities involved and the actions expected from them.
+      </p>
+      <p>
+        The challenge was to connect these two experiences: what an administrator configured needed to translate into something meaningful and easy to follow for an employee.
+      </p>
+      <ShotPlaceholder
+        label="Journey product architecture: existing Flows → Journey configuration → employee-facing guided experience."
+        alt="Diagram showing existing Flows feeding into Journey configuration and an employee-facing guided experience"
+        ratio="21 / 9"
+      />
+    </section>
+
+    <!-- SECTION 06: THREE WAYS TO CREATE A JOURNEY -->
+    <section id="s-create" class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">05 &middot; Three ways to create a Journey</SectionLabel>
+      <h2>Don't force every administrator to start from a blank canvas.</h2>
+      <p>
+        My initial thinking was to let administrators create a Journey from scratch. But after working with Product and CoE counterparts, I realized that a blank starting point would preserve much of the complexity we were trying to remove. We evolved the model to three entry points.
+      </p>
+
+      <div class="r-schema-grid">
+        <div class="r-schema-text">
+          <ul class="r-schema-list">
+            <li><strong>Start with a template:</strong> administrators choose from predefined Journey templates and adapt them to their requirements.</li>
+            <li><strong>Create from scratch:</strong> for business processes that don't fit an available template, administrators build their own Journey.</li>
+            <li><strong>Create using a prompt:</strong> as generative AI capabilities became available, I introduced a third entry point: administrators describe what they want and use it to create a Journey.</li>
+          </ul>
+        </div>
+        <figure class="r-schema-shot">
+          <img src={`${J}/templates.webp`} alt="The Templates tab showing a grid of predefined Journey templates by category and task count, with a Create from scratch option at the side" loading="lazy" />
+        </figure>
+      </div>
+
+      <p>
+        The prompt-based path extended the original creation model; it wasn't the starting assumption, it emerged as the technology and product opportunity evolved. The three-path approach was later picked up as a pattern in other Darwinbox modules.
+      </p>
+    </section>
+
+    <!-- SECTION 07: DESIGNING THE COMPLETE EXPERIENCE -->
+    <section id="s-craft" class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">06 &middot; Designing the complete experience</SectionLabel>
+      <h2>Making complex processes understandable for both sides.</h2>
+      <p>
+        Four decisions shaped the Journeys experience, each solving a specific problem rather than just filling a screen.
+      </p>
+
+      <p class="r-sub-label">Decision 1 &middot; make discovery and creation easier</p>
+      <p>The listing and template selection screens let administrators see every Journey in one place and start from a usable draft instead of a blank page.</p>
+      <div class="fp-shots-row">
+        <figure class="r-schema-shot"><img src={`${J}/journeys-list.webp`} alt="The Journeys list in the admin settings, a table of Journeys with title, category, number of employees, progress, owner, origin and dates" loading="lazy" /></figure>
+        <figure class="r-schema-shot"><img src={`${J}/templates.webp`} alt="The Templates tab showing a grid of predefined Journey templates by category and task count" loading="lazy" /></figure>
+      </div>
+
+      <p class="r-sub-label">Decision 2 &middot; make configuration manageable</p>
+      <p>Configuration is split into focused steps, basic details and initiation, then approvals and workflow, then notifications, instead of one dense form.</p>
+      <ScreenGallery
+        id="journeys-config-screens"
+        screens={[
+          { src: `${J}/basic-details.webp`, name: "Basic details", alt: "Step one of the Create Journey flow with fields for title, category, description, event type, trigger event and user assignments", caption: "what the Journey is and when it applies: title, category, event and trigger, who it is assigned to." },
+          { src: `${J}/journey-initiation.webp`, name: "Initiation", alt: "Step two of the Create Journey flow showing initiator details with manual or auto trigger and a table of initiators", caption: "who starts the Journey and how, manual or automatic, and what content each step carries." },
+          { src: `${J}/approval-workflow.webp`, name: "Approval and workflow", alt: "Step three of the Create Journey flow showing an ordered table of approvers with an initiation step for each", caption: "the order of approvers and the workflow each step runs through." },
+          { src: `${J}/notifications-settings.webp`, name: "Notifications", alt: "Step four of the Create Journey flow showing a table that maps events to recipients, CC recipients and notification templates", caption: "who is told about which event, plus confidentiality, auto-revoke and visibility options." },
+        ]}
+      />
+
+      <p class="r-sub-label">Decision 3 &middot; give administrators confidence before publishing</p>
+      <p>Previewing the Journey as an employee would see it, before it goes live, was the check that made administrators comfortable publishing something they couldn't otherwise see end to end.</p>
+      <figure class="r-schema-shot" style="max-width: var(--measure-head)"><img src={`${J}/summary-preview.webp`} alt="Step five of the Create Journey flow with banner upload and a live preview of the employee-facing Journey" loading="lazy" /></figure>
+
+      <p class="r-sub-label">Decision 4 &middot; give employees a guided experience</p>
+      <p>The configured Journey becomes one guided view: an overview, an itinerary by stage, reference documents and someone to ask, instead of a scattered task list.</p>
+      <figure class="r-schema-shot" style="max-width: var(--measure-head)"><img src={`${J}/journey-preview-employee.webp`} alt="A Journey preview page for a first-time manager programme showing the overview, a week by week itinerary, reference documents and a help contact" loading="lazy" /></figure>
+    </section>
+
+    <!-- SECTION 08: MY ROLE AND EXECUTION -->
+    <section id="s-role" class="r-case-section" data-reveal>
+      <SectionLabel icon="context">07 &middot; My role and execution</SectionLabel>
+      <h2>I was a manager, but this was a deeply hands-on project.</h2>
+      <p>
+        I led the work across product strategy and design while remaining the primary hands-on designer. An intern designer initially worked with me but left during the project; I continued driving the design work.
+      </p>
+      <ul class="r-schema-list">
+        <li>Gathering requirements and understanding user problems.</li>
+        <li>Framing the product opportunity and defining the experience direction.</li>
+        <li>Building leadership alignment for the broader scope.</li>
+        <li>Defining information architecture and interaction models.</li>
+        <li>Designing the Journey creation framework and employee experience.</li>
+        <li>Iterating with Product, CoE and Engineering.</li>
+        <li>Supporting engineering handoff and reviewing implementation.</li>
+        <li>Incorporating feedback after release.</li>
+      </ul>
+      <p>
+        I was responsible for the core design direction and a substantial portion of the hands-on execution, while Product, Engineering and CoE partners contributed to the wider product and implementation effort.
+      </p>
+    </section>
+
+    <!-- SECTION 09: FROM PRODUCT RELEASE TO CLIENT IMPLEMENTATION -->
+    <section id="s-adoption" class="r-case-section" data-reveal>
+      <SectionLabel icon="impact">08 &middot; From product release to client implementation</SectionLabel>
+      <h2>A good product experience still needs to reach its users.</h2>
+      <p>
+        After Journeys was released, client implementation sat around 20%. The challenge wasn't only product awareness: clients needed to understand how the experience worked, why we had made certain UX decisions, and how Journeys could help their business. Marketing had made launch communication efforts, but Customer Success teams also needed to understand and communicate the product's value in client conversations.
+      </p>
+      <p>
+        I worked with CS leadership to organize UX roadshows. Along with my design leader and a UX researcher, I met clients and demonstrated the redesigned experiences, with three objectives: explain the UX decisions, demonstrate product value against practical business processes, and support CS teams in business conversations, including implementation and upsell.
+      </p>
+      <p>
+        The response was encouraging. Clients appreciated the experience, and some asked whether the new capabilities were already available. We also connected with CS teams to help move those conversations towards implementation.
+      </p>
+
+      <div class="fp-metric">
+        <div class="fp-metric-nums">
+          <span class="fp-metric-from">20%</span>
+          <span class="fp-metric-arrow" aria-hidden="true">&rarr;</span>
+          <span class="fp-metric-to">70%</span>
+        </div>
+        <p class="fp-metric-label">Percentage of clients who implemented at least one Journey, over six months.</p>
+      </div>
+      <p class="fp-note">
+        The roadshows were part of the wider effort supporting implementation and commercial conversations; I wouldn't attribute the entire increase to the roadshows alone, but they helped bridge the gap between product release, customer understanding and implementation. This is implementation, not active usage, engagement or revenue. The roadshows also contributed to upsell opportunities across the modules.
+      </p>
+
+      <div class="fp-shots-row">
+        <ShotPlaceholder label="UX roadshow presentation or demonstration" alt="UX roadshow presentation or demonstration, anonymized" ratio="4 / 3" />
+        <ShotPlaceholder label="Client-facing product demonstration" alt="Client-facing product demonstration, anonymized" ratio="4 / 3" />
+      </div>
+    </section>
+
+    <!-- SECTION 10: EXTENDING THE MODEL WITH AI PLAYBOOKS -->
+    <section id="s-playbooks" class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">09 &middot; Extending the model with AI Playbooks</SectionLabel>
+      <p class="fp-inprogress">In progress &middot; early concept exploration &middot; not shipped or client validated</p>
+      <h2>What if administrators didn't have to figure out every step of a business process themselves?</h2>
+      <p>
+        Journeys improved how administrators created and employees experienced business processes. The next opportunity was to reduce the effort involved in deciding which steps a Journey should contain. This led to the exploration of AI Playbooks: AI recommends a relevant Playbook and its proposed steps, while the administrator stays in control.
+      </p>
+
+      <div class="r-decisions">
+        <DecisionBlock
+          number="1"
+          title="How much the AI can do without the admin"
+          problem="Once the system could spot a signal and suggest a Playbook, we had to decide how much control to give the AI."
+          options={[
+            "AI executes and activates: the system assembles the process and activates it, with the administrator reviewing afterwards.",
+            "AI recommends, administrator approves: AI proposes the Playbook, and the administrator reviews, edits and approves it before it is assigned to employees.",
+          ]}
+          decision="AI recommends. The administrator reviews, edits and approves before anything is assigned."
+          why="For business processes that affect employees, administrators should understand and approve what is being configured before it becomes active. AI can assist with preparation without taking away administrator control."
+          tradeoffs="Slower to activate than a fully automated path, and the interface needs a clear review, edit and approve step rather than a single accept button."
+          result="An approval-led experience is the current design direction for AI Playbooks."
+        />
+      </div>
+
+      <div class="fp-shots-grid">
+        <ShotPlaceholder label="AI Playbook recommendation" alt="AI Playbook recommendation screen, concept exploration" ratio="4 / 3" />
+        <ShotPlaceholder label="AI-proposed Playbook steps" alt="AI-proposed Playbook steps, concept exploration" ratio="4 / 3" />
+        <ShotPlaceholder label="Admin review and approval" alt="Admin review and approval screen, concept exploration" ratio="4 / 3" />
+        <ShotPlaceholder label="Approved Playbook preview" alt="Approved Playbook preview, concept exploration" ratio="4 / 3" />
+      </div>
+
+      <p class="r-evo-chain-label">The emerging interaction model for Playbooks:</p>
+      <SignalChain />
+
+      <p class="r-concept-label">Concept &middot; final design may change</p>
+      <div class="r-concept-film">
+        <FilmPlayer
+          src={`${J}/playbooks-concept/playbooks-walkthrough-remotion.mp4`}
+          poster={`${J}/playbooks-concept/playbooks-walkthrough-poster.jpg`}
+          label="A walkthrough of the Signals and Playbooks concept: the live signal canvas, drilling into a Flight Risk signal, asking the AI direct questions about it, the AI recommending a Playbook with its reasoning steps shown, the admin initiating it, and then refining the live Playbook by asking for a change in plain English"
+        />
+      </div>
+      <p class="r-concept-note">An internal concept exploration, not shipped product. Names and data shown are placeholders.</p>
+    </section>
+
+    <!-- SECTION 11: WHAT I LEARNED -->
+    <section id="s-learned" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">10 &middot; What I learned</SectionLabel>
+      <h2>What changed in my thinking.</h2>
+      <ol class="r-evo-list fp-learnings">
+        <li><strong>A working workflow is not necessarily a good user experience.</strong> Executing individual tasks is different from helping people understand an entire process.</li>
+        <li><strong>The right UX solution may require changes beyond the interface.</strong> I had to make the case for API changes because the original technical scope couldn't support the experience we wanted.</li>
+        <li><strong>Creation should not always begin with a blank canvas.</strong> Templates reduced the starting effort, custom creation preserved flexibility, and prompts introduced a new way to begin.</li>
+        <li><strong>Shipping is only one part of product design.</strong> Client understanding, implementation and business value also matter.</li>
+        <li><strong>AI should assist without removing meaningful control.</strong> The Playbooks direction builds on this principle by keeping administrators involved in reviewing and approving AI recommendations.</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 12: CLOSING -->
+    <section id="s-close" class="r-case-section" data-reveal>
+      <SectionLabel icon="impact">Closing</SectionLabel>
+      <h2>From executing tasks to creating connected experiences.</h2>
+      <p>
+        The evolution was not just about making workflows easier to use. It was about moving from executing individual tasks to creating connected experiences, and then exploring how AI could help people create those experiences.
+      </p>
+      <FlowsMorph />
+    </section>
+  </article>
+
+  <ConfidentialityNotice note="Flows and Journeys are released Darwinbox products. AI Playbooks is in build and confidential, so the screens shown for it are an early concept exploration, not the real or final interface, and its scope may continue to change after my time on the project. This case study focuses on product strategy, design decisions and publicly communicable direction." />
+</Base>
+
+<style>
+  /* Shares r-case typography and spacing with the live page's stylesheet
+     (flows-journeys-playbooks.astro): same section rhythm, same heading and
+     body scale, so Live/New reads as one case study being revised, not two
+     different design languages. */
+  .r-case { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
+  .r-case-section > :is(p, h2, h3, blockquote, ul, ol, .r-decisions, .r-sub-label) { max-width: var(--measure); }
+  .r-case-section > :global(.sc) { max-width: var(--measure-head); }
+  .r-case-section { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .r-case-section h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -0.02em;
+    color: var(--color-ink); margin: 0 0 1.25rem;
+  }
+  .r-case-section p {
+    font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem;
+  }
+  .r-case-section em { color: var(--color-ink); font-style: italic; }
+  .r-decisions { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+  .r-pullquote {
+    max-width: var(--measure); margin: 1.75rem 0; padding: 0 0 0 1.25rem;
+    border-left: 2px solid var(--color-ink); font-family: var(--font-display);
+    font-weight: 600; font-style: italic; letter-spacing: -0.01em;
+    font-size: clamp(1.125rem, 2.1vw, 1.4375rem); line-height: 1.45; color: var(--color-ink);
+  }
+  .r-schema-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: var(--measure); margin: 0 0 1.25rem; }
+  @media (min-width: 720px) { .r-schema-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: none; } }
+  .r-schema-text { max-width: 30rem; }
+  .r-schema-shot { margin: 0 0 1.5rem; border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; background: var(--color-surface); }
+  .r-schema-shot img { display: block; width: 100%; height: auto; }
+  .r-schema-list { margin: 0 0 1.25rem; padding: 0; list-style: none; max-width: var(--measure); }
+  .r-schema-list li { position: relative; padding-left: 1.1rem; margin-bottom: 0.6rem; font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); }
+  .r-schema-list li::before { content: "–"; position: absolute; left: 0; color: var(--color-ink-3); }
+  .r-schema-list strong { color: var(--color-ink); font-weight: 600; }
+  .r-sub-label { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 2.5rem 0 1rem !important; }
+  .r-evo-chain-label { font-size: 0.8125rem; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .r-concept-label { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 2.5rem 0 1rem !important; }
+  .r-concept-film { max-width: var(--measure-head); }
+  .r-concept-film :global(.fp) { border-radius: 1.25rem; }
+  .r-concept-note { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 1rem !important; }
+  .r-evo-list { margin: 0 0 1.5rem; padding: 0; list-style: none; counter-reset: evo; display: flex; flex-direction: column; gap: 0.9rem; max-width: var(--measure); }
+  .r-evo-list li { counter-increment: evo; position: relative; padding-left: 2rem; font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); }
+  .r-evo-list li::before {
+    content: counter(evo); position: absolute; left: 0; top: 0.1rem;
+    width: 1.375rem; height: 1.375rem; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    color: var(--color-ink-3); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .r-evo-list strong { color: var(--color-ink); font-weight: 600; }
+
+  /* Hero */
+  .fp-hero { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 4vw, 3rem); max-width: var(--measure-head); }
+  .fp-eyebrow {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 0 0 1.25rem;
+  }
+  .fp-rule { display: inline-block; width: 1.5rem; height: 1px; background: var(--color-ink-3); }
+  .fp-title {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em;
+    font-size: clamp(1.875rem, 4.5vw, 3rem); line-height: 1.08; color: var(--color-ink);
+    margin: 0 0 1rem; max-width: 22ch;
+  }
+  .fp-lede { font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 1.5rem; }
+  .fp-claim {
+    font-family: var(--font-display); font-weight: 500; font-style: italic;
+    font-size: clamp(1.0625rem, 1.8vw, 1.25rem); line-height: 1.55; color: var(--color-ink);
+    max-width: var(--measure); margin: 0 0 2rem; padding-left: 1.25rem; border-left: 2px solid var(--color-ink);
+  }
+  .fp-meta { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 2rem 0 0; }
+  @media (min-width: 720px) { .fp-meta { grid-template-columns: repeat(2, 1fr); } }
+  .fp-meta dt { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
+  .fp-meta dd { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  /* Shots */
+  .fp-shots-row { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: var(--measure-head); margin: 0 0 1.5rem; }
+  @media (min-width: 640px) { .fp-shots-row { grid-template-columns: 1fr 1fr; } }
+  .fp-shots-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: var(--measure-head); margin: 0 0 1.5rem; }
+  @media (min-width: 640px) { .fp-shots-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Problem map */
+  .fp-problem-map {
+    position: relative; display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+    max-width: var(--measure-head); margin: 0 0 1.5rem;
+  }
+  @media (min-width: 720px) { .fp-problem-map { grid-template-columns: 1fr auto 1fr; align-items: center; } }
+  .fp-problem-col { padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .fp-problem-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .fp-problem-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .fp-problem-list li { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); padding-left: 1rem; position: relative; }
+  .fp-problem-list li::before { content: "–"; position: absolute; left: 0; color: var(--color-ink-3); }
+  .fp-problem-center {
+    display: none; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    align-items: center; justify-content: center; text-align: center;
+    border: 1px solid var(--color-ink); font-family: var(--font-mono); font-size: 0.625rem;
+    font-weight: 600; letter-spacing: 0.04em; color: var(--color-ink);
+  }
+  @media (min-width: 720px) { .fp-problem-center { display: flex; } }
+
+  /* Scope compare */
+  .fp-compare { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden; max-width: var(--measure-head); margin: 1.5rem 0; }
+  @media (min-width: 640px) { .fp-compare { grid-template-columns: 1fr 1fr; } }
+  .fp-compare-col { background: var(--color-bg); padding: 1.25rem 1.5rem; }
+  .fp-compare-col--chosen { background: var(--color-surface); }
+  .fp-compare-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  .fp-compare-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .fp-compare-list li { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); padding-left: 1rem; position: relative; }
+  .fp-compare-list li::before { content: "–"; position: absolute; left: 0; color: var(--color-ink-3); }
+
+  .fp-note { font-size: 0.875rem !important; color: var(--color-ink-3) !important; max-width: var(--measure); }
+
+  /* Metric */
+  .fp-metric { max-width: var(--measure-head); margin: 1.5rem 0; padding: 1.75rem 2rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .fp-metric-nums { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
+  .fp-metric-from { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--color-ink-3); letter-spacing: -0.02em; }
+  .fp-metric-arrow { color: var(--color-ink-3); font-size: 1.5rem; }
+  .fp-metric-to { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 5vw, 3.25rem); color: var(--color-ink); letter-spacing: -0.02em; }
+  .fp-metric-label { font-size: 0.875rem; color: var(--color-ink-2); margin: 0; }
+
+  /* In-progress tag */
+  .fp-inprogress {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3);
+    padding: 0.3rem 0.75rem; border: 1px solid var(--color-border); border-radius: 999px;
+    margin: 0 0 1rem;
+  }
+
+  .fp-learnings { max-width: var(--measure-head); }
+</style>

@@ -19,11 +19,18 @@ import FlowsMorph from "../../components/FlowsMorph.astro";
 import ScreenGallery from "../../components/ScreenGallery.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 const J = "/images/work/journeys";
 const FL = "/images/work/flows";
 ---
 
 <Base title="From Flows to Journeys to AI Playbooks | Kishore Sudhamalla" description="One product in three stages: Flows shipped, Journeys shipped and in use by clients, and Signals & Playbooks, the AI layer, still in build.">
+  <LiveDraftSwitch
+    active="live"
+    liveHref="/work/flows-journeys-playbooks"
+    draftHref="/work/flows-journeys-playbooks-new"
+    draftLabel="New"
+  />
   <CaseHero
     eyebrow="Case study 02 · Darwinbox"
     title="From Flows to Journeys to AI Playbooks"
