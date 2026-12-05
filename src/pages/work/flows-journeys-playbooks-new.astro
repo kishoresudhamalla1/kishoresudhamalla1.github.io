@@ -2,21 +2,21 @@
 /**
  * NEW: storytelling rewrite of the Flows -> Journeys -> AI Playbooks case
  * study, built alongside flows-journeys-playbooks.astro (the published
- * version) for a Live/New review, per the implementation brief. Not in main
- * nav or the homepage work grid, noindexed, reachable only by direct URL and
- * the LiveDraftSwitch at the top of both pages.
+ * version) for a Live/New review. Not in main nav or the homepage work
+ * grid, noindexed, reachable only by direct URL and the LiveDraftSwitch at
+ * the top of both pages.
  *
  * Follows the Clear Thinking Storytelling Framework (claim, problem,
  * investigation, decision, execution, outcome) as narrative shape, not as
- * six labelled headings. Every fact traces to the live page's existing
- * content or to the brief itself (role, team, the 20% -> 70% implementation
- * figure, the three creation paths, the AI Playbooks review-before-assign
- * decision). Nothing beyond that is invented. Real product screenshots
- * (public/images/work/journeys/*) are reused for the Journeys sections;
- * everything the brief calls out as a conceptual visual (the evolution
- * diagram, the problem map, the scope-comparison, the roadshow, the
- * implementation metric, the AI Playbook screens) uses ShotPlaceholder
- * until real assets exist, per rule 12 (no invented screenshots).
+ * six labelled headings. Refined per a second pass that corrected the AI
+ * Playbooks section: it's a context-driven model (signals -> moments ->
+ * Playbooks -> Journeys) with configurable autonomy as the open design
+ * question, not a single AI-recommends-admin-approves switch. The section
+ * stays within what's already public in the linked product demo video; no
+ * internal architecture, customer detail or unreleased roadmap is added.
+ * Real product screenshots (public/images/work/journeys/*) are reused for
+ * the Journeys sections; conceptual visuals with no real asset yet use
+ * ShotPlaceholder rather than an invented screenshot.
  */
 import Base from "../../layouts/Base.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
@@ -50,7 +50,7 @@ const J = "/images/work/journeys";
     <h1 class="fp-title">From Flows to Journeys to AI Playbooks</h1>
     <p class="fp-lede">Turning transactional workflows into guided employee experiences, and exploring how AI can help create them.</p>
     <p class="fp-claim">
-      We had a workflow engine that could execute business processes. But employees couldn't understand the process as a whole, and administrators struggled to configure it. I helped turn that capability into a guided product experience, then worked beyond launch to help clients understand its value and implement it.
+      We had a workflow engine that could execute business processes. But employees couldn't understand the process as a whole, and administrators struggled to configure it. I helped turn that capability into a guided product experience, then explored how context and AI could help create those experiences.
     </p>
 
     <ShotPlaceholder
@@ -126,7 +126,7 @@ const J = "/images/work/journeys";
       </div>
 
       <p>
-        Competitor experiences also showed an emerging direction towards more guided and connected workflows. This helped validate the opportunity. My focus was to translate that opportunity into a product direction for Darwinbox.
+        The wider product direction at the time was also pushing Darwinbox to feel more intuitive and guided, and what I was seeing in competitor products pointed the same way. That context helped validate the opportunity. My focus was to translate it into a concrete product direction, not just a better-looking version of Flows.
       </p>
       <blockquote class="r-pullquote">Flows answered "how do we execute this task?" Journeys needed to answer "how do we guide someone through the entire process?"</blockquote>
     </section>
@@ -163,7 +163,7 @@ const J = "/images/work/journeys";
       </div>
 
       <p class="fp-note">
-        I shaped the product direction and helped build leadership alignment for the wider technical scope. The API implementation was a cross-functional effort with Engineering, not work I did alone.
+        I shaped the product direction and helped build leadership alignment for the wider technical scope. I also worked with Product and our CoE counterparts to turn that direction into out-of-the-box Journey templates admins could start from. The API implementation itself was a cross-functional effort with Engineering, not work I did alone.
       </p>
     </section>
 
@@ -251,20 +251,47 @@ const J = "/images/work/journeys";
       <SectionLabel icon="context">07 &middot; My role and execution</SectionLabel>
       <h2>I was a manager, but this was a deeply hands-on project.</h2>
       <p>
-        I led the work across product strategy and design while remaining the primary hands-on designer. An intern designer initially worked with me but left during the project; I continued driving the design work.
+        I led the work across product strategy and design while remaining the primary hands-on designer, working closely with an intern designer who was part of the project before moving on partway through it.
       </p>
-      <ul class="r-schema-list">
-        <li>Gathering requirements and understanding user problems.</li>
-        <li>Framing the product opportunity and defining the experience direction.</li>
-        <li>Building leadership alignment for the broader scope.</li>
-        <li>Defining information architecture and interaction models.</li>
-        <li>Designing the Journey creation framework and employee experience.</li>
-        <li>Iterating with Product, CoE and Engineering.</li>
-        <li>Supporting engineering handoff and reviewing implementation.</li>
-        <li>Incorporating feedback after release.</li>
-      </ul>
-      <p>
-        I was responsible for the core design direction and a substantial portion of the hands-on execution, while Product, Engineering and CoE partners contributed to the wider product and implementation effort.
+
+      <div class="fp-role-grid">
+        <div class="fp-role-col">
+          <p class="fp-role-k">I shaped</p>
+          <ul class="fp-role-list">
+            <li>The problem framing, for both employees and administrators.</li>
+            <li>The product experience direction for Journeys.</li>
+            <li>The broader scope, beyond a UI refresh.</li>
+            <li>The three-path Journey creation model.</li>
+          </ul>
+        </div>
+        <div class="fp-role-col">
+          <p class="fp-role-k">I designed</p>
+          <ul class="fp-role-list">
+            <li>The information architecture.</li>
+            <li>The Journey creation framework.</li>
+            <li>The administrator configuration experience.</li>
+            <li>The employee-facing Journey experience and the interaction patterns behind it.</li>
+          </ul>
+        </div>
+        <div class="fp-role-col">
+          <p class="fp-role-k">I influenced</p>
+          <ul class="fp-role-list">
+            <li>Product and Engineering alignment on the broader technical scope.</li>
+            <li>Leadership buy-in for that scope.</li>
+            <li>The template work done with CoE.</li>
+            <li>The post-release adoption initiatives below.</li>
+          </ul>
+        </div>
+        <div class="fp-role-col">
+          <p class="fp-role-k">I supported</p>
+          <ul class="fp-role-list">
+            <li>The UX roadshows and client demonstrations.</li>
+            <li>Conversations with Customer Success about implementation.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fp-note">
+        Product, Engineering and CoE partners contributed to the wider product and implementation effort; this is what I personally owned within it, not a claim on the whole outcome.
       </p>
     </section>
 
@@ -302,38 +329,58 @@ const J = "/images/work/journeys";
 
     <!-- SECTION 10: EXTENDING THE MODEL WITH AI PLAYBOOKS -->
     <section id="s-playbooks" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">09 &middot; Extending the model with AI Playbooks</SectionLabel>
-      <p class="fp-inprogress">In progress &middot; early concept exploration &middot; not shipped or client validated</p>
-      <h2>What if administrators didn't have to figure out every step of a business process themselves?</h2>
+      <SectionLabel icon="validated">09 &middot; The next evolution</SectionLabel>
+      <p class="fp-inprogress">Concept exploration &middot; not shipped or client validated</p>
+      <h2>What if the system noticed a need before an administrator had to build for it?</h2>
       <p>
-        Journeys improved how administrators created and employees experienced business processes. The next opportunity was to reduce the effort involved in deciding which steps a Journey should contain. This led to the exploration of AI Playbooks: AI recommends a relevant Playbook and its proposed steps, while the administrator stays in control.
+        Journeys improved how administrators created and employees experienced business processes, but an administrator still had to notice the need and go build something. The next opportunity was to see whether the system itself could notice that need and respond to it. This is a different idea from prompt-based creation, where an administrator describes what they want. Here, the system is watching for a situation and proposing a response to it.
+      </p>
+      <p>
+        The conceptual sequence is signals, moments, Playbooks, Journeys. Individual signals, like a role change or a transfer, carry information on their own. When enough relevant signals combine into a meaningful situation, that's a moment. A moment maps to a Playbook: the system's proposed response. And a Playbook assembles the actual employee-facing Journey. A Playbook is a context-driven way of creating a Journey, not a fourth manual creation method sitting next to templates, scratch and prompts.
+      </p>
+
+      <p class="r-evo-chain-label">Signals &rarr; Moments &rarr; Playbooks &rarr; Journeys:</p>
+      <SignalChain />
+
+      <h3 class="fp-h3">How much should the system do on its own?</h3>
+      <p>
+        The harder design question wasn't what a Playbook should contain. It was how much autonomy the system should have when it recognizes a moment and proposes, or assembles, a Journey in response. That's a dial, not a switch: at one end, a human reviews and approves every proposed Playbook before anything reaches an employee. At the other, the system can act independently for situations it's been trusted to handle. Most real configurations sit somewhere in between, with the level of autonomy set per process, not fixed for the whole product.
+      </p>
+
+      <div class="fp-autonomy">
+        <div class="fp-autonomy-track" aria-hidden="true"></div>
+        <div class="fp-autonomy-pt">
+          <p class="fp-autonomy-k">Human-reviewed</p>
+          <p class="fp-autonomy-v">The system proposes a Playbook. An administrator reviews, edits and approves before anything is assigned.</p>
+        </div>
+        <div class="fp-autonomy-pt">
+          <p class="fp-autonomy-k">Configurable</p>
+          <p class="fp-autonomy-v">For specific, well-understood situations, an administrator can allow the system to act with lighter review.</p>
+        </div>
+        <div class="fp-autonomy-pt">
+          <p class="fp-autonomy-k">System-led</p>
+          <p class="fp-autonomy-v">For narrowly scoped, trusted situations, the system assembles and initiates the Journey directly.</p>
+        </div>
+      </div>
+      <p class="fp-note">
+        Where the dial sits for a given process is a design and policy decision, not a fixed default. This was the central open question in the concept work, not a solved problem.
       </p>
 
       <div class="r-decisions">
         <DecisionBlock
           number="1"
-          title="How much the AI can do without the admin"
-          problem="Once the system could spot a signal and suggest a Playbook, we had to decide how much control to give the AI."
+          title="Where to start the dial"
+          problem="A fully autonomous system risked assigning the wrong Journey to an employee with no one catching it. A fully manual review step on every moment would remove most of the point of detecting them automatically."
           options={[
-            "AI executes and activates: the system assembles the process and activates it, with the administrator reviewing afterwards.",
-            "AI recommends, administrator approves: AI proposes the Playbook, and the administrator reviews, edits and approves it before it is assigned to employees.",
+            "Default to system-led: let the system assemble and assign Playbooks on its own, with administrators auditing afterwards.",
+            "Default to human-reviewed, with autonomy as an explicit, per-process setting an administrator opts into.",
           ]}
-          decision="AI recommends. The administrator reviews, edits and approves before anything is assigned."
-          why="For business processes that affect employees, administrators should understand and approve what is being configured before it becomes active. AI can assist with preparation without taking away administrator control."
-          tradeoffs="Slower to activate than a fully automated path, and the interface needs a clear review, edit and approve step rather than a single accept button."
-          result="An approval-led experience is the current design direction for AI Playbooks."
+          decision="Default to human-reviewed, and treat autonomy as something an administrator configures deliberately, not an ambient setting."
+          why="A Playbook can affect real employees and touch sensitive moments like a role change or an exit. Administrators needed to stay accountable for what gets assigned, especially while trust in the system's judgement was still being established."
+          tradeoffs="Slower to act on a detected moment than a fully autonomous system would be, and the product needs a real configuration surface for autonomy per process, not a single global toggle."
+          result="Human-reviewed by default, with configurable autonomy as the direction, is where this concept stood when I worked on it."
         />
       </div>
-
-      <div class="fp-shots-grid">
-        <ShotPlaceholder label="AI Playbook recommendation" alt="AI Playbook recommendation screen, concept exploration" ratio="4 / 3" />
-        <ShotPlaceholder label="AI-proposed Playbook steps" alt="AI-proposed Playbook steps, concept exploration" ratio="4 / 3" />
-        <ShotPlaceholder label="Admin review and approval" alt="Admin review and approval screen, concept exploration" ratio="4 / 3" />
-        <ShotPlaceholder label="Approved Playbook preview" alt="Approved Playbook preview, concept exploration" ratio="4 / 3" />
-      </div>
-
-      <p class="r-evo-chain-label">The emerging interaction model for Playbooks:</p>
-      <SignalChain />
 
       <p class="r-concept-label">Concept &middot; final design may change</p>
       <div class="r-concept-film">
@@ -343,7 +390,9 @@ const J = "/images/work/journeys";
           label="A walkthrough of the Signals and Playbooks concept: the live signal canvas, drilling into a Flight Risk signal, asking the AI direct questions about it, the AI recommending a Playbook with its reasoning steps shown, the admin initiating it, and then refining the live Playbook by asking for a change in plain English"
         />
       </div>
-      <p class="r-concept-note">An internal concept exploration, not shipped product. Names and data shown are placeholders.</p>
+      <p class="r-concept-note">
+        An internal concept exploration, not shipped product. Names and data shown are placeholders. This direction was also shown publicly in <a href="https://www.youtube.com/watch?v=t5uSTY-tdkk" target="_blank" rel="noopener noreferrer">a product demonstration video</a>; what's described here stays within what that video already made public.
+      </p>
     </section>
 
     <!-- SECTION 11: WHAT I LEARNED -->
@@ -355,7 +404,7 @@ const J = "/images/work/journeys";
         <li><strong>The right UX solution may require changes beyond the interface.</strong> I had to make the case for API changes because the original technical scope couldn't support the experience we wanted.</li>
         <li><strong>Creation should not always begin with a blank canvas.</strong> Templates reduced the starting effort, custom creation preserved flexibility, and prompts introduced a new way to begin.</li>
         <li><strong>Shipping is only one part of product design.</strong> Client understanding, implementation and business value also matter.</li>
-        <li><strong>AI should assist without removing meaningful control.</strong> The Playbooks direction builds on this principle by keeping administrators involved in reviewing and approving AI recommendations.</li>
+        <li><strong>Autonomy is a dial, not a switch.</strong> The useful question for AI Playbooks wasn't whether to automate, it was how much autonomy to grant, where, and how an administrator configures that deliberately rather than inheriting a fixed default.</li>
       </ol>
     </section>
 
@@ -370,7 +419,7 @@ const J = "/images/work/journeys";
     </section>
   </article>
 
-  <ConfidentialityNotice note="Flows and Journeys are released Darwinbox products. AI Playbooks is in build and confidential, so the screens shown for it are an early concept exploration, not the real or final interface, and its scope may continue to change after my time on the project. This case study focuses on product strategy, design decisions and publicly communicable direction." />
+  <ConfidentialityNotice note="Flows and Journeys are released Darwinbox products. AI Playbooks was an evolving product concept during my time on the project; the direction shown here reflects the design exploration at that point and should not be interpreted as a final shipped experience, and its scope may have changed since. It stays within what was already shown publicly in the product demonstration video linked above, and this case study otherwise focuses on product strategy and design decisions rather than internal architecture or commercial detail." />
 </Base>
 
 <style>
@@ -503,4 +552,41 @@ const J = "/images/work/journeys";
   }
 
   .fp-learnings { max-width: var(--measure-head); }
+
+  /* Role grid */
+  .fp-role-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: var(--measure-head); margin: 1.75rem 0 1.25rem; }
+  @media (min-width: 640px) { .fp-role-grid { grid-template-columns: repeat(2, 1fr); } }
+  .fp-role-col { padding: 1.1rem 1.35rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .fp-role-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.6rem; }
+  .fp-role-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .fp-role-list li { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); padding-left: 1rem; position: relative; }
+  .fp-role-list li::before { content: "–"; position: absolute; left: 0; color: var(--color-ink-3); }
+
+  .fp-h3 {
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em;
+    font-size: clamp(1.125rem, 2vw, 1.3125rem); color: var(--color-ink);
+    margin: 2rem 0 1rem; max-width: var(--measure);
+  }
+
+  /* Autonomy dial */
+  .fp-autonomy {
+    position: relative; display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+    max-width: var(--measure-head); margin: 1.5rem 0 1rem; padding-top: 0.5rem;
+  }
+  @media (min-width: 720px) { .fp-autonomy { grid-template-columns: repeat(3, 1fr); } }
+  .fp-autonomy-track {
+    display: none;
+  }
+  @media (min-width: 720px) {
+    .fp-autonomy-track {
+      display: block; position: absolute; top: -0.5rem; left: 16.5%; right: 16.5%; height: 1px;
+      background: linear-gradient(to right, var(--color-border), var(--color-ink-3), var(--color-border));
+    }
+  }
+  .fp-autonomy-pt { padding: 1.1rem 1.25rem; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface); }
+  .fp-autonomy-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .fp-autonomy-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  .r-concept-note a { color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.15em; }
+  .r-concept-note a:hover { color: var(--color-ink); }
 </style>
