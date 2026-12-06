@@ -4,7 +4,10 @@
  * writing exists yet); the page itself still resolves at /thinking for
  * anyone who types the URL directly.
  */
-import { DarkModeToggle } from "./DarkModeToggle.tsx";
+// Dark theme is disabled for now (see DARK_ENABLED in src/layouts/Base.astro),
+// so the toggle is not rendered. The component is kept, not deleted: to
+// re-enable, uncomment this import and the <DarkModeToggle /> line below.
+// import { DarkModeToggle } from "./DarkModeToggle.tsx";
 
 const items = [
   { href: "/#work", label: "Work" },
@@ -23,7 +26,7 @@ const items = [
     </nav>
     <div class="r-nav-right">
       <a href="/resume" class="r-nav-resume">Résumé</a>
-      <DarkModeToggle client:load />
+      {/* <DarkModeToggle client:load /> -- disabled with the dark theme, see above */}
     </div>
   </div>
 </header>

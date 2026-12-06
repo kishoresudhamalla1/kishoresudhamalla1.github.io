@@ -45,6 +45,14 @@ const {
     />
     <script is:inline>
       (function () {
+        // Dark theme is DISABLED for now (2026-12): the site ships in the warm
+        // light palette only. While this is false, resolve() always returns
+        // "light", so neither the OS preference, the 18:30-07:00 schedule nor
+        // a stored "theme-override" can add `.dark` to <html>. Everything
+        // below (schedule, override, window.__theme) is kept intact: to bring
+        // dark mode back, set this to true and restore <DarkModeToggle /> in
+        // src/components/Nav.astro.
+        var DARK_ENABLED = false;
         var DARK_FROM = 18.5;
         var DARK_TO = 7;
         function isNight(d) {
@@ -62,6 +70,7 @@ const {
           return osDark || isNight(d) ? "dark" : "light";
         }
         function resolve() {
+          if (!DARK_ENABLED) return "light";
           var now = new Date();
           try {
             var raw = localStorage.getItem("theme-override");
@@ -82,6 +91,7 @@ const {
           }
         }
         function set(value) {
+          if (!DARK_ENABLED) value = "light";
           try {
             localStorage.setItem("theme-override", JSON.stringify({ value: value, period: periodKey(new Date()) }));
           } catch (e) {}
