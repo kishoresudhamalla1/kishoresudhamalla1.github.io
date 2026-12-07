@@ -1,0 +1,65 @@
+---
+/**
+ * A quiet, two-way "Live / Draft" toggle for a case study that has an
+ * alternate, unpublished version being reviewed alongside the published
+ * one. Same purpose as index-v2.astro's draft note, but as a persistent
+ * small control rather than a banner, since both versions are meant to be
+ * compared side by side over time, not just once before a decision.
+ * Neither draft route is in main nav; this is the only way between them
+ * besides typing the URL.
+ *
+ * Renders its own right-aligned page-width row, so a page only needs the
+ * import and one line to add it. Delete this component (and its one line
+ * on each page) once the drafts are merged or discarded.
+ */
+interface Props {
+  /** Which side is currently active. */
+  active: "live" | "draft";
+  liveHref: string;
+  draftHref: string;
+  /** Label for the non-live side. Defaults to "Draft"; pass "New" etc. when
+   *  that reads better for a given case study's review. */
+  draftLabel?: string;
+}
+const { active, liveHref, draftHref, draftLabel = "Draft" } = Astro.props;
+---
+
+<div class="container-pg lds-row">
+  <div class="lds" role="group" aria-label="Case study version">
+    <a href={liveHref} class="lds-opt" aria-current={active === "live" ? "page" : undefined}>Live</a>
+    <a href={draftHref} class="lds-opt" aria-current={active === "draft" ? "page" : undefined}>{draftLabel}</a>
+    <span class={`lds-thumb lds-thumb--${active}`} aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .lds-row {
+    display: flex; justify-content: flex-end;
+    padding-top: clamp(1rem, 3vw, 1.5rem);
+  }
+  .lds {
+    position: relative; display: inline-flex; gap: 0.15rem;
+    padding: 0.2rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 6%, var(--color-bg));
+    border: 1px solid var(--color-border);
+  }
+  .lds-opt {
+    position: relative; z-index: 1;
+    padding: 0.3rem 0.85rem; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+    letter-spacing: 0.04em; text-decoration: none; color: var(--color-ink-3);
+    transition: color var(--dur-micro) var(--ease-enter);
+  }
+  .lds-opt:hover { color: var(--color-ink); }
+  .lds-opt[aria-current="page"] { color: var(--color-bg); }
+  .lds-thumb {
+    position: absolute; top: 0.2rem; bottom: 0.2rem; width: calc(50% - 0.2rem);
+    border-radius: 999px; background: var(--color-ink);
+    transition: transform var(--dur-fast) var(--ease-enter);
+  }
+  .lds-thumb--live { transform: translateX(0.15rem); }
+  .lds-thumb--draft { transform: translateX(calc(100% + 0.25rem)); }
+  @media (prefers-reduced-motion: reduce) {
+    .lds-thumb { transition: none; }
+  }
+</style>
