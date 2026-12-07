@@ -1,100 +1,225 @@
 ---
 /**
- * Redesign option — Flows → Journeys → Playbooks case study.
+ * From Flows -> Journeys -> AI Playbooks case study.
  *
- * Reframes the live /work/beyond-the-task.astro (currently a heavily
- * placeholder-flagged page — 9+ "[ADD: ...]" evidence markers, no real
- * metrics, explicit "to be verified" language on AI Playbooks status) into
- * the brief's product-evolution story. The product decision described here
- * (AI proposes, admin decides) is the one piece of real content in the
- * source page; everything else that was a placeholder there is marked
- * ContentNeeded here too, rather than invented fresh.
+ * Follows the Clear Thinking Storytelling Framework (claim, problem,
+ * investigation, decision, execution, outcome) as narrative shape, not as
+ * six labelled headings. The AI Playbooks section is a context-driven model
+ * (signals -> moments -> Playbooks -> Journeys) with configurable autonomy
+ * as the open design question, not a single AI-recommends-admin-approves
+ * switch. The section stays within what's already public in the linked
+ * product demo video; no internal architecture, customer detail or
+ * unreleased roadmap is added. Real product screenshots
+ * (public/images/work/journeys/*) are reused for the Journeys sections;
+ * conceptual visuals with no real asset yet use ShotPlaceholder rather than
+ * an invented screenshot.
  */
 import Base from "../../layouts/Base.astro";
-import CaseHero from "../../components/CaseHero.astro";
-import DecisionBlock from "../../components/DecisionBlock.astro";
 import ConfidentialityNotice from "../../components/ConfidentialityNotice.astro";
-import SignalChain from "../../components/SignalChain.astro";
-import FlowsMorph from "../../components/FlowsMorph.astro";
-import ScreenGallery from "../../components/ScreenGallery.astro";
+import ShotPlaceholder from "../../components/ShotPlaceholder.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
-import SectionLabel from "../../components/SectionLabel.astro";
-import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+
 const J = "/images/work/journeys";
 const FL = "/images/work/flows";
+const TM = "/images/work/time-management";
 ---
 
-<Base title="From Flows to Journeys to AI Playbooks | Kishore Sudhamalla" description="One product in three stages: Flows shipped, Journeys shipped and in use by clients, and Signals & Playbooks, the AI layer, still in build.">
-  <LiveDraftSwitch
-    active="live"
-    liveHref="/work/flows-journeys-playbooks"
-    draftHref="/work/flows-journeys-playbooks-new"
-    draftLabel="New"
-  />
-  <CaseHero
-    eyebrow="Case study 02 · Darwinbox"
-    title="From Flows to Journeys to AI Playbooks"
-    lede="One product in three stages. Flows handled single HR requests. Journeys connected them into one guided experience for employees, and is released and in use by clients. AI Playbooks is designed to recommend a Playbook for an admin to review; it is still in build, and its scope may change."
-    meta={[
-      { k: "Role", v: "Senior Manager, UX Design" },
-      { k: "Scope", v: "Product strategy, interaction design, stakeholder communication, leadership buy-in" },
-      { k: "Status", v: "Journeys shipped · Playbooks in build" },
-      { k: "Platform", v: "Darwinbox HCM" },
-    ]}
-    img={`${J}/journeys-hero.webp`}
-    alt="My Journeys · Functional Training"
-    cards={[
-      { eyebrow: "What it replaced", value: "Guided", label: "One Journey, not scattered Flows", note: "Every step an employee needs, grouped and tracked in one place instead of disconnected requests." },
-      { eyebrow: "Creation framework", value: "3 paths", label: "Template, prompt, or from scratch", note: "What an admin sees instead of a blank page. Other Darwinbox modules later picked up the same pattern." },
-    ]}
-  />
+<Base
+  title="From Flows to Journeys to AI Playbooks | Kishore Sudhamalla"
+  description="One product in three stages: Flows shipped, Journeys shipped and in use by clients, and AI Playbooks, a later concept exploration."
+>
+  <!-- SECTION 01: HERO -->
+  <section class="container-pg fp-hero" data-reveal>
+    <p class="fp-eyebrow">Product transformation &middot; Enterprise UX</p>
+    <h1 class="fp-title">From Flows to Journeys to AI Playbooks</h1>
+    <p class="fp-lede">We had a workflow engine that could run business processes. Employees couldn’t see the process as a whole, and administrators struggled to configure it. I helped turn that capability into a guided product experience, then explored how context and AI could help create those experiences.</p>
 
-  <ConfidentialityNotice note="Flows and Journeys are released Darwinbox products. AI Playbooks is in build and confidential, so the screens shown for it further down are an early concept exploration, not the real or final interface, and its scope may continue to change after my time on the project. This case study focuses on product strategy, design decisions and publicly communicable direction." />
+    <ShotPlaceholder
+      video={`${J}/concept/evolution-hero.mp4`}
+      alt="Product evolution from Flows to Journeys to AI Playbooks"
+      ratio="21 / 9"
+    />
 
-  <article class="container-pg r-case">
-    <!-- Context -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="context">Context</SectionLabel>
-      <h2>Flows already existed. The real gap was the experience around them.</h2>
+    <dl class="fp-meta">
+      <div><dt>Role</dt><dd>Senior Manager, UX Design</dd></div>
+      <div><dt>Contribution</dt><dd>Product strategy, requirements, IA, interaction design, leadership alignment, hands-on execution, engineering collaboration, post-launch adoption</dd></div>
+      <div><dt>Collaboration</dt><dd>1 PM, 1 CoE partner, 3 engineers, an intern designer; UX Research, design leadership and Customer Success in the wider work</dd></div>
+    </dl>
+    <p class="fp-status">
+      <span class="fp-flag fp-flag--shipped"><strong>Journeys:</strong> shipped and configured by clients.</span>
+      <span class="fp-flag fp-flag--concept"><strong>AI Playbooks:</strong> in progress, early concept, not client validated.</span>
+    </p>
+    <p class="fp-scope"><strong>Scope &amp; attribution.</strong> Product, Engineering and CoE partners contributed to the wider product and implementation effort. This case study covers what I personally owned within it, not a claim on the whole outcome.</p>
+  </section>
+
+  <article class="container-pg r-case fp-case">
+    <!-- SECTION 02: THE STARTING POINT -->
+    <section id="s-start" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">01</span><span class="fp-kicker-t">The starting point</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">What Flows powered</p>
+          <ul class="fp-note-list"><li>IT asset requests</li><li>Software access</li><li>Permission requests</li><li>Employee onboarding</li><li>Confirmation</li><li>Offboarding</li></ul>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>Automated tasks, but no guide through the entire process</h2>
       <p>
-        Darwinbox had Flows, which handled standard tasks like approvals, notifications and data updates. Each one worked fine on its own, but nothing connected them. An employee going through offboarding or a transfer hit a series of separate steps, with no single view of the whole process.
+        Flows had been part of Darwinbox since the early days. They powered everyday transactions: IT asset requests, software access, permission requests, employee onboarding, confirmation and offboarding. They were effective at executing individual tasks.
       </p>
       <p>
-        There was a hidden cost too. Setting up a flow usually meant an implementation or Customer Success rep sitting with the admin, and every flow was built from scratch. That made creating flows a major bottleneck.
+        But a set of working Flows didn’t necessarily add up to a good end-to-end experience. Take a new employee joining: documentation, approvals, notifications, equipment requests and other admin tasks all had to happen, and employees often had to contact HR to understand what was happening and what they needed to do next. The experience was transactional, not guided.
       </p>
       <p>
-        A guided experience also has to serve two very different people. Admins need deep flexibility to handle complex company rules. Employees should never see that complexity; they just need a clear next step. AI raises the stakes: the system has to know when it is confident enough to suggest something, while the admin keeps the final say.
+        Administrators had a second problem. Creating a business process meant configuring separate pieces across workflows, approvals and notifications, and they often needed Customer Success or implementation teams just to get it set up. We could execute processes. Creating, connecting and completing them was the part that needed work.
+      </p>
+      </div>
+      </div>
+
+      <ShotPlaceholder
+        video={`${FL}/flows-recording-clean.mp4`}
+        src={`${FL}/flows-recording-clean-poster.jpg`}
+        alt="A screen recording of the My Flows list, starting a request from a form, grouping flows by category, and opening one flow to see each stage and who has acted"
+        ratio="1920 / 1188"
+      />
+    </section>
+
+    <!-- SECTION 03: REFRAMING THE OPPORTUNITY -->
+    <section id="s-reframe" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">02</span><span class="fp-kicker-t">Reframing the opportunity</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">Two sides of one problem</p>
+          <dl class="fp-note-dl">
+            <div><dt>Employees</dt><dd>Know what comes next, without chasing HR.</dd></div>
+            <div><dt>Administrators</dt><dd>A ready-made process to start from.</dd></div>
+          </dl>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>The opportunity was bigger than making Flows look better.</h2>
+      <p>
+        This was part of a broader product experience revamp, and I looked at the problem from two sides.
+      </p>
+
+      <p class="fp-problem-run">
+        <strong class="fp-voice">Employees</strong> needed to know what came next, see how each task fit into the larger process, and get through it without repeatedly chasing HR.
+        <strong class="fp-voice">Administrators</strong> needed a ready-made process to start from instead of configuring everything by hand, with related activities already grouped and clear visibility into progress.
+      </p>
+
+      <p>
+        The wider product direction was already pushing Darwinbox to feel more intuitive and guided, and what I was seeing in competitor products pointed the same way. That helped validate the opportunity. My job was to turn it into a concrete product direction, not a better-looking version of Flows.
+      </p>
+      <p>
+        Solving either side alone would have left the other unresolved. Both needed one connected experience, from creation to completion.
+      </p>
+      </div>
+      </div>
+      <blockquote class="r-pullquote">Flows answered “how do we execute this task?” Journeys needed to answer “how do we guide someone through the entire process?”</blockquote>
+    </section>
+
+    <!-- SECTION 04: THE DECISION THAT CHANGED THE SCOPE -->
+    <section id="s-scope" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">03</span><span class="fp-kicker-t">The decision that changed the scope</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">Beyond the UI</p>
+          <ul class="fp-note-list"><li>API changes the experience needed</li><li>Leadership alignment on product direction</li><li>Out-of-the-box Journey templates, with CoE</li></ul>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>Only a UI refresh? I challenged that.</h2>
+      <p>
+        When I first discussed the direction with Product and Engineering, the expectation was closer to a UI improvement on top of the existing Flows capability. I disagreed. A better interface alone wouldn’t fix the employee experience. Employees needed relevant business and process data in the right context, so they could understand and act on what was expected of them.
+      </p>
+      <p>
+        I worked with Product and Engineering to make the case for changes beyond the UI, including the API changes the experience needed, and with leadership to align on the broader product direction. That moved the scope from improving how Flows looked to building a more complete experience around them.
+      </p>
+      </div>
+      </div>
+
+      <div class="fp-compare">
+        <p class="fp-compare-from">A UI improvement on the existing Flows capability, with the configuration model and employee context left largely untouched.</p>
+        <span class="fp-compare-arrow" aria-hidden="true">&rarr;</span>
+        <p class="fp-compare-to">A guided end-to-end experience: relevant process information surfaced in context, and administrator configuration connected directly to what the employee sees.</p>
+      </div>
+
+      <p>
+        I shaped the product direction and helped build leadership alignment for the wider technical scope. I also worked with Product and our CoE counterparts to turn that direction into out-of-the-box Journey templates admins could start from. The API implementation itself was a cross-functional effort with Engineering, not work I did alone.
       </p>
     </section>
 
-    <!-- Problem framing -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">Problem framing</SectionLabel>
-      <h2>The question changed twice.</h2>
+    <!-- SECTION 05: DESIGNING JOURNEYS -->
+    <section id="s-design" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">04</span><span class="fp-kicker-t">Designing Journeys</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">Three roles, one Journey</p>
+          <ul class="fp-note-list"><li>Admin configures</li><li>Manager initiates and tracks</li><li>Employee follows</li></ul>
+          <p class="fp-note-p">“Trail” was the working name before the product shipped as “Journey.”</p>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>One product, two connected experiences.</h2>
       <p>
-        First, we solved how to make guided experiences useful across different workflows. That became Journeys: a guided path for employees, configured by admins on top of existing Flows.
+        Journeys became a guided layer built on top of existing Flows. It had to serve two different users without turning into two separate products. Administrators needed to create and configure a Journey without assembling every piece from scratch. Employees needed a clear view of their Journey, the activities in it and what was expected of them.
       </p>
       <p>
-        Once Journeys launched, a new problem showed up: admins still built every Journey by hand, even though the system already had the employee data and patterns to suggest one. The question shifted.
+        The hard part was the connection between them: what an administrator configured had to become something an employee could easily follow.
       </p>
-      <blockquote class="r-pullquote">From "how do we help an admin build a better Journey?" to "why should they have to build it manually at all?"</blockquote>
-      <p>Playbooks is designed to answer that second question.</p>
+      </div>
+      </div>
+      <div class="fp-arch-carousel" data-arch-carousel>
+        <div class="fp-arch-tabs" role="tablist" aria-label="IA diagram by role">
+          <button type="button" class="fp-arch-tab" role="tab" aria-selected="true" aria-controls="fp-arch-panel-admin" id="fp-arch-tab-admin" data-tab="admin">Admin</button>
+          <button type="button" class="fp-arch-tab" role="tab" aria-selected="false" aria-controls="fp-arch-panel-manager" id="fp-arch-tab-manager" data-tab="manager" tabindex="-1">Manager</button>
+          <button type="button" class="fp-arch-tab" role="tab" aria-selected="false" aria-controls="fp-arch-panel-employee" id="fp-arch-tab-employee" data-tab="employee" tabindex="-1">Employee</button>
+        </div>
+        <div class="fp-arch-panels">
+          <figure class="fp-arch-fig" data-panel="admin" id="fp-arch-panel-admin" role="tabpanel" aria-labelledby="fp-arch-tab-admin">
+            <a class="fp-zoom-link fp-arch-crop" style="--x:317;--y:49;--cw:4505;--ch:2198" href={`${J}/concept/architecture-admin.png`} target="_blank" rel="noopener"><img src={`${J}/concept/architecture-admin.png`} width="5253" height="2526" alt="Admin flow diagram: landing page, trail/Journey configuration list, create new or select a template, five-step configuration, then activate or save as draft or template" decoding="sync" /></a>
+            <figcaption><strong>Admin</strong> configures a Journey from scratch or a template through a five-step flow, then activates, saves as draft, or saves as a template.</figcaption>
+          </figure>
+          <figure class="fp-arch-fig" data-panel="manager" id="fp-arch-panel-manager" role="tabpanel" aria-labelledby="fp-arch-tab-manager" hidden>
+            <a class="fp-zoom-link fp-arch-crop" style="--x:317;--y:109;--cw:2686;--ch:2286;--max:44rem" href={`${J}/concept/architecture-manager.png`} target="_blank" rel="noopener"><img src={`${J}/concept/architecture-manager.png`} width="5253" height="2559" alt="Manager flow diagram: trails and flows landing, ongoing and completed trails, initiating a trail, and a team trail summary with at-risk and on-track status" decoding="sync" /></a>
+            <figcaption><strong>Manager</strong> sees their team’s Journeys, initiates one for a report, and gets an at-risk / on-track summary across the team.</figcaption>
+          </figure>
+          <figure class="fp-arch-fig" data-panel="employee" id="fp-arch-panel-employee" role="tabpanel" aria-labelledby="fp-arch-tab-employee" hidden>
+            <a class="fp-zoom-link fp-arch-crop" style="--x:325;--y:79;--cw:2866;--ch:1115" href={`${J}/concept/architecture-employee.png`} target="_blank" rel="noopener"><img src={`${J}/concept/architecture-employee.png`} width="5253" height="1595" alt="Employee flow diagram: landing page, ongoing and completed trails, trail detail, and initiating a trail that's assigned to them" decoding="sync" /></a>
+            <figcaption><strong>Employee</strong> views ongoing and completed Journeys, opens one for detail, and initiates any that are assigned to them.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="fp-caption">Internal IA diagrams from the original design files, which used “Trail” as the working name before the product shipped as “Journey.” Kept as originally labeled. Switch tabs to compare roles, or select a diagram to open it full size.</p>
     </section>
 
-    <!-- Creation framework -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">Framework</SectionLabel>
-      <h2>Three ways to start a Journey, instead of a blank page.</h2>
+    <!-- SECTION 06: THREE WAYS TO CREATE A JOURNEY -->
+    <section id="s-create" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">05</span><span class="fp-kicker-t">Three ways to create a Journey</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-p">The three-path approach was later picked up as a pattern in other Darwinbox modules.</p>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>Three ways in, not one blank canvas</h2>
+      <p>
+        My first instinct was to let administrators create a Journey from scratch. Working with Product and CoE counterparts, I realized a blank starting point would keep much of the complexity we were trying to remove. So we moved to three entry points.
+      </p>
+      </div>
+      </div>
 
       <div class="r-schema-grid">
         <div class="r-schema-text">
-          <p class="r-schema-intro">
-            Before this, clicking "Create Journey" meant building everything by hand, field by field. We replaced the blank page with three choices:
-          </p>
           <ul class="r-schema-list">
-            <li><strong>Predefined templates:</strong> ready-made Darwinbox defaults admins can use right away.</li>
-            <li><strong>Prompt-driven creation:</strong> describe what you need in plain English, and the system creates a starting structure.</li>
-            <li><strong>From scratch:</strong> the old manual builder, kept as a fallback instead of the default.</li>
+            <li><strong>Start with a template:</strong> administrators choose from predefined Journey templates and adapt them to their requirements.</li>
+            <li><strong>Create from scratch:</strong> for business processes that don’t fit an available template, administrators build their own Journey.</li>
+            <li><strong>Create using a prompt:</strong> when generative AI capabilities became available, I introduced a third entry point. Administrators describe what they want and use that to create a Journey.</li>
           </ul>
         </div>
         <figure class="r-schema-shot">
@@ -103,129 +228,243 @@ const FL = "/images/work/flows";
       </div>
 
       <p>
-        That ended the back-and-forth with support. Admins could get a usable draft going on their own, and a few other Darwinbox modules later picked up the same three-way pattern.
+        The prompt path wasn’t the starting assumption. It came later, as the technology and the product opportunity evolved. The three-path approach was later picked up as a pattern in other Darwinbox modules.
       </p>
     </section>
 
-    <!-- Key design decisions -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">Key design decisions</SectionLabel>
-      <h2>The core decision behind Playbooks.</h2>
-
-      <div class="r-decisions">
-        <DecisionBlock
-          number="1"
-          title="How much the AI can do without the admin"
-          problem="Once the system could spot a signal (a role change, a transfer, a new hire) and suggest a Playbook, we had to decide how much control to give the AI."
-          options={[
-            "AI assembles and activates the Playbook directly and the admin reviews after the fact.",
-            "AI recommends and proposes steps. The admin reviews, edits and approves before anything is assigned.",
-          ]}
-          decision="AI proposes. The admin reviews, edits and approves before anything reaches an employee."
-          why="A Playbook affects real employees and includes compliance-sensitive steps, so the admin has to stay accountable. AI should remove the work of starting from scratch, not the admin's judgement on a decision that affects real people."
-          tradeoffs="Slower to activate than a fully automated path. The interface also needs a clear review, edit and approve step, not a single accept button."
-          result="Human approval before anything is assigned is the current design direction for Playbooks."
-        />
+    <!-- SECTION 07: DESIGNING THE COMPLETE EXPERIENCE -->
+    <section id="s-craft" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">06</span><span class="fp-kicker-t">Designing the complete experience</span></p>
+        <nav class="fp-note" aria-label="Decisions in this section">
+          <ol class="fp-note-index">
+            <li><a href="#d-1"><span>1</span>Make discovery and creation easier</a></li>
+            <li><a href="#d-2"><span>2</span>Make configuration manageable</a></li>
+            <li><a href="#d-3"><span>3</span>Give administrators confidence before publishing</a></li>
+            <li><a href="#d-4"><span>4</span>Give employees a guided experience</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>Making complex processes understandable for both sides.</h2>
+      <p>
+        Four decisions shaped the experience.
+      </p>
       </div>
+      </div>
+
+      <h3 id="d-1" class="fp-h3"><span class="fp-h3-n">Decision 1<span class="sr-only">:</span></span>Make discovery and creation easier</h3>
+      <p>The listing gave administrators a single place to review existing Journeys before creating another.</p>
+      <figure class="r-schema-shot fp-shot-crop" style="max-width: var(--measure-head)"><img src={`${J}/journeys-list.webp`} alt="The Journeys list in the admin settings, a table of Journeys with title, category, number of employees, progress, owner, origin and dates" loading="lazy" /></figure>
+
+      <h3 id="d-2" class="fp-h3"><span class="fp-h3-n">Decision 2<span class="sr-only">:</span></span>Make configuration manageable</h3>
+      <p>We separated configuration into focused steps to make a multi-part setup easier to navigate and complete: basic details and initiation, then approvals and workflow, then notifications.</p>
+      <div class="fp-config-grid">
+        <figure class="fp-config-fig">
+          <a class="fp-zoom-link" href={`${J}/basic-details.webp`} target="_blank" rel="noopener"><img src={`${J}/basic-details.webp`} alt="Step one of the Create Journey flow with fields for title, category, description, event type, trigger event and user assignments" loading="lazy" /></a>
+          <figcaption><strong>Basic details:</strong> what the Journey is and when it applies (title, category, event and trigger, who it’s assigned to).</figcaption>
+        </figure>
+        <figure class="fp-config-fig">
+          <a class="fp-zoom-link" href={`${J}/journey-initiation.webp`} target="_blank" rel="noopener"><img src={`${J}/journey-initiation.webp`} alt="Step two of the Create Journey flow showing initiator details with manual or auto trigger and a table of initiators" loading="lazy" /></a>
+          <figcaption><strong>Initiation:</strong> who starts the Journey, manually or automatically, and what content each step carries.</figcaption>
+        </figure>
+        <figure class="fp-config-fig">
+          <a class="fp-zoom-link" href={`${J}/approval-workflow.webp`} target="_blank" rel="noopener"><img src={`${J}/approval-workflow.webp`} alt="Step three of the Create Journey flow showing an ordered table of approvers with an initiation step for each" loading="lazy" /></a>
+          <figcaption><strong>Approval and workflow:</strong> the order of approvers and the workflow each step runs through.</figcaption>
+        </figure>
+        <figure class="fp-config-fig">
+          <a class="fp-zoom-link" href={`${J}/notifications-settings.webp`} target="_blank" rel="noopener"><img src={`${J}/notifications-settings.webp`} alt="Step four of the Create Journey flow showing a table that maps events to recipients, CC recipients and notification templates" loading="lazy" /></a>
+          <figcaption><strong>Notifications:</strong> who is told about which event, plus confidentiality, auto-revoke and visibility options.</figcaption>
+        </figure>
+      </div>
+
+      <h3 id="d-3" class="fp-h3"><span class="fp-h3-n">Decision 3<span class="sr-only">:</span></span>Give administrators confidence before publishing</h3>
+      <p>Administrators configure an experience they would otherwise never see the way an employee does. The preview shows the Journey as an employee would see it, so administrators can check it before it goes live.</p>
+      <figure class="r-schema-shot" style="max-width: var(--measure-head)"><img src={`${J}/summary-preview.webp`} alt="Step five of the Create Journey flow with banner upload and a live preview of the employee-facing Journey" loading="lazy" /></figure>
+
+      <h3 id="d-4" class="fp-h3"><span class="fp-h3-n">Decision 4<span class="sr-only">:</span></span>Give employees a guided experience</h3>
+      <p>This is where the design addresses the original problem. Activities that used to arrive as separate, disconnected Flows become one guided view: an overview, an itinerary by stage, reference documents and someone to ask. The employee sees the whole process instead of piecing it together from individual tasks.</p>
+      <figure class="r-schema-shot" style="max-width: var(--measure-head)"><img src={`${J}/journey-preview-employee.webp`} alt="A Journey preview page for a first-time manager programme showing the overview, a week by week itinerary, reference documents and a help contact" loading="lazy" /></figure>
     </section>
 
-    <!-- Craft -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">Craft</SectionLabel>
-      <h2>The work, in the order it was built.</h2>
-      <p>
-        For admins, Journeys is where they choose the steps, guidance and resources that make up a process. For employees, it's one guided view of what to do and why, not a scattered task list.
-      </p>
-<p class="r-sub-label">Flows: where it started</p>
-      <figure class="r-video">
-        <div class="r-video-frame">
-          <video
-            autoplay loop muted playsinline preload="metadata"
-            poster={`${FL}/flows-recording-clean-poster.jpg`}
-            aria-label="A screen recording of the My Flows list, starting a request from a form, grouping flows by category, and opening one flow to see each stage and who has acted"
-          >
-            <source src={`${FL}/flows-recording-clean.mp4`} type="video/mp4" />
-          </video>
+    <!-- SECTION 08: MY ROLE AND EXECUTION -->
+    <section id="s-role" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">07</span><span class="fp-kicker-t">My role and execution</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">Core team</p>
+          <ul class="fp-note-list"><li>1 PM</li><li>1 CoE partner</li><li>3 engineers</li><li>An intern designer</li></ul>
+          <p class="fp-note-p">UX Research, design leadership and Customer Success in the wider work.</p>
         </div>
-        <figcaption>
-          <strong>My Flows:</strong> every request an employee is part of. Each one correct on its own, but nothing connects them into one experience.
-        </figcaption>
-      </figure>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>A manager’s title, <span class="fp-nb">a deeply hands-on project</span></h2>
+      <p>
+        I led the work across product strategy and design while staying the primary hands-on designer. I worked closely with a PM, CoE partner, three engineers and an intern designer, with UX Research, design leadership and Customer Success involved in the wider work.
+      </p>
+      </div>
+      </div>
 
-      <p class="r-sub-label">Journeys: what was built on top</p>
-            <ScreenGallery
-        id="journeys-screens"
-        screens={[
-          {
-            src: `${J}/journeys-list.webp`,
-            name: "Journeys",
-            alt: "The Journeys list in the admin settings, a table of Journeys with title, category, number of employees, progress, owner, origin and dates, with Templates and Journeys tabs above it",
-            caption: "every Journey in one list, with its category, how many employees it reaches, progress and owner.",
-          },
-          {
-            src: `${J}/templates.webp`,
-            name: "Templates",
-            alt: "The Templates tab showing a grid of predefined Journey templates by category and task count, with a Create from scratch option at the side",
-            caption: "predefined Journeys to start from, grouped by category, or a blank one built from scratch.",
-          },
-          {
-            src: `${J}/basic-details.webp`,
-            name: "Basic details",
-            alt: "Step one of the Create Journey flow with fields for title, category, description, event type, trigger event and user assignments, above a Help and Support section",
-            caption: "the first of five steps. What the Journey is and when it applies: title, category, event and trigger, who it is assigned to and the help content attached to it.",
-          },
-          {
-            src: `${J}/journey-initiation.webp`,
-            name: "Initiation",
-            alt: "Step two of the Create Journey flow showing initiator details with manual or auto trigger and a table of initiators, initiation steps and step content",
-            caption: "the second step. Who starts the Journey and how, manual or automatic, and what content each step carries.",
-          },
-          {
-            src: `${J}/approval-workflow.webp`,
-            name: "Approval and workflow",
-            alt: "Step three of the Create Journey flow showing an ordered table of approvers (self, L1 manager, HOD) with an initiation step for each, and a workflow selector below",
-            caption: "the third step. The order of approvers and the workflow each step runs through.",
-          },
-          {
-            src: `${J}/notifications-settings.webp`,
-            name: "Notifications",
-            alt: "Step four of the Create Journey flow showing a table that maps events to recipients, CC recipients and notification templates, with advanced toggles for confidentiality, auto revoke and hiding completed people",
-            caption: "the fourth step. Who is told about which event, plus confidentiality, auto-revoke and visibility options.",
-          },
-          {
-            src: `${J}/summary-preview.webp`,
-            name: "Banner and preview",
-            alt: "Step five of the Create Journey flow with banner upload and a gallery of banners on the left and a live preview of the employee-facing Journey on the right",
-            caption: "the last step. Choose or upload a banner and preview the employee view before it goes out.",
-          },
-          {
-            src: `${J}/journey-preview-employee.webp`,
-            name: "Employee view",
-            alt: "A Journey preview page for a first-time manager programme showing the overview, a week by week itinerary, reference documents and a help contact",
-            caption: "what the employee sees: the Journey overview, an itinerary by stage, reference documents and someone to ask.",
-          },
-        ]}
-      />
+      <dl class="fp-role-dl">
+        <div class="fp-role-row">
+          <dt>I shaped</dt>
+          <dd>The problem framing for both employees and administrators, the product experience direction for Journeys, the broader scope beyond a UI refresh, and the three-path creation model.</dd>
+        </div>
+        <div class="fp-role-row">
+          <dt>I designed</dt>
+          <dd>The information architecture, the Journey creation framework, the administrator configuration experience, and the employee-facing Journey experience with the interaction patterns behind it.</dd>
+        </div>
+        <div class="fp-role-row">
+          <dt>I influenced</dt>
+          <dd>Product and Engineering alignment on the broader technical scope, leadership buy-in for that scope, the template work done with CoE, and the post-release adoption initiatives below.</dd>
+        </div>
+        <div class="fp-role-row">
+          <dt>I supported</dt>
+          <dd>The UX roadshows and client demonstrations, and conversations with Customer Success about implementation.</dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- System: the evolution model, and where it's headed next -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">System</SectionLabel>
-      <h2>What comes next: the same model, made proactive.</h2>
+    <!-- SECTION 09: FROM PRODUCT RELEASE TO CLIENT IMPLEMENTATION -->
+    <section id="s-adoption" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">08</span><span class="fp-kicker-t">From product release to client implementation</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">Roadshow goals</p>
+          <ol class="fp-note-list fp-note-list--n"><li>Explain the UX decisions</li><li>Show product value against practical business processes</li><li>Support CS teams in business conversations</li></ol>
+          <p class="fp-note-p">APAC and MENA, with my design leader and a UX researcher.</p>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>A good product experience still needs to reach its users.</h2>
       <p>
-        Seen end to end, this is not three separate projects. It is one product model that takes on more of the work at each stage:
+        Release was only the start, and awareness was only part of the gap. Clients needed to understand how the experience worked, why we made certain UX decisions, and how Journeys could help their business. Marketing had run launch communication, but Customer Success teams also needed to understand the product’s value and explain it in client conversations.
       </p>
-      <ol class="r-evo-list">
-        <li><strong>Flows:</strong> handled single steps, one request at a time.</li>
-        <li><strong>Journeys:</strong> connected those steps into a guided experience, with the option to create one from a prompt.</li>
-        <li><strong>Signals &amp; Playbooks:</strong> instead of waiting for a prompt, the system is designed to notice a signal, like a transfer or a new hire, and suggest a Playbook. This is the AI layer, still in build.</li>
-      </ol>
-      <FlowsMorph />
+      <p>
+        I worked with CS leadership to organize UX roadshows. With my design leader and a UX researcher, I met clients and demonstrated the redesigned experiences. We had three goals: explain the UX decisions, show product value against practical business processes, and support CS teams in business conversations, including implementation and upsell.
+      </p>
+      <p>
+        Clients responded positively to the demonstrations, and some asked whether the new capabilities were already available. We also worked with CS teams to help move those conversations toward implementation.
+      </p>
+      </div>
+      </div>
 
-      <p class="r-evo-chain-label">The emerging interaction model for Playbooks:</p>
-      <SignalChain />
+      <div class="fp-metric">
+        <div class="fp-metric-nums" aria-hidden="true">
+          <span class="fp-metric-from">20%</span>
+          <span class="fp-metric-arrow" aria-hidden="true">&rarr;</span>
+          <span class="fp-metric-to">70%</span>
+        </div>
+        <p class="fp-metric-label">After release, around 20% of clients had configured at least one Journey. Over the following six months, that figure increased to 70%.</p>
+      </div>
+      <p>
+        The client demonstrations and UX roadshows were one part of a wider effort. They helped clients understand the product and supported implementation, but I wouldn’t credit them with the increase on their own. The figure measures whether a client had configured at least one Journey, not active usage, engagement or revenue. The roadshows also contributed to upsell opportunities across the modules.
+      </p>
 
-      <p class="r-concept-label">Concept &middot; final design may change</p>
+      <div class="fp-shots-row">
+        <figure class="r-schema-shot"><img src={`${TM}/roadshow/session-boardroom-dashboard.webp`} alt="A UX roadshow session in a boardroom setting, presenting to a client team" loading="lazy" /></figure>
+        <figure class="r-schema-shot"><img src={`${TM}/roadshow/session-classroom.webp`} alt="A larger UX roadshow session presented to client staff in a classroom setting" loading="lazy" /></figure>
+      </div>
+      <p class="fp-caption">From the same APAC and MENA UX roadshow referenced in the Time Management case study. The sessions covered the broader platform, Journeys included.</p>
+    </section>
+
+    <!-- SECTION 10: EXTENDING THE MODEL WITH AI PLAYBOOKS -->
+    <section id="s-playbooks" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">09</span><span class="fp-kicker-t">The next evolution</span><span class="fp-flag fp-flag--concept">Concept exploration &middot; not shipped or client validated</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-k">The model</p>
+          <ol class="fp-note-list fp-note-list--n"><li>Signals</li><li>Moment</li><li>Playbook</li><li>Journey experience</li></ol>
+          <p class="fp-note-p">Not a fourth manual creation method alongside templates, scratch and prompts.</p>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>What if the system noticed a need before an administrator had to build for it?</h2>
+      <p>
+        Journeys improved how administrators created business processes and how employees experienced them. But an administrator still had to identify the need and manually create a Journey. The next question was whether the system could identify that need itself and respond. That’s different from prompt-based creation, where an administrator describes what they want to create. Here, the system uses signals and moments to identify a need and assemble a Journey in response.
+      </p>
+      <p>
+        Individual signals (illustratively, a role change or a transfer) provide context on their own. When multiple relevant signals combine into a meaningful situation, that’s a moment. A Playbook is the system’s response to that moment: essentially a Journey, created in context rather than configured by hand. It isn’t a separate product next to Journeys, and it isn’t a fourth manual creation method alongside templates, scratch and prompts. It’s a context-driven way of arriving at the same employee experience.
+      </p>
+      <p>
+        The design question was how the system should turn a detected moment into an appropriate employee experience.
+      </p>
+      </div>
+      </div>
+
+      <figure class="fp-model">
+        <ol class="fp-model-steps">
+          <li class="fp-model-step fp-model-step--signals">
+            <span class="fp-model-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <p class="fp-model-k">Multiple signals</p>
+            <p class="fp-model-v">Each provides context</p>
+          </li>
+          <li class="fp-model-step">
+            <span class="fp-model-mark" aria-hidden="true"><span></span></span>
+            <p class="fp-model-k">Moment</p>
+            <p class="fp-model-v">Signals combine into a meaningful situation</p>
+          </li>
+          <li class="fp-model-step">
+            <span class="fp-model-mark" aria-hidden="true"><span></span></span>
+            <p class="fp-model-k">Playbook</p>
+            <p class="fp-model-v">The system’s response, assembled in context</p>
+          </li>
+          <li class="fp-model-step fp-model-step--end">
+            <span class="fp-model-mark" aria-hidden="true"><span></span></span>
+            <p class="fp-model-k">Journey experience</p>
+            <p class="fp-model-v">What the employee receives</p>
+          </li>
+        </ol>
+      </figure>
+      <p class="fp-caption">The conceptual model: several signals together form a moment, and the Playbook assembles a Journey in response.</p>
+
+      <h3 class="fp-h3">How much should the system do on its own?</h3>
+      <p>
+        The central design challenge wasn’t simply assembling a Playbook. It was deciding how much autonomy the system should have once it recognizes a moment and assembles a Journey in response. At one end, a human reviews and approves every proposed Playbook before anything reaches an employee. At the other, the system acts on its own for situations it’s been trusted to handle. These were conceptual options explored in the design work, not settings that shipped or were validated with real configurations.
+      </p>
+
+      <div class="fp-autonomy">
+        <div class="fp-autonomy-pts">
+          <div class="fp-autonomy-pt fp-autonomy-pt--on">
+            <p class="fp-autonomy-k">Human-reviewed</p>
+            <p class="fp-autonomy-v">The system proposes a Playbook. An administrator reviews, edits and approves before anything is assigned.</p>
+          </div>
+          <div class="fp-autonomy-pt">
+            <p class="fp-autonomy-k">Configurable</p>
+            <p class="fp-autonomy-v">For specific, well-understood situations, an administrator could allow the system to act with lighter review.</p>
+          </div>
+          <div class="fp-autonomy-pt">
+            <p class="fp-autonomy-k">System-led</p>
+            <p class="fp-autonomy-v">For narrowly scoped, trusted situations, the system would assemble and initiate the Journey directly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fp-lead fp-lead--sub">
+      <aside class="fp-rail">
+        <div class="fp-note" aria-hidden="true">
+          <dl class="fp-note-dl">
+            <div><dt>Default</dt><dd>Human-reviewed</dd></div>
+            <div><dt>Direction</dt><dd>Configurable autonomy, set deliberately per process</dd></div>
+            <div><dt>Trade-off</dt><dd>Speed</dd></div>
+          </dl>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h3 class="fp-h3"><span class="fp-h3-n">Decision<span class="sr-only">:</span></span>Where to start the dial</h3>
+      <p>
+        A fully autonomous system risked assigning the wrong Journey to an employee with no one catching it. A manual review step on every single moment would remove most of the point of detecting them automatically. I defaulted to human-reviewed, treating autonomy as something an administrator configures deliberately for a given process, not an ambient setting applied everywhere. A Playbook could touch sensitive moments (illustratively, a role change or an exit), and I considered administrator accountability important while trust in the system’s judgement was still being established.
+      </p>
+      <p>
+        The trade-off is speed. This is slower to act on a detected moment than a fully autonomous system would be, and it means the product needs a real configuration surface for autonomy rather than one global toggle. Human-reviewed by default, with configurable autonomy as the direction worth exploring further, is where this concept stood when I worked on it. Neither was built or tested with real configurations.
+      </p>
+      </div>
+      </div>
+
       <div class="r-concept-film">
         <FilmPlayer
           src={`${J}/playbooks-concept/playbooks-walkthrough-remotion.mp4`}
@@ -233,166 +472,678 @@ const FL = "/images/work/flows";
           label="A walkthrough of the Signals and Playbooks concept: the live signal canvas, drilling into a Flight Risk signal, asking the AI direct questions about it, the AI recommending a Playbook with its reasoning steps shown, the admin initiating it, and then refining the live Playbook by asking for a change in plain English"
         />
       </div>
-      <p class="r-concept-note">An internal concept exploration, not shipped product. Names and data shown are placeholders.</p>
-    </section>
-
-    <!-- Collaboration -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="context">Collaboration</SectionLabel>
-      <h2>How this got built.</h2>
-      <p>
-        Led as Senior Manager, UX Design, across Flows, Journeys and Playbooks. The core team was small: a junior designer and me on design, one PM, one person from the Center of Excellence (CoE), and three developers. I set the direction with product leadership, worked with the CoE partner on rollout, and worked with the developers on the Flows engine and the AI recommendation layer.
-      </p>
-      <p>
-        To be specific about what was mine: I came up with and designed the Journeys creation framework and the Playbooks decision to keep the admin's approval before anything runs. Day-to-day work on individual Journeys screens was split with the junior designer, with me reviewing and directing. Journeys is shipped and was validated with clients through the roadshows below. Signals &amp; Playbooks is still in build: not released, and not yet validated with clients.
+      <p class="fp-caption fp-caption--film">
+        An internal concept exploration, not shipped product. Names and data shown are placeholders. This direction was also shown publicly in <a href="https://www.youtube.com/watch?v=t5uSTY-tdkk" target="_blank" rel="noopener noreferrer">a product demonstration video</a>. Nothing described here goes beyond what that video already made public.
       </p>
     </section>
 
-    <!-- Outcome -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="impact">Outcome</SectionLabel>
-      <h2>What shipped, and the adoption problem that came after.</h2>
-
-      <div class="r-before-after">
-        <div>
-          <p class="r-ba-k">Before</p>
-          <p class="r-ba-v">A scattered task list. Admins rebuilding the same setup from scratch for every flow.</p>
+    <!-- SECTION 11: WHAT I LEARNED -->
+    <section id="s-learned" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-n">10</span><span class="fp-kicker-t">What I learned</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <p class="fp-note-q">Autonomy is a dial, not a switch.</p>
         </div>
-        <div>
-          <p class="r-ba-k">After</p>
-          <p class="r-ba-v">One guided Journey. Admins start from a usable draft on their own, without a support call.</p>
-        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>What changed in my thinking.</h2>
+      <p>
+        A working workflow isn’t necessarily a good user experience. Executing individual tasks is different from helping people understand an entire process. The right UX solution may also need changes beyond the interface, which is why I had to make the case for API changes the original technical scope didn’t support. And creation shouldn’t always begin with a blank canvas. Templates reduced the starting effort, custom creation kept flexibility, and prompts added a new way to begin.
+      </p>
+      <p>
+        Shipping is only one part of product design. Client understanding, implementation and business value matter just as much, and that’s what the roadshows were for. For AI Playbooks, I came to treat autonomy as a dial, not a switch. The useful question wasn’t whether to automate. It was how much autonomy to grant, where, and how an administrator sets that deliberately instead of inheriting a fixed default.
+      </p>
       </div>
-
-      <p>
-        Journeys shipped and is in use by clients: guided workflows instead of a flat task list, and less setup work for implementation teams.
-      </p>
-      <p>
-        Shipping it wasn't the finish line. Once it was live, many clients didn't know how to use it, the same gap we saw with Time Management. So we ran client roadshows here too, walking through what Journeys could do and turning it on with them in the room. That's what made it stick instead of sitting unused.
-      </p>
+      </div>
     </section>
 
-    <!-- Reflection -->
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">Reflection</SectionLabel>
-      <h2>What this work was really about.</h2>
+    <!-- SECTION 12: CLOSING -->
+    <section id="s-close" class="r-case-section" data-reveal>
+      <div class="fp-lead">
+      <aside class="fp-rail">
+        <p class="fp-kicker"><span class="fp-kicker-t">Closing</span></p>
+        <div class="fp-note" aria-hidden="true">
+          <ol class="fp-note-list fp-note-list--n"><li>Flows</li><li>Journeys</li><li>Playbooks</li></ol>
+        </div>
+      </aside>
+      <div class="fp-lead-main">
+      <h2>From executing tasks to creating connected experiences.</h2>
       <p>
-        The best part of this project wasn't drawing screens for Journeys. It was moving the question from <em>"how do we help admins build things faster?"</em> to <em>"why do they need to build them at all?"</em>, and staying involved after launch so the work got used, not just shipped.
+        Each stage of this work moved up a level. Flows automated individual business processes. Journeys connected those processes into a guided employee experience. Playbooks explored whether the system could recognize when that experience was needed and assemble it in context.
       </p>
+      </div>
+      </div>
     </section>
   </article>
+
+  <ConfidentialityNotice note="Flows and Journeys are released Darwinbox products. AI Playbooks was an evolving product concept during my time on the project. The direction shown here reflects the design exploration at that point and should not be interpreted as the final shipped experience. It stays within what was already shown publicly in the product demonstration video linked above. Otherwise, this case study focuses on product strategy and design decisions, not internal architecture or commercial detail." />
 </Base>
 
 <style>
-  .r-case { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
-  .r-case-section > :is(p, h2, h3, blockquote, ul, ol, .r-case-label, .cn, .r-decisions, .r-sub-label) { max-width: var(--measure); }
-  .r-case-section > :global(.fm), .r-case-section > :global(.sc) { max-width: var(--measure-head); }
-  .r-case-section { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
-  .r-case-label {
-    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3);
-    margin: 0 0 0.75rem;
+  /* TYPE SYSTEM for this draft. One family (Inter), no all-caps anywhere:
+     hierarchy comes from size, weight and ink, not from a stack of tiny
+     tracked label styles. Every element on the page maps to one role.
+
+       Kicker    0.875rem / 600 / ink, number in ink-3 tabular figures,
+                 sits on a hairline rule that opens each section
+       H1        display, 650, tight
+       Lede      display, 450, ink
+       H2        display, 650
+       H3        up to 1.75rem / 650, short ink rule above, optional
+                 "Decision n" line in ink / 600
+       Body      1.125rem / 1.7 / --fp-body (ink-2 mixed toward ink)
+       Run-in    inherits size, 600, ink (strong)
+       Caption   0.875rem / 1.6 / ink-3, upright, directly under media
+       Scope     caption size, once in the hero, no border
+       Flag      0.8125rem / 500 / ink-2 with a status dot:
+                 filled = shipped, hollow ring = concept, never a pill
+
+     Contrast floor is ink-3 (4.8:1 light, 4.8:1 dark on bg). Nothing here is
+     lighter than that.
+
+     Specificity note: Astro's scoped styles add an attribute selector to
+     every element, so a generic `.r-case-section p` used to beat every
+     single-class rule on a <p> (captions, flags, labels all rendered as
+     17px body text). Body styling now applies only to unclassed paragraphs;
+     each classed role carries its own complete style. */
+
+  /* PAGE FRAME. container-pg's content box is 64rem wide at desktop; the
+     global 54rem media measure left the right ~10rem of it empty beside
+     every section (the nav's Resume link sat past the media edge). On this
+     page the media / hairline measure runs the full content box instead, so
+     kickers, figures, the metric and the confidentiality box end exactly
+     where the nav ends. Body text stays at the 42rem reading measure,
+     left-aligned with the nav brand. Set on both page-level boxes, since
+     the confidentiality notice is a sibling of the article, not a
+     descendant.
+     Body ink: a touch darker than ink-2, mixed from existing tokens so it
+     follows dark mode automatically (never redefine ink-2 in terms of
+     itself: that is an invalid custom-property cycle). */
+  .fp-hero, .fp-case, :global(.fp-case + .r-conf) {
+    --measure-head: 64rem;
+    --fp-body: color-mix(in srgb, var(--color-ink) 55%, var(--color-ink-2));
   }
-  .r-case-section h2 {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -0.02em;
-    color: var(--color-ink); margin: 0 0 1.25rem;
+
+  /* Hero -> first section and last section -> confidentiality box use the
+     same gap as section -> section. */
+  .r-case { padding-block: 0 clamp(4.5rem, 9vw, 7rem); }
+  :global(.fp-case + .r-conf) { padding-top: 0; }
+  .r-case-section { margin-bottom: clamp(4.5rem, 9vw, 7rem); }
+  .r-case-section:last-child { margin-bottom: 0; }
+  .r-case-section > :is(p:not([class]), h2, h3, blockquote, ul, ol),
+  .fp-lead-main > :is(p:not([class]), h2, h3, blockquote, ul, ol) { max-width: var(--measure); }
+  .r-case-section > :global(.shot-ph) { max-width: var(--measure-head); }
+  /* Shared components carry their own margins; matched here at higher
+     specificity so they sit on the same 2rem step as every other block. */
+  .fp-case .r-case-section > :global(.shot-ph) { margin-block: 2rem; }
+
+  /* VERTICAL RHYTHM. One set of steps, used everywhere on the page:
+       text -> text            1.25rem  (paragraph margin)
+       heading -> text         1.75rem  (kicker, h2)
+       text <-> media / block  2rem     (every figure, grid, film, quote,
+                                         compare, metric, scale, note)
+       media -> its caption    1rem
+       -> h3                   3.5rem
+       section -> section      clamp(4.5rem, 9vw, 7rem), hero included
+     Vertical margins collapse between siblings, so a paragraph (1.25rem)
+     followed by a block (2rem) always lands on 2rem. The last child drops
+     its bottom margin so the gap between sections is exactly one value. */
+  .r-case-section > :is(
+    .r-schema-grid, .r-schema-shot, .fp-arch-carousel, .fp-config-grid, .fp-shots-row,
+    .fp-compare, .fp-metric, .fp-autonomy, .fp-role-dl, .r-concept-film, .r-pullquote, .fp-model
+  ) { margin-block: 2rem; }
+  .r-case-section > :has(+ .fp-caption) { margin-bottom: 1rem; }
+  .r-case-section > :last-child { margin-bottom: 0; }
+  /* Below the 1100px grid breakpoint .fp-lead is a plain block (see the
+     .fp-lead rules further down), so when it is a section's only child
+     (the Closing section) the paragraph's own 1.25rem bottom margin is the
+     true trailing edge. The desktop reset below only zeroes it inside the
+     grid; without this it collapses past the section, adding 1.25rem on
+     top of the section gap wherever a lead block ends a section. */
+  .r-case-section > .fp-lead:last-child .fp-lead-main > :last-child { margin-bottom: 0; }
+
+  .r-case-section p:not([class]) {
+    font-size: 1.125rem; line-height: 1.7; color: var(--fp-body); margin: 0 0 1.25rem;
   }
-  .r-case-section p {
-    font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem;
-  }
+  .r-case-section strong { color: var(--color-ink); font-weight: 600; }
   .r-case-section em { color: var(--color-ink); font-style: italic; }
 
-  .r-decisions { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+  /* Kicker: number + name on a hairline that runs the media width. A short
+     ink segment over the number column is the one accent on the rule. */
+  .fp-kicker {
+    position: relative;
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; row-gap: 0.5rem;
+    max-width: var(--measure-head); margin: 0 0 1.75rem; padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem; line-height: 1.4;
+  }
+  .fp-kicker::before {
+    content: ""; position: absolute; top: -1px; left: 0;
+    width: 1.75rem; height: 1px; background: var(--color-ink);
+  }
+  .fp-kicker-n {
+    min-width: 1.75rem; color: var(--color-ink-3); font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .fp-kicker-t { color: var(--color-ink); font-weight: 600; letter-spacing: -0.005em; }
+  .fp-kicker .fp-flag { margin-left: auto; }
 
-  .r-pullquote {
-    max-width: var(--measure); margin: 1.75rem 0 1.75rem; padding: 0 0 0 1.25rem;
-    border-left: 2px solid var(--color-ink); font-family: var(--font-display);
-    font-weight: 600; font-style: italic; letter-spacing: -0.01em;
-    font-size: clamp(1.125rem, 2.1vw, 1.4375rem); line-height: 1.45; color: var(--color-ink);
+  /* TWO-COLUMN GRID. The page used to be one 42rem text column inside a
+     64rem frame, so every text run had ~22rem of empty paper beside it
+     (wide media already used the full 64rem). Each section's opening text
+     run is now wrapped in .fp-lead: from 1100px it is a grid of
+     [text 42rem] [gap] [rail 1fr], with the section's kicker and short
+     marginalia (only strings already on the page, re-set as notes) in the
+     rail. Wide media, the compare, metric, model and autonomy blocks stay
+     direct children of the section and keep the full 64rem, so nothing
+     that earlier passes enlarged gets smaller. Below 1100px .fp-lead is a
+     plain block: the kicker stacks above the h2 exactly as before and the
+     duplicated notes are hidden.
+     Grid items don't collapse margins, so at desktop the last child of each
+     column drops its bottom margin and .fp-lead carries the paragraph step
+     itself (1.25rem, which still collapses with the next block's 2rem).
+     The section hairline moves from the kicker onto .fp-lead so it keeps
+     running the full media width. */
+  .fp-note { display: none; }
+  @media (min-width: 1100px) {
+    .fp-lead {
+      position: relative;
+      display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+      column-gap: clamp(3rem, 5vw, 4.5rem); align-items: start;
+      max-width: var(--measure-head); margin: 0 0 1.25rem;
+      padding-top: 1.25rem; border-top: 1px solid var(--color-border);
+    }
+    .fp-lead::before {
+      content: ""; position: absolute; top: -1px; left: 0;
+      width: 1.75rem; height: 1px; background: var(--color-ink);
+    }
+    .r-case-section > .fp-lead:last-child { margin-bottom: 0; }
+    .fp-lead-main { grid-column: 1; grid-row: 1; min-width: 0; }
+    .fp-lead-main > :last-child { margin-bottom: 0; }
+    .fp-rail {
+      grid-column: 2; grid-row: 1; min-width: 0;
+      position: sticky; top: 6rem; align-self: start;
+      padding-left: 1.25rem; border-left: 1px solid var(--color-border);
+    }
+    /* Kicker inside the rail: no own hairline (the lead has it), number set
+       large enough to anchor the column, title and flag stacked under it. */
+    .fp-rail .fp-kicker {
+      display: block; max-width: none; margin: 0; padding-top: 0; border-top: 0;
+    }
+    .fp-rail .fp-kicker::before { content: none; }
+    .fp-rail .fp-kicker-n {
+      display: block; margin-bottom: 0.5rem;
+      font-family: var(--font-display); font-size: 2.25rem; font-weight: 600;
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .fp-rail .fp-kicker-t { display: block; font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; }
+    .fp-rail .fp-kicker .fp-flag { display: flex; margin: 0.75rem 0 0; }
+    .fp-note { display: block; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
+    .fp-rail > .fp-note:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+    /* A mid-section text run with its own rail (09's "Where to start the
+       dial"): the h3's 4rem lead-in moves onto the wrapper so the rail top
+       lines up with the h3, and there is no section hairline. */
+    .fp-lead--sub { margin-top: 4rem; padding-top: 0; border-top: 0; }
+    .fp-lead--sub::before { content: none; }
+    .fp-lead--sub .fp-h3 { margin-top: 0; }
+    .fp-lead--sub .fp-rail { padding-top: 1.125rem; }
+  }
+  .fp-note-k {
+    font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-ink);
+    margin: 0 0 0.625rem;
+  }
+  .fp-note-p {
+    font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-3); margin: 0.875rem 0 0;
+  }
+  .fp-note-k + .fp-note-p, .fp-note > .fp-note-p:first-child { margin-top: 0; }
+  .fp-note-q {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.022em;
+    color: var(--color-ink); margin: 0; text-wrap: balance;
+  }
+  .fp-note-list { list-style: none; margin: 0; padding: 0; }
+  .fp-note-list li {
+    position: relative; padding: 0.3125rem 0 0.3125rem 1rem;
+    font-size: 0.875rem; line-height: 1.45; color: var(--color-ink-2);
+  }
+  .fp-note-list li::before {
+    content: ""; position: absolute; left: 0; top: 1.0em;
+    width: 0.5rem; height: 1px; background: var(--color-ink-3);
+  }
+  .fp-note-list--n { counter-reset: fpn; }
+  .fp-note-list--n li { counter-increment: fpn; padding-left: 1.5rem; }
+  .fp-note-list--n li::before {
+    content: counter(fpn); width: auto; height: auto; background: none; top: 0.3125rem;
+    font-size: 0.8125rem; font-weight: 500; color: var(--color-ink-3); font-variant-numeric: tabular-nums;
+  }
+  .fp-note-dl { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .fp-note-dl dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-ink); margin: 0 0 0.125rem; }
+  .fp-note-dl dd { font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+  /* 06: a working index of the four Decisions, linked to their headings. */
+  .fp-note-index { list-style: none; margin: 0; padding: 0; }
+  .fp-note-index a {
+    display: grid; grid-template-columns: 1.5rem 1fr; padding: 0.4375rem 0;
+    font-size: 0.875rem; line-height: 1.4; color: var(--color-ink-2); text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    transition: color var(--dur-micro) var(--ease-enter);
+  }
+  .fp-note-index li:first-child a { padding-top: 0; }
+  .fp-note-index a span { color: var(--color-ink-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .fp-note-index a:hover { color: var(--color-ink); }
+  .fp-note-index a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 2px; }
+  .fp-h3[id] { scroll-margin-top: 6rem; }
+
+  .r-case-section h2 {
+    font-family: var(--font-display); font-weight: 650;
+    font-size: clamp(1.875rem, 3.9vw, 2.75rem); letter-spacing: -0.032em; line-height: 1.08;
+    color: var(--color-ink); margin: 0 0 1.75rem; text-wrap: balance;
   }
 
-  .r-schema-grid {
-    display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+  /* H3: the spine of the Decisions run. A short ink rule (the kicker's
+     accent, at a smaller scale) opens each one, the "Decision n" label is
+     full ink, and the heading sits clearly above body size. */
+  .fp-h3 {
+    position: relative;
+    font-family: var(--font-display); font-weight: 650;
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem); letter-spacing: -0.024em; line-height: 1.22;
+    color: var(--color-ink); margin: 4rem 0 1rem; padding-top: 1.125rem; text-wrap: balance;
+    max-width: var(--measure);
+  }
+  .fp-h3::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 1.75rem; height: 2px; background: var(--color-ink);
+  }
+  .fp-h3-n {
+    display: block; margin-bottom: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1.4;
+    color: var(--color-ink); font-variant-numeric: tabular-nums;
+  }
+
+  /* Flag: one status marker, used for every "shipped / not shipped" line. */
+  .fp-flag {
+    display: inline-flex; align-items: baseline; gap: 0.5rem;
+    font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    color: var(--color-ink-2); margin: 0;
+  }
+  .fp-flag::before {
+    content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+    transform: translateY(-0.05em); box-sizing: border-box;
+  }
+  .fp-flag--shipped::before { background: var(--color-ink); }
+  .fp-flag--concept::before { border: 1.5px solid var(--color-ink-3); }
+
+  /* Caption (under media). Scope and credit caveats are no longer a stack
+     of bordered asides: team framing lives once in the hero (.fp-scope),
+     confidentiality once at the foot, and the rest reads as prose. */
+  .fp-caption {
+    font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-3);
     max-width: var(--measure); margin: 0 0 1.25rem;
   }
-  @media (min-width: 720px) {
-    .r-schema-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: none; }
+  .fp-caption a { color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; transition: color var(--dur-micro) var(--ease-enter); }
+  .fp-caption a:hover { color: var(--color-ink); }
+
+  /* Pull-quote: display type, no rule, so the page's central idea never
+     reads like one of the scope / caption asides. */
+  .r-pullquote {
+    max-width: 50rem; padding: 0; border: 0;
+    font-family: var(--font-display);
+    font-weight: 600; font-style: normal; letter-spacing: -0.03em;
+    font-size: clamp(1.625rem, 3.4vw, 2.375rem); line-height: 1.18; color: var(--color-ink);
+    text-wrap: balance;
   }
+  .fp-case .r-case-section > .r-pullquote { margin-block: 3rem; max-width: 50rem; }
+  /* Thesis moment: with the grid in place, the quote is the one text block
+     that breaks out of the 42rem column and spans the full 64rem frame
+     (text column + rail), at a larger display size. */
+  @media (min-width: 1100px) {
+    .fp-case .r-case-section > .r-pullquote {
+      max-width: var(--measure-head); margin-block: clamp(3.5rem, 6vw, 5rem) 0;
+      font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -0.035em;
+    }
+  }
+
+  .r-schema-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: var(--measure); margin: 2rem 0; }
+  @media (min-width: 720px) { .r-schema-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: var(--measure-head); gap: 2.5rem; } }
   .r-schema-text { max-width: 30rem; }
-  .r-schema-shot {
-    margin: 0; border: 1px solid var(--color-border); border-radius: 0.875rem;
-    overflow: hidden; background: var(--color-surface);
-  }
+  .r-schema-shot { margin: 2rem 0; border: 1px solid var(--color-border); border-radius: 0.75rem; overflow: hidden; background: var(--color-surface-2); }
   .r-schema-shot img { display: block; width: 100%; height: auto; }
-
-  .r-before-after {
-    display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0 0 1.75rem;
-    background: var(--color-border); border: 1px solid var(--color-border);
-    border-radius: 0.875rem; overflow: hidden; max-width: var(--measure);
-  }
-  @media (min-width: 560px) {
-    .r-before-after { grid-template-columns: 1fr 1fr; }
-  }
-  .r-before-after > div { background: var(--color-bg); padding: 1.1rem 1.25rem; }
-  .r-ba-k {
-    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3);
-    margin: 0 0 0.5rem !important;
-  }
-  .r-ba-v { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink); margin: 0 !important; }
-
-  .r-schema-list { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  .r-schema-grid .r-schema-shot { margin: 0; }
+  /* Decision 1 listing: crop to the header and first few rows; the rest of
+     the table repeated the same row shape. Top-anchored, full width. */
+  .fp-shot-crop { aspect-ratio: 2049 / 688; }
+  .fp-shot-crop img { height: 100%; object-fit: cover; object-position: top; }
+  /* Keeps the second half of a headline together so balance can't strand a
+     single word on the first line; desktop only, where it always fits. */
+  @media (min-width: 720px) { .fp-nb { white-space: nowrap; } }
+  .r-schema-list { margin: 0; padding: 0; list-style: none; }
   .r-schema-list li {
-    position: relative; padding-left: 1.1rem; margin-bottom: 0.6rem;
-    font-size: 1rem; line-height: 1.7; color: var(--color-ink-2);
+    position: relative; padding: 0 0 0 1.25rem; margin-bottom: 1rem;
+    font-size: 1.0625rem; line-height: 1.65; color: var(--fp-body);
   }
-  .r-schema-list li::before { content: "–"; position: absolute; left: 0; color: var(--color-ink-3); }
-  .r-schema-list strong { color: var(--color-ink); font-weight: 600; }
+  .r-schema-list li:last-child { margin-bottom: 0; }
+  .r-schema-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.82em;
+    width: 0.625rem; height: 1px; background: var(--color-ink-3);
+  }
+  .r-concept-film { max-width: var(--measure-head); margin-block: 2rem; }
+  .r-concept-film :global(.fp) { border-radius: 0.75rem; }
+  /* Paper mat around the dark concept film, so it sits on the page like the
+     other figures (surface card + hairline) instead of a bare glossy slab. */
+  .fp-case .r-case-section > .r-concept-film {
+    padding: clamp(0.625rem, 1.6vw, 1.125rem);
+    background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: 1rem;
+  }
+  .fp-case .r-concept-film :global(.fp) { border-radius: 0.5rem; }
 
-  .r-evo-chain-label { font-size: 0.8125rem; color: var(--color-ink-3); margin: 0 0 0.75rem; }
+  /* Hero. No max-width override on .fp-hero itself: container-pg already
+     centers a 72rem box with margin-inline:auto, so capping width here
+     would re-center a narrower box and shift its left edge. Width is capped
+     per child instead. */
+  .fp-hero { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(4.5rem, 9vw, 7rem); }
+  .fp-eyebrow {
+    font-size: 0.875rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.005em;
+    color: var(--color-ink); margin: 0 0 1.5rem;
+  }
+  .fp-title {
+    font-family: var(--font-display); font-weight: 650; letter-spacing: -0.042em;
+    font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 0.98; color: var(--color-ink);
+    margin: 0 0 1.75rem; max-width: 17ch; text-wrap: balance;
+  }
+  .fp-lede {
+    font-family: var(--font-display); font-weight: 450;
+    font-size: clamp(1.1875rem, 2.1vw, 1.4375rem); line-height: 1.5; letter-spacing: -0.012em; color: var(--color-ink);
+    max-width: 40rem; margin: 0 0 2.5rem; text-wrap: pretty;
+  }
+  .fp-hero :global(.shot-ph) { max-width: var(--measure-head); }
+  .fp-meta {
+    display: grid; grid-template-columns: 1fr; gap: 1.25rem 2rem;
+    max-width: var(--measure-head); margin: 2.5rem 0 0; padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+  /* Columns weighted by content length (Role is one short line, Contribution
+     the longest list) so the three cells wrap to similar heights. */
+  @media (min-width: 720px) { .fp-meta { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.75fr) minmax(0, 1.45fr); } }
+  .fp-meta dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-ink); margin: 0 0 0.375rem; }
+  .fp-meta dd { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+  .fp-status {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
+    max-width: var(--measure-head); margin: 1.75rem 0 0;
+  }
+  .fp-status strong { color: var(--color-ink); font-weight: 600; }
 
-  .r-concept-label {
-    font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--color-ink-3); margin: 2.5rem 0 1rem !important;
+  /* Scope and attribution: the one team / credit caveat on the page. */
+  .fp-scope {
+    max-width: var(--measure); margin: 1.25rem 0 0;
+    font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-3);
   }
-  .r-concept-film { max-width: var(--measure-head); }
-  .r-concept-film :global(.fp) { border-radius: 1.25rem; }
-  .r-concept-note { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 1rem !important; }
+  .fp-scope strong { color: var(--color-ink); font-weight: 600; }
 
-  .r-evo-list {
-    margin: 0 0 1.5rem; padding: 0; list-style: none;
-    counter-reset: evo; display: flex; flex-direction: column; gap: 0.75rem;
-  }
-  .r-evo-list li {
-    counter-increment: evo; position: relative; padding-left: 2rem;
-    font-size: 1rem; line-height: 1.7; color: var(--color-ink-2);
-  }
-  .r-evo-list li::before {
-    content: counter(evo); position: absolute; left: 0; top: 0.1rem;
-    width: 1.375rem; height: 1.375rem; border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
-    color: var(--color-ink-3); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .r-evo-list strong { color: var(--color-ink); font-weight: 600; }
+  /* Confidentiality box (shared component): match the media column so its
+     right edge lines up with every figure above it. */
+  :global(.fp-case + .r-conf .r-conf-box) { max-width: var(--measure-head); }
+  /* No red warning glyph here: it was the only red on the page and made a
+     routine scope note read as an alert. Same ink / border palette as the
+     rest of the page. */
+  :global(.fp-case + .r-conf .r-conf-head svg) { display: none; }
 
+  /* Shots */
+  .fp-shots-row { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: var(--measure-head); margin: 2rem 0; }
+  @media (min-width: 640px) { .fp-shots-row { grid-template-columns: 1fr 1fr; } }
+  .fp-shots-row .r-schema-shot { margin: 0; }
 
-  .r-sub-label {
-    font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--color-ink-3); margin: 2.5rem 0 1rem !important;
+  /* Config screens: static figure grid. */
+  .fp-config-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+    max-width: var(--measure-head); margin: 2rem 0;
   }
-  .r-video { margin: 0; }
-  .r-video-frame {
-    overflow: hidden; border: 1px solid var(--color-border);
-    border-radius: var(--gal-r, 1.25rem); background: var(--color-surface);
+  @media (min-width: 640px) { .fp-config-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; } }
+
+  /* Architecture diagrams: a three-way tab switcher instead of a stacked
+     grid, so the three roles don't cost three screens of scroll. */
+  .fp-arch-carousel { max-width: var(--measure-head); margin: 2rem 0; }
+  .fp-arch-tabs { display: flex; gap: 1.75rem; border-bottom: 1px solid var(--color-border); margin-bottom: 1.25rem; }
+  .fp-arch-tab {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    padding: 0 0 0.75rem; margin-bottom: -1px;
+    font-family: inherit; font-size: 0.9375rem; font-weight: 600;
+    color: var(--color-ink-3); border-bottom: 2px solid transparent;
+    transition: color var(--dur-fast, 0.15s) var(--ease-out, ease);
   }
-  .r-video video {
-    display: block; width: calc(100% + 10px); max-width: none; margin-left: -3px; height: auto; aspect-ratio: 1920 / 1188;
+  .fp-arch-tab:hover { color: var(--color-ink-2); }
+  .fp-arch-tab[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+  .fp-arch-tab:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .fp-arch-panels { position: relative; }
+  .fp-arch-fig, .fp-config-fig { margin: 0; display: flex; flex-direction: column; }
+  /* Real product screenshots, all 2049 x 1152 (16:9). The box takes the
+     image's own ratio, so nothing is cropped off any edge. */
+  .fp-config-fig img {
+    display: block; width: 100%; height: auto; aspect-ratio: 2049 / 1152;
+    border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface-2);
+    margin: 0 0 0.875rem;
   }
-  .r-video figcaption {
-    margin-top: 0.9rem; max-width: var(--measure);
-    font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-2);
+  /* Three wide IA diagrams (roughly 2:1, 2:1 and 3.3:1). Side by side, or
+     stacked, they cost multiple screens of scroll for one idea, so they sit
+     behind a three-way tab switcher (.fp-arch-tabs) instead, one role
+     visible at a time, each at full media width and natural ratio, each
+     linking to the full-size file. The sketches are white-ground PNGs: in
+     light mode multiply drops the white into the card surface; in dark
+     mode they are inverted (hue kept) and screened, so no white slab sits
+     on a dark card. */
+  .fp-arch-fig {
+    border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface-2);
+    overflow: hidden;
   }
-  .r-video figcaption strong { color: var(--color-ink); font-weight: 600; }
+  /* Diagrams and config screens link to their full-size file. */
+  .fp-zoom-link { display: block; cursor: zoom-in; border-radius: 0.75rem; }
+  .fp-zoom-link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  /* Each source PNG is a 5253px-wide canvas with the diagram in only part
+     of it (manager and employee use about half the width), so at card width
+     the strokes went sub-pixel and the manager card read as an empty grey
+     slab. The crop box takes the ratio of the diagram's own bounding box
+     (--x/--y/--cw/--ch, in source pixels, measured with a small margin) and
+     the image is scaled and offset inside it, so the drawing fills the card.
+     The width/height attributes plus the box's own aspect-ratio reserve the
+     space before load, and the images are no longer lazy: a lazy, unsized
+     image here collapsed to 0px and painted late. decoding="sync" is a hedge
+     against a possible late paint of these ~13-megapixel sources (not
+     confirmed; it costs a main-thread decode). TODO: replace with cropped
+     ~2000px derivatives to cut decode cost; the full-size files stay as
+     the zoom targets. */
+  .fp-arch-crop:focus-visible { outline-offset: -3px; }
+  .fp-arch-crop {
+    position: relative; overflow: hidden; border-radius: 0;
+    aspect-ratio: var(--cw) / var(--ch);
+    width: 100%; max-width: var(--max, none); margin-inline: auto;
+  }
+  .fp-arch-crop img {
+    position: absolute; display: block; max-width: none; height: auto;
+    width: calc(5253 / var(--cw) * 100%);
+    left: calc(var(--x) / var(--cw) * -100%);
+    top: calc(var(--y) / var(--ch) * -100%);
+    mix-blend-mode: multiply;
+  }
+  :global(.dark) .fp-arch-fig img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  .fp-arch-fig figcaption {
+    padding: 0.875rem clamp(0.875rem, 2vw, 1.25rem) 1rem; border-top: 1px solid var(--color-border);
+  }
+  .fp-arch-fig figcaption, .fp-config-fig figcaption {
+    font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2);
+  }
+
+  /* Problem: one flowing paragraph, the two voices picked out as run-ins. */
+  .fp-problem-run {
+    max-width: var(--measure); font-size: 1.125rem; line-height: 1.7;
+    color: var(--fp-body); margin: 0 0 1.25rem;
+  }
+
+  /* Scope: a single before/after transition. */
+  /* Section 03's turn: the one place the page changes scale mid-section.
+     Display type, extra air above and below, the "after" side clearly the
+     heavier of the two. */
+  .fp-case .r-case-section > .fp-compare { margin-block: clamp(3rem, 6vw, 4.5rem); }
+  .fp-compare {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem;
+    max-width: var(--measure-head); margin: 2rem 0; padding-block: clamp(2rem, 4vw, 3rem);
+    border-block: 1px solid var(--color-border);
+  }
+  @media (min-width: 720px) { .fp-compare { flex-direction: row; align-items: center; gap: clamp(2rem, 4vw, 3.5rem); } }
+  .fp-compare-from {
+    font-family: var(--font-display); font-weight: 450;
+    font-size: clamp(1.125rem, 1.7vw, 1.3125rem); line-height: 1.45; letter-spacing: -0.012em;
+    color: var(--color-ink-3); margin: 0; flex: 1; text-wrap: pretty;
+  }
+  .fp-compare-to {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem); line-height: 1.25; letter-spacing: -0.024em;
+    color: var(--color-ink); margin: 0; flex: 1.35; text-wrap: pretty;
+  }
+  .fp-compare-arrow { color: var(--color-ink); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1; flex-shrink: 0; transform: rotate(90deg); }
+  @media (min-width: 720px) { .fp-compare-arrow { transform: none; } }
+
+  /* Metric: poster scale, the strongest result on the page. */
+  .fp-metric { max-width: var(--measure-head); margin: 2rem 0; }
+  .fp-metric-nums {
+    display: flex; align-items: baseline; gap: clamp(1rem, 2.5vw, 1.75rem); margin-bottom: 1rem;
+    font-family: var(--font-display); font-weight: 650; letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums; line-height: 0.9;
+  }
+  .fp-metric-from { font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--color-ink-3); }
+  .fp-metric-arrow { color: var(--color-ink-3); font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 400; letter-spacing: 0; }
+  .fp-metric-to { font-size: clamp(4.5rem, 13vw, 9rem); color: var(--color-ink); }
+  .fp-metric-label { text-wrap: balance; font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink); font-weight: 500; margin: 0; max-width: none; }
+
+  /* Role: a definition list on hairlines. */
+  .fp-role-dl { max-width: var(--measure-head); margin: 2rem 0; display: flex; flex-direction: column; }
+  .fp-role-row { display: grid; grid-template-columns: 1fr; gap: 0.35rem; padding-block: 1.125rem; border-top: 1px solid var(--color-border); }
+  .fp-role-row:last-child { border-bottom: 1px solid var(--color-border); }
+  @media (min-width: 720px) { .fp-role-row { grid-template-columns: 10rem 1fr; gap: 1.5rem; align-items: baseline; } }
+  .fp-role-row dt { font-size: 1rem; font-weight: 600; color: var(--color-ink); margin: 0; }
+  .fp-role-row dd { font-size: 1rem; line-height: 1.6; color: var(--fp-body); margin: 0; }
+
+  /* Autonomy: a horizontal scale whose stops sit on the same grid as the
+     three columns, so each dot is exactly over the column it names. Drawn
+     at diagram scale (large stops, a 3px track, display-size labels) since
+     the dial is the core idea of the section. --d is the stop diameter,
+     --t the track thickness. */
+  .fp-autonomy {
+    --d: 1.5rem; --t: 3px;
+    max-width: var(--measure-head); margin: 2rem 0;
+  }
+  .fp-case .r-case-section > .fp-autonomy { margin-block: clamp(2.5rem, 5vw, 3.5rem); }
+  .fp-autonomy-pts { position: relative; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  .fp-autonomy-pt { position: relative; padding-left: calc(var(--d) + 1rem); }
+  .fp-autonomy-pt::before {
+    content: ""; position: absolute; left: 0; top: 0.125rem;
+    width: var(--d); height: var(--d); border-radius: 50%; box-sizing: border-box;
+    background: var(--color-bg); border: 2px solid var(--color-ink-3);
+  }
+  .fp-autonomy-pt--on::before { background: var(--color-ink); border-color: var(--color-ink); box-shadow: 0 0 0 5px var(--color-bg), 0 0 0 6px var(--color-ink); }
+  @media (min-width: 720px) {
+    .fp-autonomy-pts { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding-top: calc(var(--d) + 1.75rem); }
+    .fp-autonomy-pts::before, .fp-autonomy-pts::after {
+      content: ""; position: absolute; left: 0; height: var(--t);
+      top: calc(var(--d) / 2 - var(--t) / 2); border-radius: var(--t);
+    }
+    .fp-autonomy-pts::before { right: 0; background: var(--color-border); }
+    .fp-autonomy-pts::after { width: calc((100% - 5rem) / 3 + 2.5rem); background: var(--color-ink); }
+    .fp-autonomy-pt { padding-left: 0; }
+    .fp-autonomy-pt::before { top: calc(-1 * (var(--d) + 1.75rem)); z-index: 1; }
+  }
+  .fp-autonomy-k {
+    font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 650;
+    letter-spacing: -0.022em; line-height: 1.25; color: var(--color-ink); margin: 0 0 0.625rem;
+  }
+  .fp-autonomy-v { font-size: 1.0625rem; line-height: 1.6; color: var(--fp-body); margin: 0; }
+
+  /* Playbooks conceptual model: a static four-step sequence (no loop). The
+     first stop shows several marks converging, since a moment comes from
+     multiple signals, not one. Column on mobile, row from 720px. */
+  /* Drawn at diagram scale: --d is the node diameter, --s a signal dot,
+     --t the connecting track. */
+  .fp-model {
+    --d: 1.5rem; --s: 0.75rem; --t: 2px;
+    max-width: var(--measure-head); margin: 2rem 0;
+  }
+  .fp-case .r-case-section > .fp-model { margin-block: clamp(2.5rem, 5vw, 3.5rem) 1.25rem; }
+  .fp-model-steps {
+    position: relative; list-style: none; margin: 0; padding: 0 0 0 calc(var(--d) + 1.25rem);
+    display: grid; grid-template-columns: 1fr; gap: 2.25rem;
+  }
+  .fp-model-steps::before {
+    content: ""; position: absolute; left: calc(var(--d) / 2 - var(--t) / 2); top: 0.75rem; bottom: 0.75rem;
+    width: var(--t); background: var(--color-ink);
+  }
+  .fp-model-step { position: relative; min-width: 0; }
+  .fp-model-mark {
+    position: absolute; left: calc(-1 * (var(--d) + 1.25rem)); top: 0.125rem;
+    width: var(--d); display: flex; justify-content: center; gap: 4px; z-index: 1;
+  }
+  .fp-model-mark span {
+    flex-shrink: 0; width: var(--d); height: var(--d); border-radius: 50%; box-sizing: border-box;
+    background: var(--color-bg); border: 2px solid var(--color-ink);
+  }
+  .fp-model-step--signals .fp-model-mark { flex-direction: column; align-items: center; gap: 4px; top: -0.375rem; padding-block: 2px; background: var(--color-bg); }
+  .fp-model-step--signals .fp-model-mark span { width: var(--s); height: var(--s); border-width: 1.5px; }
+  .fp-model-step--end .fp-model-mark span { background: var(--color-ink); }
+  /* Mobile: end the vertical track at the last node instead of running on
+     past it beside the final label. */
+  .fp-model-step--end::after {
+    content: ""; position: absolute; z-index: 0;
+    left: calc(-1 * (var(--d) + 1.25rem) + var(--d) / 2 - 3px); width: 6px;
+    top: calc(0.125rem + var(--d)); bottom: -1rem; background: var(--color-bg);
+  }
+  @media (min-width: 720px) { .fp-model-step--end::after { content: none; } }
+  .fp-model-k {
+    font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 650;
+    letter-spacing: -0.022em; line-height: 1.25; color: var(--color-ink); margin: 0 0 0.5rem;
+  }
+  .fp-model-v { font-size: 1rem; line-height: 1.55; color: var(--fp-body); margin: 0; max-width: 16rem; }
+  @media (min-width: 720px) {
+    .fp-model-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: calc(var(--d) + 1.5rem) 0 0; }
+    .fp-model-steps::before { left: calc(var(--d) / 2); right: 0; top: calc(var(--d) / 2 - var(--t) / 2); bottom: auto; width: auto; height: var(--t); }
+    .fp-model-mark { left: 0; top: calc(-1 * (var(--d) + 1.5rem)); width: auto; justify-content: flex-start; }
+    .fp-model-step--signals .fp-model-mark { flex-direction: row; align-items: center; height: var(--d); padding: 0 4px 0 0; top: calc(-1 * (var(--d) + 1.5rem)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-caption a, .fp-note-index a { transition: none; }
+  }
 </style>
+
+<script>
+  function initArchCarousel() {
+    document.querySelectorAll<HTMLElement>("[data-arch-carousel]").forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(".fp-arch-tab"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+
+      function activate(tab: HTMLButtonElement, focus: boolean) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", String(selected));
+          t.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.panel !== tab.dataset.tab;
+        });
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => activate(tab, false));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+          activate(tabs[next], true);
+        });
+      });
+    });
+  }
+  initArchCarousel();
+  document.addEventListener("astro:page-load", initArchCarousel);
+</script>
