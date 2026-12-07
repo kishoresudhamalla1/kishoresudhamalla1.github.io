@@ -6,14 +6,21 @@
  */
 interface Props {
   src?: string;
+  /** Silent ambient loop instead of a still image. Takes `src` as its poster. */
+  video?: string;
   alt: string;
-  label: string;
+  /** Shown only in the empty placeholder state; ignored once `src` or `video` is set. */
+  label?: string;
   ratio?: string; // CSS aspect-ratio value, e.g. "16 / 9"
 }
-const { src, alt, label, ratio = "16 / 9" } = Astro.props;
+const { src, video, alt, label, ratio = "16 / 9" } = Astro.props;
 ---
 
-{src ? (
+{video ? (
+  <figure class="shot-ph shot-ph--filled" style={`aspect-ratio:${ratio}`} data-shot-video>
+    <video src={video} poster={src} muted loop playsinline preload="metadata" aria-label={alt}></video>
+  </figure>
+) : src ? (
   <figure class="shot-ph shot-ph--filled" style={`aspect-ratio:${ratio}`}>
     <img {src} {alt} loading="lazy" />
   </figure>
@@ -41,5 +48,31 @@ const { src, alt, label, ratio = "16 / 9" } = Astro.props;
   .shot-ph--filled {
     padding: 0; border: 1px solid var(--color-border); overflow: hidden; background: var(--color-surface);
   }
-  .shot-ph--filled img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot-ph--filled img, .shot-ph--filled video { display: block; width: 100%; height: 100%; object-fit: cover; }
 </style>
+
+<script>
+  import { prefersReducedMotion, watchVisibility } from "../lib/motion";
+
+  function initShotVideos() {
+    document.querySelectorAll<HTMLElement>("[data-shot-video]").forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const video = root.querySelector("video");
+      if (!video) return;
+
+      if (prefersReducedMotion()) {
+        // no poster image for this one yet; play a frame in then freeze on it
+        video.play().then(() => video.pause()).catch(() => {});
+        return;
+      }
+
+      watchVisibility(root, (visible) => {
+        if (visible) video.play().catch(() => {});
+        else video.pause();
+      });
+    });
+  }
+  initShotVideos();
+  document.addEventListener("astro:page-load", initShotVideos);
+</script>
