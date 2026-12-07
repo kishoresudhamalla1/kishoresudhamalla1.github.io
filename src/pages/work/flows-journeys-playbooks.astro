@@ -19,18 +19,25 @@ import FlowsMorph from "../../components/FlowsMorph.astro";
 import ScreenGallery from "../../components/ScreenGallery.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 const J = "/images/work/journeys";
 const FL = "/images/work/flows";
 ---
 
-<Base title="Flows → Journeys → Playbooks | Kishore Sudhamalla" description="A product evolution story: Flows shipped, Journeys shipped and in use by clients, and Signals & Playbooks, the AI-native layer, still in build.">
+<Base title="From Flows to Journeys to AI Playbooks | Kishore Sudhamalla" description="One product in three stages: Flows shipped, Journeys shipped and in use by clients, and Signals & Playbooks, the AI layer, still in build.">
+  <LiveDraftSwitch
+    active="live"
+    liveHref="/work/flows-journeys-playbooks"
+    draftHref="/work/flows-journeys-playbooks-new"
+    draftLabel="New"
+  />
   <CaseHero
     eyebrow="Case study 02 · Darwinbox"
-    title="From Flows to Journeys to Playbooks."
-    lede="Rethinking employee experiences for an AI-native HCM platform. A product evolution story rather than a single redesign. Journeys is released and in use by clients. AI Playbooks is still in build and its scope may continue to change."
+    title="From Flows to Journeys to AI Playbooks"
+    lede="One product in three stages. Flows handled single HR requests. Journeys connected them into one guided experience for employees, and is released and in use by clients. AI Playbooks is designed to recommend a Playbook for an admin to review; it is still in build, and its scope may change."
     meta={[
       { k: "Role", v: "Senior Manager, UX Design" },
-      { k: "Scope", v: "Product strategy through craft, stakeholder communication, leadership buy-in" },
+      { k: "Scope", v: "Product strategy, interaction design, stakeholder communication, leadership buy-in" },
       { k: "Status", v: "Journeys shipped · Playbooks in build" },
       { k: "Platform", v: "Darwinbox HCM" },
     ]}
@@ -50,13 +57,13 @@ const FL = "/images/work/flows";
       <SectionLabel icon="context">Context</SectionLabel>
       <h2>Flows already existed. The real gap was the experience around them.</h2>
       <p>
-        Darwinbox had Flows, which handled standard tasks like approvals, notifications and data updates. They worked fine individually, but they were completely isolated. An employee going through an offboarding or a transfer hit a series of disconnected steps, with nothing connecting them into a single clear experience.
+        Darwinbox had Flows, which handled standard tasks like approvals, notifications and data updates. Each one worked fine on its own, but nothing connected them. An employee going through offboarding or a transfer hit a series of separate steps, with no single view of the whole process.
       </p>
       <p>
-        There was also a hidden operational cost. Setting up a flow usually meant having an implementation or Customer Success rep sit with the admin, and every flow was built entirely from scratch. That made flow creation a major bottleneck.
+        There was a hidden cost too. Setting up a flow usually meant an implementation or Customer Success rep sitting with the admin, and every flow was built from scratch. That made creating flows a major bottleneck.
       </p>
       <p>
-        On top of that, a guided experience has to serve two very different people at once. Admins need deep flexibility to handle complex company rules, but employees should never see that complexity, they just need a clear next step. Adding AI only raises the stakes: the system has to know when it is confident enough to suggest something, while the admin keeps final control to review and override.
+        A guided experience also has to serve two very different people. Admins need deep flexibility to handle complex company rules. Employees should never see that complexity; they just need a clear next step. AI raises the stakes: the system has to know when it is confident enough to suggest something, while the admin keeps the final say.
       </p>
     </section>
 
@@ -68,25 +75,25 @@ const FL = "/images/work/flows";
         First, we solved how to make guided experiences useful across different workflows. That became Journeys: a guided path for employees, configured by admins on top of existing Flows.
       </p>
       <p>
-        Once Journeys launched, we noticed a new problem: admins still had to build every Journey from scratch, even though the system already had the employee data and patterns to suggest one. The question shifted.
+        Once Journeys launched, a new problem showed up: admins still built every Journey by hand, even though the system already had the employee data and patterns to suggest one. The question shifted.
       </p>
       <blockquote class="r-pullquote">From "how do we help an admin build a better Journey?" to "why should they have to build it manually at all?"</blockquote>
-      <p>That second question is what Playbooks solves.</p>
+      <p>Playbooks is designed to answer that second question.</p>
     </section>
 
     <!-- Creation framework -->
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="craft">Framework</SectionLabel>
-      <h2>Replacing blank pages with a smart creation schema.</h2>
+      <h2>Three ways to start a Journey, instead of a blank page.</h2>
 
       <div class="r-schema-grid">
         <div class="r-schema-text">
           <p class="r-schema-intro">
-            Before this, clicking "Create Journey" meant building everything manually, field by field. We fixed that by splitting the initial blank page into three choices:
+            Before this, clicking "Create Journey" meant building everything by hand, field by field. We replaced the blank page with three choices:
           </p>
           <ul class="r-schema-list">
-            <li><strong>Predefined templates:</strong> battle-tested Darwinbox defaults admins can use right away.</li>
-            <li><strong>Prompt-driven creation:</strong> describing what you need in plain English and letting the system spin up a starting structure.</li>
+            <li><strong>Predefined templates:</strong> ready-made Darwinbox defaults admins can use right away.</li>
+            <li><strong>Prompt-driven creation:</strong> describe what you need in plain English, and the system creates a starting structure.</li>
             <li><strong>From scratch:</strong> the old manual builder, kept as a fallback instead of the default.</li>
           </ul>
         </div>
@@ -108,16 +115,16 @@ const FL = "/images/work/flows";
       <div class="r-decisions">
         <DecisionBlock
           number="1"
-          title="AI governance and the human-in-the-loop boundary"
-          problem="Once the system could recognize a signal (a role change, a transfer, a new hire) and suggest a Playbook, we had to decide how much control to give the AI."
+          title="How much the AI can do without the admin"
+          problem="Once the system could spot a signal (a role change, a transfer, a new hire) and suggest a Playbook, we had to decide how much control to give the AI."
           options={[
             "AI assembles and activates the Playbook directly and the admin reviews after the fact.",
             "AI recommends and proposes steps. The admin reviews, edits and approves before anything is assigned.",
           ]}
-          decision="AI proposes. The admin remains responsible for reviewing, editing and approving before anything ships to an employee."
-          why="An HCM Playbook touches real employee experiences and compliance-sensitive steps. The admin needs to stay the accountable party. AI should remove the blank-page problem of starting from scratch, not remove the admin's judgment from a decision that affects real people."
-          tradeoffs="Slower time to activation than a fully automated path. The interface also has to carry the extra weight of a clear review, edit and approve step rather than a single accept button."
-          result="This human-in-the-loop model is the current design direction for Playbooks."
+          decision="AI proposes. The admin reviews, edits and approves before anything reaches an employee."
+          why="A Playbook affects real employees and includes compliance-sensitive steps, so the admin has to stay accountable. AI should remove the work of starting from scratch, not the admin's judgement on a decision that affects real people."
+          tradeoffs="Slower to activate than a fully automated path. The interface also needs a clear review, edit and approve step, not a single accept button."
+          result="Human approval before anything is assigned is the current design direction for Playbooks."
         />
       </div>
     </section>
@@ -127,7 +134,7 @@ const FL = "/images/work/flows";
       <SectionLabel icon="craft">Craft</SectionLabel>
       <h2>The work, in the order it was built.</h2>
       <p>
-        For admins, Journeys is a configuration surface: choosing which steps, guidance and resources make up a process. For employees, it's one guided view of what to do and why, not a disconnected task list.
+        For admins, Journeys is where they choose the steps, guidance and resources that make up a process. For employees, it's one guided view of what to do and why, not a scattered task list.
       </p>
 <p class="r-sub-label">Flows: where it started</p>
       <figure class="r-video">
@@ -206,12 +213,12 @@ const FL = "/images/work/flows";
       <SectionLabel icon="systems">System</SectionLabel>
       <h2>What comes next: the same model, made proactive.</h2>
       <p>
-        Seen end to end, this is not three separate projects. It is one architecture getting progressively more proactive:
+        Seen end to end, this is not three separate projects. It is one product model that takes on more of the work at each stage:
       </p>
       <ol class="r-evo-list">
-        <li><strong>Flows:</strong> handled isolated transactional steps.</li>
-        <li><strong>Journeys:</strong> connected those steps into a guided experience with a generative creation path.</li>
-        <li><strong>Signals &amp; Playbooks:</strong> extends that same generative path from prompted creation to proactive system signals. This is the AI-native layer, still in build.</li>
+        <li><strong>Flows:</strong> handled single steps, one request at a time.</li>
+        <li><strong>Journeys:</strong> connected those steps into a guided experience, with the option to create one from a prompt.</li>
+        <li><strong>Signals &amp; Playbooks:</strong> instead of waiting for a prompt, the system is designed to notice a signal, like a transfer or a new hire, and suggest a Playbook. This is the AI layer, still in build.</li>
       </ol>
       <FlowsMorph />
 
@@ -234,10 +241,10 @@ const FL = "/images/work/flows";
       <SectionLabel icon="context">Collaboration</SectionLabel>
       <h2>How this got built.</h2>
       <p>
-        Led as Senior Manager, UX Design, across Flows, Journeys and Playbooks. The core team was small: one junior designer and me on design, one PM, one person from the Center of Excellence, and three developers. I set the direction with product leadership, worked with the CoE partner on rollout, and partnered with the developers on the Flows engine and the AI recommendation layer.
+        Led as Senior Manager, UX Design, across Flows, Journeys and Playbooks. The core team was small: a junior designer and me on design, one PM, one person from the Center of Excellence (CoE), and three developers. I set the direction with product leadership, worked with the CoE partner on rollout, and worked with the developers on the Flows engine and the AI recommendation layer.
       </p>
       <p>
-        To be specific about where the line sits: the Journeys creation framework and the Playbooks human-in-the-loop decision are mine, originated and designed by me. Day-to-day execution on individual Journeys screens was split with the junior designer, with me reviewing and directing. Journeys is shipped and validated with clients through the roadshows below. Signals &amp; Playbooks is still a concept I'm driving, not yet built or validated with clients.
+        To be specific about what was mine: I came up with and designed the Journeys creation framework and the Playbooks decision to keep the admin's approval before anything runs. Day-to-day work on individual Journeys screens was split with the junior designer, with me reviewing and directing. Journeys is shipped and was validated with clients through the roadshows below. Signals &amp; Playbooks is still in build: not released, and not yet validated with clients.
       </p>
     </section>
 
@@ -249,19 +256,19 @@ const FL = "/images/work/flows";
       <div class="r-before-after">
         <div>
           <p class="r-ba-k">Before</p>
-          <p class="r-ba-v">A disconnected task list. Admins rebuilding the same setup from scratch for every flow.</p>
+          <p class="r-ba-v">A scattered task list. Admins rebuilding the same setup from scratch for every flow.</p>
         </div>
         <div>
           <p class="r-ba-k">After</p>
-          <p class="r-ba-v">An engaging, guided Journey. A usable draft in minutes, not a support call.</p>
+          <p class="r-ba-v">One guided Journey. Admins start from a usable draft on their own, without a support call.</p>
         </div>
       </div>
 
       <p>
-        Journeys shipped and is actively used by clients: engaging workflows instead of a flat task list, with real adoption and less implementation overhead.
+        Journeys shipped and is in use by clients: guided workflows instead of a flat task list, and less setup work for implementation teams.
       </p>
       <p>
-        Shipping it wasn't the finish line. Once it was live, many clients didn't actually know how to use it, the same gap we saw with Time Management. We ran client roadshows there too: walking through what Journeys could do and turning the feature on with them, in the room. That's what made it stick instead of sitting unused.
+        Shipping it wasn't the finish line. Once it was live, many clients didn't know how to use it, the same gap we saw with Time Management. So we ran client roadshows here too, walking through what Journeys could do and turning it on with them in the room. That's what made it stick instead of sitting unused.
       </p>
     </section>
 
@@ -270,7 +277,7 @@ const FL = "/images/work/flows";
       <SectionLabel icon="judgment">Reflection</SectionLabel>
       <h2>What this work was really about.</h2>
       <p>
-        The best part of this project was not drawing screens for Journeys. It was shifting the mindset from <em>"how do we help admins build things faster"</em> to <em>"why do they need to build them at all,"</em> and staying involved after launch to make sure the work actually drove results, not just shipped.
+        The best part of this project wasn't drawing screens for Journeys. It was moving the question from <em>"how do we help admins build things faster?"</em> to <em>"why do they need to build them at all?"</em>, and staying involved after launch so the work got used, not just shipped.
       </p>
     </section>
   </article>
