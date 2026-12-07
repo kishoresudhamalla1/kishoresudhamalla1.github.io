@@ -6,6 +6,7 @@ import LiveDemo from "../../components/LiveDemo.astro";
 import CaseHero from "../../components/CaseHero.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 const IMG = "/images/work/design-ops";
 // BASE_URL is "/" at root but "/repo" (no trailing slash) when ASTRO_BASE is set,
@@ -14,8 +15,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 ---
 
 <Base
-  title="Turning live Jira boards into clear delivery decisions. Kishore Sudhamalla"
-  description="A deterministic rule engine on a live Jira board, shipped and used weekly, with an AI layer on top that explains why a commitment moved, cites the records it read, writes back only after approval, and measures whether the fix held."
+  title="Turning live Jira boards into clear delivery decisions | Kishore Sudhamalla"
+  description="Fixed rules on a live Jira board, shipped and used weekly, with an AI prototype on top that explains why a commitment moved, cites what it read, puts every write behind a person's approval, and checks whether the fix held."
 >
 
 <style>
@@ -390,18 +391,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     padding-top: 1.5rem; margin-top: -1px;
   }
 
-  /* ── visible placeholder for a fact that isn't known yet ── */
-  .content-needed {
-    display: flex; align-items: flex-start; gap: 0.65rem;
-    border: 1px dashed var(--color-border); border-radius: 0.75rem;
-    padding: 1rem 1.25rem; max-width: 42rem;
-    font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-3);
-    background: var(--color-surface);
-  }
-  .content-needed b {
-    color: var(--color-ink-2); font-weight: 700;
-  }
 </style>
+
+  <LiveDraftSwitch active="live" liveHref="/work/design-ops" draftHref="/work/design-ops-draft" />
 
   <!-- Back -->
   <div class="container-pg pt-8">
@@ -413,9 +405,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 
   <!-- ══ HERO ══ -->
   <CaseHero
-    eyebrow="Design ops · Systems · AI-native UX"
+    eyebrow="Design ops · Internal tool · AI prototype"
     title="Turning live Jira boards into clear delivery decisions."
-    lede="I designed and built a system that reads a live Jira board. The Jira sync and rule engine are shipped, live at handover with 3 design managers and a VP; that part is done. On the same live data, I added what I actually wanted to design: an AI that explains why a commitment moved, cites exactly what it read, and proposes one action. That part is a working prototype, the model call is stubbed. Nothing writes back until a person approves the exact change, and the system checks afterward whether the fix actually worked."
+    lede="My manager asked for a better way to track design delivery, so I designed and built a tool on our live Jira board. The Jira sync and the fixed rules that flag delivery risks are shipped, in use with 3 design managers and a VP at handover. On the same data, I prototyped an AI layer that explains why a commitment moved, shows what it read, and suggests one action. A person approves every change, and the system checks afterward whether the fix held."
     meta={[
       { k: "Role", v: "Designer and builder, end to end. Requested by my manager." },
       { k: "Users", v: "3 design managers and a VP, at handover" },
@@ -431,10 +423,10 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         note: "Cited: two date changes, 27 days of slip, and the ticket's own note.",
       },
       {
-        eyebrow: "Verified",
-        value: "27d",
-        label: "The intervention did not hold",
-        note: "The loop measures its own advice, and reports when it failed.",
+        eyebrow: "Verified (prototype)",
+        value: "+12d",
+        label: "Slipped further after the decision",
+        note: "15 days of slip at decision, 27 now. The loop reports when its own advice failed.",
       },
     ]}
   />
@@ -445,8 +437,16 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <div class="tldr">
         <p class="tldr-k">In short</p>
         <p class="tldr-b">
-          The weekly delivery review used to start by rebuilding the picture by hand from
-          a Jira export. It now starts from the decisions.
+          Jira tracked tickets, not whether the design team was on pace. Managers rebuilt
+          that picture by hand before every weekly review.
+        </p>
+        <p class="tldr-b">
+          I built a tool on the live Jira board. Fixed rules flag delivery risks from the
+          ticket history; AI explains why, and shows what it read.
+        </p>
+        <p class="tldr-b">
+          Shipped: the Jira sync and the rules, live from Sep 2026. Prototype: the AI
+          layer, with the model call stubbed.
         </p>
       </div>
     </div>
@@ -461,10 +461,10 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <h2 class="cs-h2 mb-6">Jira reports tickets.<br>It doesn't report a team.</h2>
           <p class="text-[var(--color-ink-2)] leading-relaxed mb-5">
             Running design delivery meant rebuilding the same picture by hand every week.
-            Jira's dashboards don't speak design ops: no hi-fi commitments, no pods, no
-            T-shirt sizing. Tracking delivery by hand took the design managers 30 to 45
-            minutes every week, and about half a day at each quarter's end, with
-            surprises showing up late.
+            Jira's dashboards don't know about design work: no hi-fi commitments, no pods,
+            no T-shirt sizes. Tracking delivery by hand took the design managers 30 to 45
+            minutes every week, and about half a day at each quarter's end, and surprises
+            still showed up late.
           </p>
           <p class="text-[var(--color-ink-2)] leading-relaxed">
             Designers felt ambushed by dates nobody had revisited, and review time went
@@ -493,11 +493,11 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <!-- ══ WATCH ══ -->
   <section class="sec-y" data-reveal>
     <div class="container-pg">
-      <p class="cs-label mb-3">Shipped</p>
+      <p class="cs-label mb-3">Demo</p>
       <h2 class="cs-h2 mb-4 max-w-2xl">See it first.</h2>
       <p class="cs-lede max-w-2xl mb-8">
-        A two minute tour of every feature, from Jira setup to the decision log. Then the
-        real tool, running on sample data.
+        A two-minute tour of every feature, from Jira setup to the decision log, covering
+        both the shipped tool and the AI prototype. Then the real tool, running on sample data.
       </p>
 
       <div class="demo mb-4" data-reveal>
@@ -506,8 +506,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <p class="cs-label mb-12">Tour with sound. Press play.</p>
 
       <p class="cs-lede max-w-2xl mb-6">
-        Now use it yourself. Switch the quarter, open a ticket that has slipped, regroup
-        the board by designer, ask it a question.
+        Now use it yourself. Switch the quarter, filter the board by pod or designer, open
+        a ticket that has slipped, ask it a question.
       </p>
 
       <LiveDemo
@@ -527,17 +527,17 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <h2 class="cs-h2 mb-4 max-w-2xl">Written before the prototype existed.</h2>
       <p class="cs-lede max-w-2xl mb-8">
         I wrote a PRD before building anything, so the decisions weren't only in my head.
-        It recorded three calls: rules decide first, AI only explains, and the fix ships
-        with a way to measure whether it actually held.
+        It set out what the rules own, what the AI is allowed to do, and how we would know
+        whether a fix worked.
       </p>
 
       <details class="rd mb-4">
         <summary>Read the PRD I wrote before building (about 2 min)</summary>
         <div class="rd-body">
       <p class="cs-lede max-w-2xl mb-12">
-        My manager asked for a solution because the team was tracking delivery by hand.
-        I wrote the PRD before building so the decisions, the measurement and the
-        rollback were agreed in writing, not only in my head.
+        My manager asked for a fix because the team was tracking delivery by hand.
+        Writing the PRD first meant the decisions, the measurement and the rollback plan
+        were agreed in writing.
       </p>
 
       <ol class="prd">
@@ -547,10 +547,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             <span class="prd-badge prd-badge--new">New</span>
           </div>
           <p class="prd-b">
-            We built two versions: a rule-only risk engine, and a second layer that explains
-            what the rules flagged instead of flagging anything itself. Shipping the second,
-            because a wrong model output should be able to change the wording of a risk and
-            never its existence.
+            I built two versions: a rules-only risk engine, and a second layer that explains
+            what the rules flagged without flagging anything itself. The second is the
+            direction, because it keeps the rules as the only thing that can raise a risk.
           </p>
         </li>
 
@@ -561,15 +560,15 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
           <p class="prd-b"><b>Core problem:</b> Jira reports tickets, not whether a team is on pace.</p>
           <p class="prd-b">
-            <b>Data:</b> the weekly review was a rebuilt-by-hand export, every time. Three real
-            moments exposed the gap: <em>"Jira says 74, this shows 84"</em> (a pagination bug
-            double-counting tickets), an offhand comment about one overdue ticket that led to a
-            "today" constant frozen since the build (every date calc quietly said on track,
-            forever), and "status says at risk, detail shows nothing" surfacing from three views
-            that each derived risk differently.
+            <b>Data:</b> the weekly review ran on an export rebuilt by hand every time. Three
+            moments showed the gap: <em>"Jira says 74, this shows 84"</em> (a pagination bug
+            counting tickets twice); a passing comment about one overdue ticket, which uncovered
+            a "today" date frozen since the build, so every date calculation said on track,
+            forever; and "status says at risk, detail shows nothing", caused by three views that
+            each worked out risk differently.
           </p>
           <p class="prd-b"><b>Hypothesis:</b> if delivery status came from one system instead of a rebuilt export, slips would surface when they happened, not in the review where it's already too late to act.</p>
-          <p class="prd-b"><b>Strategy fit:</b> extends the system the team already lives in (Jira) rather than replacing it, which is the lowest-friction way to get an unsponsored internal tool actually adopted.</p>
+          <p class="prd-b"><b>Strategy fit:</b> builds on the tool the team already uses (Jira) instead of replacing it, the easiest way to get an unsponsored internal tool adopted.</p>
         </li>
 
         <li class="prd-item">
@@ -599,10 +598,11 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             dismiss), the baseline captured at decision time, and the verified outcome against it.
           </p>
           <p class="prd-b">
-            <b>Behaviour contract:</b> for "Dates Drifted," input is a changelog with three date
-            moves. Good output cites the PRD change and the concurrent-load note, at high
-            confidence. Bad output asserts a cause with nothing cited. Reject condition: any
-            output that writes to Jira without a human approving the exact record first.
+            <b>Behaviour contract:</b> for "Dates Drifted," input is a ticket whose committed
+            dates moved twice. Good output names one cause and cites both recorded reasons, the
+            slip and the ticket note, at high confidence. Bad output asserts a cause with nothing
+            cited. Reject condition: any output that writes to Jira without a person approving
+            the exact record first.
           </p>
         </li>
 
@@ -612,17 +612,17 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             <span class="prd-badge prd-badge--upgraded">Upgraded</span>
           </div>
           <p class="prd-b">
-            <b>Metric to graduate:</b> the signal a decision targeted moves favourably against the
-            baseline captured at decision time, "Held," not just the absence of complaints.
-            Guardrail: never return a verdict before enough time has passed to judge it. V1
-            declared "Held" the moment a decision was made, since nothing had moved yet; it now
-            says "too early to judge" and waits.
+            <b>Metric to graduate:</b> the signal a decision targeted moves the right way against
+            the baseline captured at decision time ("Held"), not just an absence of complaints.
+            Guardrail: no verdict before enough time has passed to judge it. V1 declared "Held"
+            the moment a decision was made, since nothing had moved yet; it now reads
+            "Monitoring" for 14 days unless a date moves first.
           </p>
           <p class="prd-b">
-            <b>Golden set:</b> all three decision types run against sample tickets with every
-            citation checked by hand before trusting the output shape. The model call itself is
-            currently stubbed, so this evaluates the interaction design, not a model's accuracy,
-            flagged as a known gap rather than hidden.
+            <b>Golden set:</b> all three decision types run against sample tickets, with every
+            citation checked by hand before trusting the output shape. The model call is stubbed
+            for now, so this tests the interaction design, not a model's accuracy. That gap is
+            flagged, not hidden.
           </p>
         </li>
 
@@ -631,14 +631,14 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             <p class="prd-t">Scope &amp; non-goals</p>
             <span class="prd-badge prd-badge--merged">Merged</span>
           </div>
-          <p class="prd-b"><b>In:</b> Jira sync, the rule engine, delivery and capacity views, root-cause explanation, the weekly paragraph, ask-the-board, and the decision log with approval-gated write-back.</p>
+          <p class="prd-b"><b>In:</b> Jira sync, the rule engine, delivery and capacity views, root-cause explanation, the weekly paragraph, ask-the-board, and the decision log with an approval step before any write (in the prototype the Jira write isn't wired yet).</p>
           <p class="prd-b"><b>Non-goals, cut on purpose because the data behind them doesn't exist yet:</b></p>
           <ul class="prd-list">
             <li><b>Design-system deviation</b>, needs component-adoption data from Figma, a second integration.</li>
             <li><b>Alignment risk</b>, needs initiatives linked to product priorities, a link that rarely exists without deliberate tagging.</li>
             <li><b>Strategic vs. reactive mix and design debt</b>, no agreed definition or consistent tagging exists; any number here would be invented.</li>
           </ul>
-          <p class="prd-b"><b>Side effect worth accepting:</b> state lives in memory, snapshotted to localStorage, single-machine by design, a real tradeoff for zero infrastructure cost on a tool nobody else is paid to maintain.</p>
+          <p class="prd-b"><b>Side effect worth accepting:</b> data lives in memory and is saved to the browser's local storage, on one machine by design. A real trade-off for zero infrastructure cost on a tool nobody else is paid to maintain.</p>
         </li>
 
         <li class="prd-item">
@@ -648,7 +648,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
           <p class="prd-b"><b>Exposure:</b> one working design org, Jira sync live, used weekly in the delivery review.</p>
           <p class="prd-b"><b>Ramp gate:</b> earns continued use by removing the manual rebuild, not by clearing a target number set in advance.</p>
-          <p class="prd-b"><b>Kill switch:</b> unnecessary by design. The ticket panel is read-only with one "Open in Jira" link, and nothing writes until a person approves the exact record, so there's no autonomous action to roll back.</p>
+          <p class="prd-b"><b>Kill switch:</b> unnecessary by design. The ticket panel is read-only with one "Open in Jira" link, and nothing writes until a person approves the exact record, so there is nothing acting on its own to roll back.</p>
         </li>
 
         <li class="prd-item">
@@ -658,19 +658,19 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
           <p class="prd-b"><b>Definition of done:</b> the Jira sync, rule engine and views ship and hold up under real use, confirmed by using it in a real weekly review rather than a demo of one.</p>
           <p class="prd-b">
-            <b>Change log:</b> v1, the rule engine, shipped and live at handover. v2, this AI
+            <b>Change log:</b> v1, the rule engine, shipped and live at handover. v2, the AI
             explanation, decision, approval and verification loop, is a working prototype on the
-            same live data with the model call stubbed. Not built yet: a real model call,
-            semantic field mapping, per-person cadence anomalies, probabilistic landing.
+            same live data with the model call stubbed. Not built yet: a real model call, the
+            Jira write behind the approval step, semantic field mapping, per-person cadence
+            anomalies, probabilistic landing.
           </p>
         </li>
       </ol>
 
       <div class="prd-callout mt-12">
         <b>The rule I held this to:</b> every claim above has to trace to something earlier on
-        this page, a quote, a bug, a screen, a cut feature. If I couldn't point to where a line
-        came from, it didn't go in. The gap people used to fill with "trust me" is the one this
-        page is written to close.
+        this page: a quote, a bug, a screen, a cut feature. If I couldn't point to where a line
+        came from, it didn't go in.
       </div>
         </div>
       </details>
@@ -684,10 +684,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <SectionLabel icon="systems">03. Why Jira's own dashboards were not enough</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">I checked before building. None of it says why.</h2>
       <p class="cs-lede max-w-2xl mb-12">
-        What exists mostly treats a design ticket like any ticket: no hi-fi commitments,
-        no pods, no T-shirt sizing. The rule engine I built instead is deterministic and
-        auditable, but a year of real reviews exposed its ceiling: it tells you <em>what</em>
-        happened and structurally cannot tell you <em>why</em>.
+        Most existing tools treat a design ticket like any other ticket. The rule engine I
+        built instead gives the same answer every time and is easy to audit, but real weekly
+        reviews showed its limit: it can tell you <em>what</em> happened, never <em>why</em>.
       </p>
 
       <div class="land-head">
@@ -711,7 +710,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
            "Scoped to the file. Silent on whether the workflow producing the files is working."],
           ["AI DesignOps agents",
            "Answering tooling and process questions from documented knowledge.",
-           "Knowledge retrieval, not operational inference. Answers “how do I” and not “what is going wrong”."],
+           "Looks up documented answers rather than working out what is happening. Answers “how do I”, not “what is going wrong”."],
         ].map(([n, a, b]) => (
           <div class="land-row">
             <p class="land-n"><Fragment set:html={n} /></p>
@@ -721,12 +720,12 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         ))}
       </div>
 
-      <p class="cs-label mt-16 mb-3">Three flags, and what they actually tell you</p>
+      <p class="cs-label mt-16 mb-3">Three of the eight flags, and what they tell you</p>
       <div class="rows mb-4">
         {[
-          ["Dates Drifted", "Committed date moved three times. The one flag with a full example right below."],
-          ["Overdue", "Due date passed and nothing closed it. A plain fact, no interpretation needed."],
-          ["Scope Changed", "The ticket's requirements moved after it was already estimated."],
+          ["Dates Drifted", "Committed dates have moved two or more times. There's a full example right below."],
+          ["Overdue", "A committed date has passed and the ticket isn't done. A plain fact, no interpretation needed."],
+          ["Scope Changed", "Scope was added after the work was already committed."],
         ].map(([t, d]) => (
           <div class="row">
             <p class="row-t">{t}</p>
@@ -750,18 +749,18 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <p class="split-k">What the rule says</p>
           <p class="split-t">“Dates Drifted”</p>
           <p class="split-b">
-            This ticket's committed date moved three times. That is a true statement
-            derived from the changelog. It is also where the information stops.
+            This ticket's committed date moved twice. That is true, and it comes straight
+            from the ticket history. It is also where the information stops.
           </p>
         </div>
         <div class="split-col split-col--alt">
           <p class="split-k">What I actually needed to know</p>
-          <p class="split-t">Why it moved three times</p>
+          <p class="split-t">Why it moved twice</p>
           <p class="split-b">
-            The PRD changed twice and the third move was a designer quietly absorbing
-            someone else's work. One is a product problem and one is a capacity problem.
-            They need different conversations. The answer was in the comment thread and
-            the changelog, which no threshold can read.
+            Both moves trace to one cause: the requirements weren't ready ("PRD not ready",
+            "PM delayed brief"). That is a product problem, not a capacity problem, and it
+            needs a different conversation. The reasons sat in the change history and the
+            ticket note, which no threshold can read.
           </p>
         </div>
       </div>
@@ -778,10 +777,16 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         </h2>
         <span class="layer-s layer-s--next">Prototype</span>
       </div>
-      <p class="cs-lede max-w-2xl mb-12">
-        AI never decides whether something is at risk. It reads what the rules have
-        already flagged and adds judgement and language on top. That ordering is the
-        whole architecture.
+      <p class="cs-lede max-w-2xl mb-6">
+        AI never decides whether something is at risk. It reads what the rules already
+        flagged and explains it. That order is the core of the design.
+      </p>
+      <p class="text-[var(--color-ink-2)] leading-relaxed max-w-2xl mb-12">
+        <span class="font-semibold text-[var(--color-ink)]">What the prototype proves:</span>
+        the model call is stubbed. A local stand-in based on keyword matching reads the same
+        fields a model would and produces output in the final shape. The citations, the
+        decision flow and the verification are real; the judgement is not. So this tests the
+        interaction design, not a model's accuracy.
       </p>
 
       <figure class="pipe" data-reveal>
@@ -792,8 +797,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           </div>
           <span class="pipe-arrow" aria-hidden="true"></span>
           <div class="pipe-node">
-            <p class="pipe-n-t">Deterministic rules</p>
-            <p class="pipe-n-s">Same input, same output, every run</p>
+            <p class="pipe-n-t">Fixed rules</p>
+            <p class="pipe-n-s">Deterministic: same input, same output</p>
           </div>
           <span class="pipe-arrow" aria-hidden="true"></span>
           <div class="pipe-node">
@@ -829,8 +834,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <p class="split-t">Anything requiring judgement or language</p>
           <p class="split-b">
             Why something slipped. What to say about it. What is unusual for a particular
-            person. Every output cites the ticket, comment or date change it read, because
-            an explanation you can't verify is worse than none.
+            person. Every output cites the ticket, note or date change it read, because an
+            explanation you can't check is worse than none.
           </p>
         </div>
       </div>
@@ -841,19 +846,19 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           {
             n: "01",
             t: "Root-cause explanation",
-            reads: "Description, comment thread, changelog, existing flags",
-            why: "The signal lives in unstructured prose. No threshold can read “waiting on legal since Tuesday”.",
+            reads: "Date changes and their recorded reasons, the ticket note, existing flags, the designer's open load",
+            why: "The signal lives in prose. No threshold can read “Waiting on legal approval”.",
           },
           {
             n: "02",
             t: "The weekly paragraph",
-            reads: "The same aggregates the executive summary already computes",
+            reads: "The same counts the executive summary cards use",
             why: "A templated sentence reads like mail-merge. The value is in knowing what to leave out.",
           },
           {
             n: "03",
             t: "Ask the board",
-            reads: "The in-memory ticket and designer state, through defined functions rather than free query access",
+            reads: "The in-memory ticket and designer state, through fixed filters rather than free query access",
             why: "The question space is open-ended and every real question can't be a pre-built filter.",
           },
         ].map(l => (
@@ -870,10 +875,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         ))}
       </div>
 
-      <p class="cs-label mb-3">UX &amp; IA trade-offs</p>
+      <p class="cs-label mb-3">Two interface decisions</p>
       <p class="cs-lede max-w-2xl mb-6">
-        Two decisions the interface had to get right for a weekly review to actually use this,
-        not just admire it.
+        What the interface had to get right for a weekly review to actually use it.
       </p>
       <div class="layers mb-4">
         {[
@@ -886,7 +890,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           {
             c: "#c17a4a",
             icon: `<path d="M12 3.4 19 6v5.6c0 4.3-2.9 7.3-7 8.6-4.1-1.3-7-4.3-7-8.6V6l7-2.6z"/><path d="m9 12 2.1 2.1L15.3 9.8"/>`,
-            t: "An approval bar, not an autonomous agent",
+            t: "An approval bar, not an agent acting alone",
             b: "The write path shows the exact record before anything happens and commits nothing without a click. Jira stays the single system of record; the tool proposes, it never decides.",
           },
         ].map(l => (
@@ -928,13 +932,10 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 
       <p class="text-sm text-[var(--color-ink-3)] mt-8 max-w-3xl">
         <span class="font-semibold text-[var(--color-ink-2)]">Not built yet:</span>
-        semantic field mapping, per-person cadence anomalies, probabilistic landing.
+        a real model call; writing approved changes to Jira; matching each org's Jira fields by
+        meaning (semantic field mapping); spotting unusual pace for one person (per-person
+        cadence anomalies); and forecasting when work will land (probabilistic landing).
       </p>
-
-      <div class="content-needed mt-4">
-        <span aria-hidden="true">⚠</span>
-        <span><b>Content needed.</b> No real model run yet. Needed: one real output, one wrong one, what changed.</span>
-      </div>
     </div>
   </section>
 
@@ -944,10 +945,10 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <SectionLabel icon="validated">05. Closing the loop</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">A recommendation nobody measures is just a confident opinion.</h2>
       <p class="cs-lede max-w-2xl mb-10">
-        The system could explain a slip and propose a move, then nothing. No record of
-        what was decided and no way to know whether it helped. So I built the rest:
-        decision, approved write-back, and verification against a baseline captured at
-        decision time.
+        The system could explain a slip and suggest a move, and then nothing happened.
+        There was no record of what was decided and no way to know whether it helped. So I
+        built the rest: a decision step, an approval step for any write, and a check against
+        a baseline captured at decision time.
       </p>
 
       <ScreenGallery
@@ -963,7 +964,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
             src: `${IMG}/loop-approve.webp`,
             name: "Approve the write",
             alt: "An approval step listing precisely what will be created: the ticket key and title, the owner, what it links to, and the body text, with approve and cancel buttons",
-            caption: "the only step that writes. It shows the exact record first: key, owner, link and body. Nothing happens on silence.",
+            caption: "the only step that writes. It shows the exact record first: what it creates, owner, link and body. Nothing happens on silence.",
           },
           {
             src: `${IMG}/loop-log.webp`,
@@ -979,34 +980,34 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <p class="card-k">Rule 01</p>
           <p class="card-t">Nothing writes without approval</p>
           <p class="card-b">
-            No hidden side effects and every write is undoable. It creates a new linked
-            record and never edits a ticket's own fields.
+            No hidden side effects, and Undo is offered the moment it writes. It creates a
+            new linked record and never edits a ticket's own fields.
           </p>
         </div>
         <div class="card">
           <p class="card-k">Rule 02</p>
           <p class="card-t">The baseline is captured, not remembered</p>
           <p class="card-b">
-            At decision time the system records the signal as of that date from the
-            changelog. Verification compares against that record and not against anyone's
-            memory.
+            At decision time the system records the ticket's date changes and days of slip
+            as of that date, rebuilt from the changelog. Verification compares against that
+            record, not anyone's memory.
           </p>
         </div>
         <div class="card">
           <p class="card-k">Rule 03</p>
           <p class="card-t">It must be able to say it was wrong</p>
           <p class="card-b">
-            A verdict is only worth something if the other verdict was possible. Failed
-            interventions are reported in the same voice as successful ones.
+            A verdict is only worth something if the other verdict was possible. "Slipped
+            further" is reported in the same voice as "Held".
           </p>
         </div>
       </div>
 
       <p class="quote max-w-3xl mt-12">
         Building this forced a fix I would have missed. The first version declared “Held”
-        the moment a decision was made because nothing had moved yet. A system that reports
-        its own success before any time has passed is worse than one that stays quiet. It
-        now says “too early to judge” and waits.
+        the moment a decision was made, because nothing had moved yet. A system that reports
+        its own success before any time has passed is worse than one that stays quiet. It now
+        reads “Monitoring” for 14 days, unless a date moves again first.
       </p>
     </div>
   </section>
@@ -1019,12 +1020,12 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <p class="cs-lede max-w-2xl mb-8">
         It is easy to draw a product with a design-health score on it. It is harder to say
         where that number comes from. I sorted every signal I wanted by whether the data
-        behind it actually exists. That cut the concept by half and made what survived
+        behind it actually exists. That cut the concept in half and made what was left
         defensible.
       </p>
 
       <p class="text-[var(--color-ink-2)] leading-relaxed max-w-2xl mb-10">
-        <span class="font-semibold text-[var(--color-ink)]">Derivable now and shipped:</span>
+        <span class="font-semibold text-[var(--color-ink)]">Shipped, because the data exists:</span>
         delivery risk, capacity load, workflow bottleneck, scope deviation and skipped
         validation. All of them come from the Jira changelog and recorded effort.
       </p>
@@ -1046,7 +1047,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 
       <p class="quote max-w-3xl mt-12">
         Cutting these four is the part of this work I would defend hardest. A system that
-        invents two of its numbers cannot be trusted on the other seven.
+        invents some of its numbers can't be trusted on the rest.
       </p>
     </div>
   </section>
@@ -1057,8 +1058,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <SectionLabel icon="craft">07. How it was built</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">Constraints chosen on purpose.</h2>
       <p class="cs-lede max-w-2xl mb-12">
-        No spec, no backend and no budget for tooling. Three decisions I'd defend rather
-        than apologise for.
+        No spec, no backend and no tooling budget. Three decisions I'd defend rather than
+        apologise for.
       </p>
 
       <div class="cards cards--3">
@@ -1075,19 +1076,19 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
           <p class="card-k">Decision 02</p>
           <p class="card-t">No database</p>
           <p class="card-b">
-            State lives in memory and is overwritten by each Jira sync. It is snapshotted
-            to localStorage so a reload never reverts to demo data. Single-machine is a
-            real tradeoff taken for zero infrastructure cost.
+            Data lives in memory and is replaced by each Jira sync. It is saved to the
+            browser's local storage, so a reload never falls back to demo data. Running on
+            one machine is a real trade-off, taken for zero infrastructure cost.
           </p>
         </div>
         <div class="card">
           <p class="card-k">Decision 03</p>
           <p class="card-t">The smallest possible backend</p>
           <p class="card-b">
-            Jira's API won't accept browser calls. An 83-line local proxy replays the
-            request server-side and the token never leaves the machine. A three-step
-            wizard fuzzy-matches each org's own field names so the tool is portable
-            rather than personal.
+            Jira's API won't accept calls from a browser. An 83-line local proxy sends the
+            request from the machine instead, and the token never leaves it. A three-step
+            setup matches each org's own Jira field names, even when they are named
+            differently, so the tool works for other teams, not just mine.
           </p>
         </div>
       </div>
@@ -1169,14 +1170,14 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         <h2 class="cs-h2 mb-8">What building it taught me.</h2>
         <div class="space-y-6 text-[var(--color-ink-2)] leading-relaxed">
           <p>
-            I've spent years on the design side of the triad, and for most of that time
-            the build happened after I was done. Here it didn't, which changed my sense
-            of where the cost sits. Most of the elapsed time wasn't visual design. It was
-            making sure two views couldn't disagree and a number meant what it appeared
-            to mean.
+            For most of my career, I've worked on the design side of product, design and
+            engineering, and the build happened after I was done. Here it didn't, and that
+            changed my sense of where the cost sits. Most of the time wasn't visual design.
+            It was making sure two views couldn't disagree, and that a number meant what it
+            appeared to mean.
           </p>
           <p>
-            I built it in Claude Code which is worth saying plainly. Prototyping at that
+            I built it in Claude Code, which is worth saying plainly. Prototyping at that
             speed is why this exists at all. The version of me who had to file a ticket and
             wait for engineering capacity would never have got past the spreadsheet. It was
             not a substitute for knowing which problem was worth solving or deciding what to

@@ -1,9 +1,9 @@
 ---
 /**
- * Flagship case study card for the top of "Selected work". Deliberately a
- * different shape from PaperCards' glass sheets below it: a flat, full-width
- * editorial card, so the flagship project reads as distinct rather than just
- * "card number zero" in the same accordion.
+ * Case study card for "Selected work". One shared architecture for every
+ * item in the row: a screenshot or interface preview on one side,
+ * structured metadata and a matching CTA on the other, so a shipped
+ * enterprise project and an R&D prototype carry equal visual weight.
  */
 import ShotPlaceholder from "./ShotPlaceholder.astro";
 
@@ -14,8 +14,14 @@ interface Props {
   href: string;
   prototypeHref?: string;
   shotSrc?: string;
+  shotAlt: string;
+  shotLabel: string;
+  shotRatio?: string;
 }
-const { title, description, tags, href, prototypeHref, shotSrc } = Astro.props;
+const {
+  title, description, tags, href, prototypeHref, shotSrc,
+  shotAlt, shotLabel, shotRatio = "10 / 7",
+} = Astro.props;
 ---
 
 <article class="fc">
@@ -24,10 +30,10 @@ const { title, description, tags, href, prototypeHref, shotSrc } = Astro.props;
     <p class="fc-desc">{description}</p>
     <ul class="fc-tags">{tags.map((t) => <li>{t}</li>)}</ul>
     <div class="fc-actions">
-      <a href={href} class="fc-btn">Read case study</a>
+      <a href={href} class="fc-btn">View case study</a>
       {prototypeHref && (
         <a href={prototypeHref} class="fc-btn fc-btn-ghost" target="_blank" rel="noopener noreferrer">
-          Try live prototype
+          Try prototype
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       )}
@@ -35,15 +41,11 @@ const { title, description, tags, href, prototypeHref, shotSrc } = Astro.props;
   </div>
 
   <a href={href} class="fc-visual" aria-hidden="true" tabindex="-1">
-    <div class="fc-chrome">
-      <span class="fc-dot"></span><span class="fc-dot"></span><span class="fc-dot"></span>
-      <span class="fc-chrome-url">kishoresudhamalla.com/demo/agent-control-plane</span>
-    </div>
     <ShotPlaceholder
       src={shotSrc}
-      ratio="2000 / 861"
-      alt="Agent Control Plane's Governance Queue showing three AI spend requests awaiting review"
-      label={"Screenshot, Agent Control Plane's Governance Queue\n/public/images/work/agent-control-plane/flagship-queue.webp"}
+      ratio={shotRatio}
+      alt={shotAlt}
+      label={shotLabel}
     />
   </a>
 </article>
@@ -84,17 +86,6 @@ const { title, description, tags, href, prototypeHref, shotSrc } = Astro.props;
      never gets cropped if the frame's width ever runs narrower than the
      screenshot's own ratio. */
   .fc-visual :global(.shot-ph--filled img) { object-position: left top; }
-  .fc-chrome {
-    display: flex; align-items: center; gap: 0.4rem;
-    padding: 0.6rem 0.8rem;
-    background: color-mix(in srgb, var(--color-ink) 5%, var(--color-surface));
-    border-bottom: 1px solid var(--color-border);
-  }
-  .fc-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-border); }
-  .fc-chrome-url {
-    margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.6875rem;
-    letter-spacing: 0.02em; color: var(--color-ink-3);
-  }
 
   .fc-title { margin: 0 0 0.75rem; }
   .fc-title a {

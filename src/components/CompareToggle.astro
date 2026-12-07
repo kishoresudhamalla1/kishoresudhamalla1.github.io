@@ -1,0 +1,136 @@
+---
+/**
+ * A two-state "this, not that" comparison: one stage, two labelled views,
+ * a segmented control to switch between them. Used in the case-study drafts
+ * where a before/after or rule/explanation contrast reads better as one
+ * frame the reader flips than as two static blocks side by side.
+ *
+ * Progressive: both views are always in the DOM. Until the script marks the
+ * component ready (and with JS off), the tabs stay hidden and both views
+ * render stacked, each with its own label, so nothing is lost for a reader
+ * who never interacts. Once ready, only the active view is shown and it
+ * fades in (opacity and transform only, skipped under
+ * prefers-reduced-motion). The views can differ in height; sharing one grid
+ * cell instead left a large empty gap under the shorter one on phones.
+ *
+ * Usage:
+ *   <CompareToggle id="x" label="Compare views" labels={["Before", "After"]}>
+ *     <div slot="a">...</div>
+ *     <div slot="b">...</div>
+ *   </CompareToggle>
+ */
+interface Props {
+  id: string;
+  /** Accessible name for the tab list. */
+  label: string;
+  labels: [string, string];
+  /** Which view shows first once the control is ready. */
+  initial?: 0 | 1;
+  caption?: string;
+}
+const { id, label, labels, initial = 0, caption } = Astro.props;
+---
+
+<div class="cmp" data-cmp data-initial={initial} id={id}>
+  <div class="cmp-tabs" role="tablist" aria-label={label}>
+    {labels.map((l, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="cmp-tab"
+        id={`${id}-tab-${i}`}
+        aria-controls={`${id}-panel-${i}`}
+        aria-selected={i === initial ? "true" : "false"}
+        tabindex={i === initial ? 0 : -1}
+        data-cmp-tab={i}
+      >{l}</button>
+    ))}
+  </div>
+  <div class="cmp-panels">
+    <div class="cmp-panel" role="tabpanel" id={`${id}-panel-0`} aria-labelledby={`${id}-tab-0`} data-cmp-panel="0">
+      <p class="cmp-panel-k">{labels[0]}</p>
+      <slot name="a" />
+    </div>
+    <div class="cmp-panel" role="tabpanel" id={`${id}-panel-1`} aria-labelledby={`${id}-tab-1`} data-cmp-panel="1">
+      <p class="cmp-panel-k">{labels[1]}</p>
+      <slot name="b" />
+    </div>
+  </div>
+  {caption && <p class="cmp-cap">{caption}</p>}
+</div>
+
+<style>
+  .cmp { max-width: none; }
+  .cmp-tabs {
+    display: none; gap: 0.15rem; padding: 0.2rem; margin: 0 0 1rem;
+    border-radius: 999px; border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-ink) 5%, var(--color-bg));
+    width: fit-content; max-width: 100%;
+  }
+  .cmp[data-ready] .cmp-tabs { display: inline-flex; flex-wrap: wrap; }
+  .cmp-tab {
+    font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1.2;
+    padding: 0.5rem 1rem; border-radius: 999px; border: 0; cursor: pointer;
+    background: transparent; color: var(--color-ink-3);
+    transition: color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
+  }
+  .cmp-tab:hover { color: var(--color-ink); }
+  .cmp-tab[aria-selected="true"] { background: var(--color-ink); color: var(--color-bg); }
+
+  /* No-JS / pre-ready: both views stacked, each labelled. */
+  .cmp-panels { display: flex; flex-direction: column; gap: 1.25rem; }
+  .cmp-panel-k {
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-ink-3); margin: 0 0 0.6rem;
+  }
+
+  /* Ready: only the active view renders, arriving with a short fade. */
+  .cmp[data-ready] .cmp-panel-k { display: none; }
+  .cmp[data-ready] .cmp-panel[data-active="false"] { display: none; }
+  .cmp[data-ready] .cmp-panel[data-active="true"] { animation: cmp-in var(--dur-fast) var(--ease-enter) both; }
+  @keyframes cmp-in {
+    from { opacity: 0; transform: translateY(var(--dist-small)); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Phones: two equal tabs across the full width, so long labels wrap
+     inside their own tab instead of breaking the pill onto two rows. */
+  @media (max-width: 639px) {
+    .cmp[data-ready] .cmp-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 0.8rem; }
+    .cmp-tab { border-radius: 0.6rem; text-align: center; }
+  }
+  .cmp-cap { font-size: 0.8125rem; line-height: 1.55; color: var(--color-ink-3); margin: 0.9rem 0 0; max-width: 42rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cmp[data-ready] .cmp-panel[data-active="true"] { animation: none; }
+  }
+</style>
+
+<script>
+  function initCompare() {
+    document.querySelectorAll<HTMLElement>("[data-cmp]").forEach((root) => {
+      if (root.dataset.ready !== undefined) return;
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cmp-tab]"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-cmp-panel]"));
+      const show = (i: number, focus = false) => {
+        tabs.forEach((t, j) => {
+          t.setAttribute("aria-selected", String(i === j));
+          t.tabIndex = i === j ? 0 : -1;
+        });
+        panels.forEach((p, j) => p.setAttribute("data-active", String(i === j)));
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => show(i));
+        t.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          show((i + 1) % tabs.length, true);
+        });
+      });
+      show(Number(root.dataset.initial || 0));
+      root.dataset.ready = "";
+    });
+  }
+  initCompare();
+  document.addEventListener("astro:page-load", initCompare);
+</script>
