@@ -86,7 +86,7 @@ export function BeforeAfterShowcase({ beforeSrc, afterSrc, pins }: Props) {
         style={{ clipPath: `inset(0 0 0 ${pct}%)` }}
       >
         {afterSrc ? (
-          <img src={afterSrc} alt="My final production Agent Control Plane UI" draggable={false} />
+          <img src={afterSrc} alt="Final prototype UI for the Agent Control Plane" draggable={false} />
         ) : (
           <WireframeFinal />
         )}
@@ -124,7 +124,7 @@ export function BeforeAfterShowcase({ beforeSrc, afterSrc, pins }: Props) {
           Before &middot; Claude draft 1 (raw output)
         </span>
         <span className="bas-badge bas-badge--after" style={{ opacity: Math.min(1, (100 - pct) / 18) }}>
-          After &middot; Principal design refinement
+          After &middot; Design refinement
         </span>
       </div>
 
