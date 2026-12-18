@@ -307,61 +307,9 @@ const THINK_ICONS = [
     line-height: 1.05; letter-spacing: -0.03em; color: var(--color-ink);
     margin: 0 0 1.5rem;
   }
-  @property --hue { syntax: "<number>"; inherits: true; initial-value: 1; }
-  .r-h1 {
-    --hue: 1;
-    --g1: #8ea7ff; --g2: #b9c6ff; --g3: #fdf3e3; --g4: #ffc97a; --g5: #ff9e74; --g6: #ff8aa0;
-    transition: --hue 800ms var(--ease-enter);
-    animation: hue-intro 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s 1;
-  }
-  :global(html:not(.dark)) .r-h1 { --g1: #2f46d8; --g2: #4a5fe8; --g3: #8a6520; --g4: #c07a12; --g5: #d1512c; --g6: #c43a62; }
-  @property --shine { syntax: "<percentage>"; inherits: true; initial-value: 200%; }
+  /* One flat accent color on "and AI experiences...", no animated sweep. */
   .r-h1-accent {
-    --shine: 200%;
-    color: transparent; -webkit-background-clip: text; background-clip: text;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone;
-    background-repeat: no-repeat;
-    background-size: 46% 100%, 100% 100%;
-    background-position: var(--shine) 0, 0 0;
-    background-image:
-      linear-gradient(100deg,
-        transparent 10%,
-        color-mix(in srgb, white 100%, transparent) 50%,
-        transparent 90%),
-      linear-gradient(90deg,
-        color-mix(in srgb, var(--g1) calc(var(--hue) * 100%), var(--color-ink-2)),
-        color-mix(in srgb, var(--g2) calc(var(--hue) * 100%), var(--color-ink-2)),
-        color-mix(in srgb, var(--g3) calc(var(--hue) * 100%), var(--color-ink-2)),
-        color-mix(in srgb, var(--g4) calc(var(--hue) * 100%), var(--color-ink-2)),
-        color-mix(in srgb, var(--g5) calc(var(--hue) * 100%), var(--color-ink-2)),
-        color-mix(in srgb, var(--g6) calc(var(--hue) * 100%), var(--color-ink-2)));
-    transition: filter var(--dur-normal) var(--ease-enter);
-    animation:
-      hue-intro 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s 1,
-      shine-sweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) 2.2s infinite;
-  }
-  @keyframes hue-intro { from { --hue: 0; } to { --hue: 1; } }
-  @keyframes shine-sweep {
-    0%, 70% { --shine: 200%; }
-    92% { --shine: -90%; }
-    100% { --shine: -90%; }
-  }
-  @media (hover: hover) { .r-h1:hover .r-h1-accent { filter: saturate(1.18) brightness(1.07); } }
-  @media (prefers-reduced-motion: reduce) {
-    .r-h1 { transition: none; }
-    .r-h1-accent { animation: none; }
-  }
-
-  /* Redesign review: swap the six-hue animated sweep for one flat accent
-   * color, matching the single-accent-word treatment on the reference
-   * sites this review is working from. Needs !important here since this
-   * scoped style's own .r-h1-accent rule otherwise outranks global.css's
-   * .v2 override (Astro's scope attribute raises its specificity). */
-  :global(.v2) .r-h1-accent {
-    animation: none !important;
-    background-image: none !important;
-    -webkit-text-fill-color: unset !important;
-    color: var(--color-accent) !important;
+    color: var(--color-accent);
   }
   .r-lede {
     font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.6;

@@ -17,12 +17,8 @@ export default defineConfig({
     "/work/time-management-draft": "/work/time-management",
     "/work/beyond-the-task": "/work/flows-journeys-playbooks",
     "/work/workflows-journeys": "/work/flows-journeys-playbooks",
-    "/redesign": "/",
-    "/redesign/about": "/about",
     // The timeline layout was reviewed at /about-new before replacing /about.
     "/about-new": "/about",
-    "/redesign/ai-lab": "/ai-lab",
-    "/redesign/thinking": "/thinking",
   },
   integrations: [react()],
   vite: {

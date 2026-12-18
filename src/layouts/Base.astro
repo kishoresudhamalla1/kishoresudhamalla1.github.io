@@ -101,25 +101,6 @@ const {
         window.__theme = { resolve: resolve, apply: apply, set: set };
         document.documentElement.classList.toggle("dark", resolve() === "dark");
 
-        // Redesign under review (design-audit.md): a second type/colour pass
-        // scoped entirely behind the `v2` class, so v1 is unaffected unless
-        // this is on. ?v=2 / ?v=1 in the URL sets and persists it; otherwise
-        // it's read back from localStorage so the choice survives navigation.
-        function resolveV2() {
-          var params = new URLSearchParams(location.search);
-          var q = params.get("v");
-          if (q === "2" || q === "1") {
-            try { localStorage.setItem("design-v2", q); } catch (e) {}
-            return q === "2";
-          }
-          try { return localStorage.getItem("design-v2") === "2"; } catch (e) { return false; }
-        }
-        window.__designV2 = resolveV2;
-        document.documentElement.classList.toggle("v2", resolveV2());
-        document.addEventListener("astro:after-swap", function () {
-          document.documentElement.classList.toggle("v2", resolveV2());
-        });
-
         // `js` gates the hidden initial state of [data-reveal] (see global.css),
         // so a blocked or failed script can never leave the page invisible. A
         // view-transition swap replaces <html>'s attributes, so it is re-added,
@@ -157,59 +138,8 @@ const {
     </main>
     <Footer />
     <CountUp />
-    <div class="v2-switch" id="v2-switch">
-      <button type="button" data-v2-set="1">Current</button>
-      <button type="button" data-v2-set="2">Redesign</button>
-    </div>
   </body>
 </html>
-
-<style>
-  /* Review-only control for the redesign pass (design-audit.md). Not part of
-     the shipped site; remove this block once v2 is finalised or dropped. */
-  .v2-switch {
-    position: fixed; bottom: 1rem; right: 1rem; z-index: 999;
-    display: flex; gap: 2px;
-    background: var(--color-surface); border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill); padding: 3px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-    font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500;
-  }
-  .v2-switch button {
-    appearance: none; border: none; background: transparent; cursor: pointer;
-    color: var(--color-ink-2); padding: 0.4rem 0.75rem; border-radius: var(--radius-pill);
-    transition: background-color var(--dur-micro) var(--ease-enter), color var(--dur-micro) var(--ease-enter);
-  }
-  .v2-switch button:hover { color: var(--color-ink); }
-  .v2-switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-bg); }
-  @media print { .v2-switch { display: none; } }
-</style>
-<script>
-  function wireV2Switch() {
-    const root = document.getElementById("v2-switch");
-    if (!root) return;
-    const buttons = root.querySelectorAll<HTMLButtonElement>("[data-v2-set]");
-    const sync = () => {
-      const isV2 = document.documentElement.classList.contains("v2");
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v2Set === "2") === isV2)));
-    };
-    sync();
-    buttons.forEach((b) => {
-      b.addEventListener("click", () => {
-        const value = b.dataset.v2Set as string;
-        try { localStorage.setItem("design-v2", value); } catch (e) {}
-        document.documentElement.classList.toggle("v2", value === "2");
-        const url = new URL(location.href);
-        url.searchParams.set("v", value);
-        history.replaceState(null, "", url);
-        sync();
-      });
-    });
-  }
-  wireV2Switch();
-  document.addEventListener("astro:page-load", wireV2Switch);
-</script>
-
 
 <script>
   import { prefersReducedMotion, watchVisibility } from "../lib/motion";

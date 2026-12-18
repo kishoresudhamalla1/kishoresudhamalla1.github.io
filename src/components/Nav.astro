@@ -32,13 +32,8 @@ const items = [
 </header>
 
 <script>
-  /**
-   * Current-page indication. Scoped to .v2 (the redesign under review) so a
-   * v1 page is byte-for-byte unaffected: this never runs unless <html> has
-   * the v2 class, which only Base.astro's theme="v2" pages add.
-   */
+  /** Current-page indication in the nav. */
   function markCurrentNavLink() {
-    if (!document.documentElement.classList.contains("v2")) return;
     const path = location.pathname.replace(/\/$/, "") || "/";
     document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]").forEach((a) => {
       const href = a.getAttribute("href") || "";

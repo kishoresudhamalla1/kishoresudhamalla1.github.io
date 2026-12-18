@@ -31,7 +31,8 @@
   --color-ink-2:     #62615d;   /* WCAG AA: 5.53:1 on bg, 5.89:1 on surface, 5.10:1 on surface-2 */
   --color-ink-3:     #696863;   /* WCAG AA: 4.98:1 on bg, 5.30:1 on surface, 4.59:1 on surface-2 */
   --color-border:    #deddd7;   /* hairlines only (1.21:1 on bg); not used as the sole cue for a control */
-  --color-accent:    #242424;
+  --color-accent:    #6a5acd;
+  --color-accent-soft: color-mix(in srgb, #6a5acd 14%, transparent);
   --radius-pill:     999px;
 
   --spacing-page-x: 1.5rem;
@@ -401,45 +402,32 @@ pre, code, kbd, samp { font-family: var(--font-code); }
   color: var(--color-ink-3);
 }
 
-/* ─── Theme v2: redesign under review ───────────────────────────────────
- * Opt in via the "Current / Redesign" switch (bottom-right, Base.astro),
- * which toggles the `v2` class on <html>. Everything below is additive and
- * scoped under `.v2`, so a v1 page is byte-for-byte unaffected. See
- * design-audit.md for the findings this addresses.
- *
- * Token redefinitions first (cascade to every `var(--font-display)` /
- * `var(--color-accent)` use already in the file for free), then a small
- * number of concrete, visible touches. Per CLAUDE.md's Lightning CSS note,
- * state changes stay as custom-property redefinitions on `.v2` itself
- * rather than long chains of `.v2 .child { … }` overrides.
+/* ─── Redesign, now the only style ──────────────────────────────────────
+ * This used to be an opt-in pass scoped under a `.v2` class toggled by a
+ * "Current / Redesign" switch. The switch is gone; these are the site's
+ * only rules now. (The `font-weight: 400` h1/h2/h3 rule that used to live
+ * here never took effect - something else set 700 at higher specificity -
+ * so it's dropped rather than carried forward.)
  */
-.v2 {
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-accent: #6a5acd;
-  --color-accent-soft: color-mix(in srgb, #6a5acd 14%, transparent);
-}
-
-.v2 h1, .v2 h2, .v2 h3,
-.v2 .text-display, .v2 .text-display-sm, .v2 .cs-h2, .v2 .r-name,
-.v2 .hero-head {
+h1, h2, h3,
+.text-display, .text-display-sm, .cs-h2, .r-name,
+.hero-head {
   font-optical-sizing: auto;
-  font-weight: 400;
   letter-spacing: -0.03em;
 }
 
-.v2 .brand-dot { background: var(--color-accent); }
-.v2 .brand:hover .brand-dot { background: var(--color-accent); }
+.brand-dot { background: var(--color-accent); }
+.brand:hover .brand-dot { background: var(--color-accent); }
 
-/* Nav: current-page state (see Nav.astro's inert-unless-.v2 script) and a
- * taller tap target, addressing design-audit.md #9. */
-.v2 .r-nav-links a,
-.v2 .r-nav-resume {
+/* Nav: current-page state and a taller tap target. */
+.r-nav-links a,
+.r-nav-resume {
   padding-block: 0.5rem;
 }
-.v2 .r-nav-links a[aria-current="page"] {
+.r-nav-links a[aria-current="page"] {
   color: var(--color-ink);
 }
-.v2 .r-nav-links a[aria-current="page"]::after {
+.r-nav-links a[aria-current="page"]::after {
   content: "";
   display: block;
   height: 2px;
@@ -447,61 +435,44 @@ pre, code, kbd, samp { font-family: var(--font-code); }
   background: var(--color-accent);
 }
 
-/* Gallery arrows: 36px → 44px minimum touch target (design-audit.md #8). */
-.v2 .gal-arrow {
+/* Gallery arrows: 44px minimum touch target. */
+.gal-arrow {
   width: 2.75rem;
   height: 2.75rem;
 }
 
 /* Links inside body copy get the accent on hover instead of reusing ink,
  * so the accent has a real job rather than sitting unused in the palette. */
-.v2 main a:not([class]):hover,
-.v2 .lead a:hover,
-.v2 .fp-lead a:hover {
+main a:not([class]):hover,
+.lead a:hover,
+.fp-lead a:hover {
   color: var(--color-accent);
 }
 
-/* Résumé: the printable "sheet" fixed its own ink/border palette to the
- * pre-December-2026 values (design-audit.md #3). Under review, let it pick
- * up the current warm tokens like the rest of the site instead. */
-.v2 .sheet {
+/* Résumé: the printable "sheet" picks up the site's current warm tokens. */
+.sheet {
   --color-ink: #242424;
   --color-ink-2: #62615d;
   --color-ink-3: #696863;
   --color-border: #deddd7;
 }
 
-/* Content cut in the redesign review, on a page with no separate -redesign
- * fork: wrap the element in .v1-only so Current keeps it and Redesign
- * hides it. Never use this on a page that already has a forked copy -
- * edit the fork directly there instead. */
-.v2 .v1-only { display: none; }
+/* Content cut in review on a page with no separate fork: wrap the element
+ * in .v1-only to keep it out permanently. */
+.v1-only { display: none; }
 
 /* Eyebrow icon tiles (SectionLabel's .sl-chip) read as decorative noise next
- * to a plain numbered label. Redesign view drops them everywhere; Current
- * is untouched since this rule only applies under .v2. */
-/* !important needed: SectionLabel's own scoped style carries an
- * Astro data-attribute selector, which outranks a plain .v2 .sl-chip rule. */
-.v2 .sl-chip { display: none !important; }
-
-/* Homepage hero: the live page runs a six-hue animated gradient sweep
- * across "and AI experiences...". Redesign swaps it for one flat accent
- * color, no animation - matching the single-accent-word treatment on the
- * reference sites this review is working from. Current is untouched since
- * these rules only fire under .v2. */
-.v2 .r-h1-accent {
-  animation: none;
-  background-image: none;
-  -webkit-background-clip: initial; background-clip: initial;
-  color: var(--color-accent);
-}
+ * to a plain numbered label. !important needed: SectionLabel's own scoped
+ * style carries an Astro data-attribute selector, which outranks a plain
+ * .sl-chip rule otherwise. */
+.sl-chip { display: none !important; }
 
 /* Work-card tags (FlagshipCard): bordered pill row -> plain middot line.
  * !important needed: the component's own scoped style otherwise outranks
- * this (its data-attribute selector adds specificity .v2 .fc-tags li lacks). */
-.v2 .fc-tags { gap: 0.4rem !important; }
-.v2 .fc-tags li {
+ * this (its data-attribute selector adds specificity .fc-tags li lacks). */
+.fc-tags { gap: 0.4rem !important; }
+.fc-tags li {
   border: 0 !important; border-radius: 0 !important; padding: 0 !important;
   color: var(--color-ink-3) !important; font-weight: 500 !important;
 }
-.v2 .fc-tags li:not(:last-child)::after { content: "\00B7"; margin-left: 0.4rem; color: var(--color-ink-3); }
+.fc-tags li:not(:last-child)::after { content: "\00B7"; margin-left: 0.4rem; color: var(--color-ink-3); }

@@ -1,21 +1,23 @@
 ---
 /**
- * Flagship case study: Runtime Governance for Enterprise AI Agents
- * (Agent Control Plane). A concept project, not a shipped Darwinbox product,
- * so the human figures (VectorScale AI, REQ-842, Dana Okafor, etc.) are
- * illustrative throughout rather than client data.
+ * Case study: Agent Control Plane, a self-initiated concept and working
+ * coded prototype.
  *
- * High text-to-diagram ratio on purpose: this is the flagship case study,
- * styled closer to a product teardown (Linear/Stripe Press register) than
- * the prose-first case studies elsewhere on the site. Two React islands
- * carry the interactivity (ProtoTabs, HotspotInspector); everything else
- * is static Astro + CSS, matching the rest of the site's convention.
+ * Story arc: stakes, the gap in today's tools, the hard calls, the decision
+ * model, the workspace, the working prototype, scenario coverage, and an
+ * honest close. A self-initiated concept, not a shipped product: Dana
+ * Okafor, VectorScale AI, REQ-842 and every dollar figure are illustrative.
+ *
+ * Evidence standard: every claim is Built (clickable in the prototype at
+ * public/demo/agent-control-plane/), Designed, Described, or Not yet. The
+ * scenario statuses and lifecycle states below were checked against the
+ * prototype's actual behaviour, not assumed.
  */
 import Base from "../../layouts/Base.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
 import { HotspotInspector, type Pin } from "../../components/work/HotspotInspector.tsx";
 import { BeforeAfterShowcase } from "../../components/work/BeforeAfterShowcase.tsx";
-import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
+import CompareToggle from "../../components/CompareToggle.astro";
 
 // Deployed Agent Control Plane prototype, built and checked into
 // public/demo/agent-control-plane/.
@@ -63,29 +65,26 @@ const BRANDS = {
 
 const ROADMAP = [
   {
-    phase: "NEXT", phaseLabel: "Phase 01 · Regulatory sync",
     icon: ICONS.globe,
-    headline: "Automatic EU law updates",
-    copy: "Turns new EU AI Act and GDPR updates into live safety checks, without waiting for lawyers to rewrite rules by hand.",
+    headline: "Regulatory awareness",
+    copy: "Explore turning regulatory updates into proposed guardrails that a person reviews before they apply. The prototype mocks this as a policy library with a \"Needs review\" state; there is no live regulatory feed.",
   },
   {
-    phase: "LATER", phaseLabel: "Phase 02 · Safe policy testing",
     icon: ICONS.flaskConical,
-    headline: "Safe policy testing",
-    copy: "Lets finance leaders test a new spending cap against 90 days of past agent activity before turning it on.",
+    headline: "Policy simulation",
+    copy: "Explore testing a proposed policy against historical agent activity before applying it, for example over 90 days (an illustrative window, not an existing dataset). The prototype's auto-approve slider previews a threshold against 14 sample requests.",
   },
   {
-    phase: "FUTURE", phaseLabel: "Phase 03 · Multi-agent limits",
     icon: ICONS.gitBranch,
-    headline: "Multi-agent spending limits",
-    copy: "When one agent calls in helper agents, all of them stay under the same budget and privacy limits.",
+    headline: "Multi-agent governance",
+    copy: "Explore shared spending limits, delegated authority and privacy boundaries when one agent hands work to other agents and subagents.",
   },
 ];
 
 const RISKS = [
-  { icon: ICONS.flame, color: "#c17a4a", stat: "$12k+", k: "Silent overspend", v: "Agents can renew contracts in milliseconds, before finance sees the bill." },
-  { icon: ICONS.shieldAlert, color: "#2e63e0", stat: "Up to 4%", k: "Of global revenue", v: "The maximum GDPR fine for moving personal data out of the EU without adequate protection (Chapter V). Actual fines depend on the case." },
-  { icon: ICONS.bellRing, color: "#b8604f", stat: "50+/day", k: "Blind approvals", v: "Send leaders too many Slack pings with no context and they start approving without reading." },
+  { icon: ICONS.flame, color: "#c17a4a", stat: "$12,000", k: "Silent overspend", v: "An agent can commit money before anyone reviews it. In this scenario, the renewal exceeds the remaining Q4 budget by $12,000." },
+  { icon: ICONS.shieldAlert, color: "#2e63e0", stat: "Ch. V", k: "Policy exposure", v: "A routine renewal can cross a legal boundary. Here, the vendor's default telemetry routing raises a potential GDPR data-transfer conflict that needs legal review." },
+  { icon: ICONS.bellRing, color: "#b8604f", stat: "Every action", k: "Approval fatigue", v: "If every action needs a person, autonomy stops being useful, and people learn to approve without reading." },
 ];
 
 const COMPETITORS = [
@@ -96,8 +95,8 @@ const COMPETITORS = [
       { name: "LangSmith", brand: BRANDS.langchain },
       { name: "Weights & Biases", brand: BRANDS.weightsAndBiases },
     ],
-    does: "Show AI engineers raw code traces and token speeds.",
-    blindSpot: "A finance leader cannot read code logs to check if a contract is over budget.",
+    does: "Model traces, evaluation and operational visibility.",
+    opportunity: "Translate an agent action into a business decision and intervention.",
   },
   {
     n: "02",
@@ -106,28 +105,28 @@ const COMPETITORS = [
       { name: "Coupa" },
       { name: "Vanta" },
     ],
-    does: "Track slow purchase orders and annual security checklists.",
-    blindSpot: "Built for human timelines of days or weeks, not agents buying software in seconds.",
+    does: "Procurement workflows, controls and compliance evidence.",
+    opportunity: "Coordinate agent actions with real-time policy evaluation and intervention.",
   },
   {
     n: "03",
-    category: "Chat notifications",
+    category: "Communication",
     logos: [
       { name: "Slack", brand: BRANDS.slack },
       { name: "Microsoft Teams", brand: BRANDS.microsoftTeams },
     ],
-    does: "Send simple \"approve or reject\" alerts into busy chat channels.",
-    blindSpot: "Hides budget and legal risk, training busy executives to click Approve without looking.",
+    does: "Notifications, collaboration and approvals.",
+    opportunity: "Replace context-poor approval messages with decision-ready context.",
   },
   {
     n: "04",
-    category: "Identity & access gateways",
+    category: "Identity & access",
     logos: [
       { name: "Okta", brand: BRANDS.okta },
       { name: "AWS IAM", brand: BRANDS.awsIam },
     ],
-    does: "Enforce rigid \"yes or no\" system permissions.",
-    blindSpot: "Hard blocks stall teams. They can't guide an agent to fix a mistake as it happens.",
+    does: "Identity, permissions and access controls.",
+    opportunity: "Connect authority boundaries with business impact, remediation and auditability.",
   },
 ];
 
@@ -136,90 +135,196 @@ interface PrincipleTag {
   text?: string;
   parts?: string[];
 }
-const PRINCIPLES: { n: string; icon: string; title: string; rule: string; tag: PrincipleTag }[] = [
-  {
-    n: "01",
-    icon: ICONS.checkCircle,
-    title: "Stay quiet when things are safe",
-    rule: "Routine renewals within budget (REQ-843) run automatically. Only interrupt humans when a rule breaks.",
-    tag: { kind: "pill", text: "REQ-843 · Auto-Executed" },
-  },
-  {
-    n: "02",
-    icon: ICONS.layers,
-    title: "Never ask for a blind \"Approve\"",
-    rule: "Always show the dollar impact right next to the legal proof, on one screen.",
-    tag: { kind: "split", parts: ["+$12k Cap", "GDPR Ch. V"] },
-  },
-  {
-    n: "03",
-    icon: ICONS.sliders,
-    title: "Offer fixes, not dead-end errors",
-    rule: "Instead of just blocking a deal, calculate a safe option, like capping a pilot at six months or keeping data in Europe.",
-    tag: { kind: "toggle", text: "Enforce EU-Only Scope" },
-  },
-  {
-    n: "04",
-    icon: ICONS.fileCheck,
-    title: "Leave a clear paper trail",
-    rule: "Every human edit or override automatically saves a permanent receipt for auditors.",
-    tag: { kind: "mono", text: "LOG #9921 · Immutable" },
-  },
-];
 
+/** Hotspots over the annotated workspace screenshot. Each pin names one
+ *  product decision and the trade-off it carries; wording matches the
+ *  prototype's real labels (US-Only scope, Needs attention filter). */
 const PINS: Pin[] = [
   {
-    x: 27, y: 17,
-    tag: "Triage queue",
-    title: "A queue that shows exceptions first",
-    body: "The filter bar splits work into Needs Attention, Escalated and Auto-Executed, instead of one noisy stream of events.",
-    tradeoff: "A VP of Finance deals with the risky requests first, trusting that safe renewals keep running in the background.",
+    x: 23, y: 9,
+    tag: "Triage",
+    title: "Exception-first triage",
+    body: "The queue separates Needs attention from Auto-executed, so held requests come first and compliant ones stay out of the way. Inside a request, the three cases (conflict, autopilot, low confidence) sit one click apart.",
+    tradeoff: "Safe actions leave the default view. They stay one filter away, each with a receipt and a rollback window, so trusting them doesn't depend on watching them.",
   },
   {
-    x: 24, y: 24,
+    x: 23, y: 15.5,
     tag: "REQ-842",
-    title: "One card for budget and privacy risk",
-    body: "Finance and security risks sit on the same card. REQ-842 shows $12k over the Q4 budget and a possible GDPR Chapter V transfer conflict, together.",
-    tradeoff: "Most companies split these across two tools. Combining them means one card, not two separate approvals to chase.",
+    title: "Multi-factor risk context",
+    body: "One request carries both signals: $12,000 over the Q4 budget, and a potential GDPR Chapter V conflict flagged by the InfoSec agent. The status reads Blocked, and approval stays locked until both are resolved.",
+    tradeoff: "These signals usually live in separate tools. Putting them on one request means one decision with full context, not two approvals chased separately.",
   },
   {
-    x: 76, y: 48,
-    tag: "[DPA §4.2]",
-    title: "Evidence drawer beside the request",
-    body: "Clicking [DPA §4.2] slides open a drawer on the right with the exact vendor data clause. No pop-up, and nothing else on screen is hidden.",
-    tradeoff: "I rejected a blocking modal here. It hid the budget numbers the approver needed to see at the same time.",
+    x: 76, y: 47.3,
+    tag: "DPA §4.2",
+    title: "Inline evidence drawer",
+    body: "Clicking DPA §4.2 opens a side drawer with the vendor clause, the policy basis (POL-GDPR-007) and the GDPR articles behind it, while the budget figures stay in view.",
+    tradeoff: "An earlier version used a blocking modal. It hid the budget numbers the reviewer needed next to the clause.",
   },
   {
-    x: 24, y: 53,
+    x: 23, y: 51.3,
     tag: "Steer panel",
-    title: "Fix toggles that update live",
-    body: "Turning on \"Enforce EU-Only Data Scope\" or \"6-Month Pilot Cap\" updates the dollar and legal impact straight away.",
-    tradeoff: "Flat rejections stall launches. A fix that is already worked out lets the approver clear the block without a follow-up meeting.",
+    title: "Live steering controls",
+    body: "\"Enforce US-Only Data Scope\" drops EU users' telemetry at the edge. \"Convert to 6-Month Pilot Cap\" takes the contract from $42,000 to $21,000. Each change updates the pre-flight diff and the approval lock straight away.",
+    tradeoff: "A rejection ends the request and starts a meeting. A pre-checked alternative resolves it in place. Where no safe alternative exists, no control is offered.",
   },
 ];
 
+/** The five hard calls: rejected default vs what the design does instead. */
+const LEDGER: { n: string; no: string; yes: string; why: string; tag?: PrincipleTag }[] = [
+  {
+    n: "Decision 1",
+    no: "Let a language model make the final risk or approval call",
+    yes: "Deterministic enforcement, AI-assisted explanation",
+    why: "A policy engine evaluates permissions, constraints and routing the same way every time. AI extracts evidence from documents and explains the result in plain language. It cannot approve an action or override a policy outcome.",
+  },
+  {
+    n: "Decision 2",
+    no: "Ask a person to approve every agent action",
+    yes: "Quiet when safe",
+    why: "Actions inside approved permissions, budgets and policies proceed without interruption, with a receipt. People are interrupted only when an action crosses a boundary.",
+    tag: { kind: "pill", text: "REQ-843 · Auto-executed" },
+  },
+  {
+    n: "Decision 3",
+    no: "An isolated risk score or a generic approval request",
+    yes: "Show the consequence, not just the alert",
+    why: "The reviewer sees the financial impact next to the policy or legal evidence that triggered the hold, so the decision never rests on a number alone.",
+    tag: { kind: "split", parts: ["+$12,000 over Q4", "DPA §4.2"] },
+  },
+  {
+    n: "Decision 4",
+    no: "Stop at a generic reject button or error message",
+    yes: "Offer a path forward, then re-evaluate",
+    why: "Where a valid remediation exists, the reviewer can adjust a constraint or pick a safe alternative, such as a 6-month pilot. The engine evaluates the changed request again before anything runs.",
+    tag: { kind: "toggle", text: "Convert to 6-Month Pilot Cap" },
+  },
+  {
+    n: "Decision 5",
+    no: "Let an action proceed when the system cannot evaluate it",
+    yes: "Fail closed",
+    why: "If the policy engine is unavailable, required context is missing, or policies conflict, the request is held and routed for review. The held request keeps a traceable record of the reason, the context and the resulting route.",
+    tag: { kind: "mono", text: "LOG #9921 · Immutable (illustrative receipt)" },
+  },
+];
+
+/** Routing table. Summary line: trigger, route, example. Expanded body:
+ *  what the reviewer can and cannot change, what happens next, and why. */
+const DECISIONS = [
+  {
+    id: "auto", cls: "1", level: "Level 1", tag: "Autonomous execution",
+    cond: "the action is inside the agent's permissions, within budget, from an approved vendor, and no policy is flagged",
+    out: "Proceeds without a person",
+    ex: "REQ-843 · built",
+    human: "Nothing to approve. The reviewer can inspect the audit receipt and, in the prototype, roll back within 15 minutes.",
+    next: "Executes and records a receipt.",
+    why: "Nothing crossed a boundary. Interrupting a person here adds cost without adding safety.",
+  },
+  {
+    id: "safeguard", cls: "2", level: "Level 2", tag: "Supervised execution · designed, not built",
+    cond: "a minor issue has a known, safe, reversible constraint the policy already permits, such as capping seats at current usage",
+    out: "Constrained, then re-evaluated",
+    ex: "Not in the prototype",
+    human: "Nothing, unless the safeguard can't be applied. Then the request moves to Level 3.",
+    next: "The engine re-checks the modified request before execution and runs it only if it now passes.",
+    why: "The safeguard stays inside limits the policy already allows, and the engine never takes the agent's word that it was applied. In the prototype every fix is chosen by a person, so this level is designed, not demonstrated.",
+  },
+  {
+    id: "budget", cls: "3", level: "Level 3", tag: "Adjustable constraint",
+    cond: "the action exceeds a business constraint, such as a budget, but breaks no hard policy",
+    out: "Held for authorized approval or adjustment",
+    ex: "REQ-842 · $12,000 overage",
+    human: "Can approve within their authority, or adjust the request (in the prototype, convert to a 6-month pilot at $21,000). Cannot clear any other open check by approving this one.",
+    next: "Re-evaluated after any change. Approval unlocks only when every blocker is clear. Approving the full overage as written is designed, not built.",
+    why: "A budget is a business limit set by people, so a person with the right authority can move it.",
+  },
+  {
+    id: "hard", cls: "3b", level: "Level 3", tag: "Hard policy conflict · not approvable as-is",
+    cond: "the action conflicts with a hard legal or organizational policy, such as a potential cross-border data-transfer conflict",
+    out: "Held. Cannot be approved as written",
+    ex: "REQ-842 · data transfer",
+    human: "Can choose a remediation (enforce a US-only data scope that drops EU users' telemetry, or move to an EU-isolated tenant), or request a DPO waiver. Cannot approve the conflict away.",
+    next: "The engine re-evaluates the remediated request. A waiver request keeps it blocked until the Data Protection Officer decides.",
+    why: "Approving as written would mean approving the conflict, not the spend. A remediation removes the conflict as the policy engine sees it; it does not confirm the legal interpretation or guarantee compliance.",
+  },
+  {
+    id: "block", cls: "4", level: "Level 4", tag: "Block and escalate · designed, not built",
+    cond: "the action is outside the agent's granted permissions or crosses a critical boundary",
+    out: "Denied, recorded, escalated",
+    ex: "REQ-845 · section 07",
+    human: "Cannot approve it: an approval does not grant an agent authority. Can start a separate capability request to the identity administrator.",
+    next: "The attempt is recorded and routed for review.",
+    why: "No policy path allows the action, so there is nothing to approve.",
+  },
+  {
+    id: "hold", cls: "5", level: "Fallback", tag: "Fail closed · built as simulated edge cases",
+    cond: "a required check is unavailable, required context is missing, or checks disagree",
+    out: "Held for human review",
+    ex: "Never an implicit approval",
+    human: "Can retry the check, reject, or route the request onward. Cannot approve while the check is unresolved.",
+    next: "In the prototype, an InfoSec timeout fails closed and keeps approval locked; agent disagreement takes the conservative verdict for a person to arbitrate; low extraction confidence on REQ-844 routes to Legal.",
+    why: "An unresolved check never becomes an implicit approval. Holding costs time; guessing could cost money or a compliance breach.",
+  },
+];
+
+const ROUTES = [
+  { label: "REQ-843: renewal within policy", to: "auto" },
+  { label: "A seat renewal capped at current usage", to: "safeguard" },
+  { label: "REQ-842: the $12,000 overage", to: "budget" },
+  { label: "REQ-842: the data transfer", to: "hard" },
+  { label: "REQ-845: change a vendor's bank details", to: "block" },
+  { label: "A required check times out", to: "hold" },
+];
+
+/** Lifecycle states, each verified as reachable in the prototype. */
+const LIFECYCLE = [
+  { s: "Evaluating", how: "Open any request, or press Re-run Evaluation. The three agent checks stream in." },
+  { s: "Policy conflict detected", how: "REQ-842's InfoSec check flags DPA §4.2 as a conflict." },
+  { s: "Awaiting authorization", how: "Turn on both REQ-842 fixes. The status changes to Awaiting approval." },
+  { s: "Remediation selected", how: "Use the steering toggles or Other ways forward." },
+  { s: "Re-evaluating", how: "Each change recomputes the verdict immediately; Re-run Evaluation replays the full check." },
+  { s: "Approved", how: "Approve & Execute. Shown as Executed & Verified, a simulated receipt." },
+  { s: "Blocked", how: "REQ-842 before both fixes, or any fail-closed simulation." },
+  { s: "Escalated", how: "Low confidence tab: Escalate to Legal Counsel on REQ-844." },
+];
+
+/** Scenario coverage, checked against the prototype. Counts in the legend
+ *  and the aria-label are derived from this list, never hard-coded. */
+const SCENARIOS = [
+  { cls: "yes", status: "Demonstrated", k: "Safe action proceeds: REQ-843", v: "Autopilot tab: a like-for-like renewal passes every check and executes with an audit receipt and a 15-minute rollback window." },
+  { cls: "yes", status: "Demonstrated", k: "Budget overage and authorized approval: REQ-842", v: "The $12,000 overage holds the request. Converting to a 6-month pilot clears it, and the VP Finance approves the $21,000 plan. Approving the full overage as it stands is designed, not built." },
+  { cls: "yes", status: "Demonstrated", k: "Remediation selection and re-evaluation", v: "Steering toggles and Other ways forward change the request; the verdict, pre-flight diff and approval lock recompute." },
+  { cls: "yes", status: "Demonstrated", k: "Policy violation blocked and explained", v: "REQ-842's data-transfer conflict marks the request Blocked and locks approval. The evidence drawer shows DPA §4.2 and the policy basis, POL-GDPR-007." },
+  { cls: "half", status: "Partly demonstrated", k: "Escalation to a higher-authority approver", v: "The hand-off is built: REQ-844 escalates to Legal Counsel and opens a ticket, and REQ-842 can request a DPO waiver while staying blocked. What the higher authority sees and decides is not built." },
+  { cls: "partial", status: "Described only", k: "Agent attempts to share restricted data", v: "Covered only through REQ-842's telemetry routing. There is no standalone scenario of an agent trying to export or share restricted data." },
+  { cls: "designed", status: "Designed, not built", k: "Permission denied: REQ-845", v: "Worked through below. The prototype has no permission-denied state to click through." },
+  { cls: "no", status: "Not yet covered", k: "Execution failure after approval, and recovery", v: "The prototype shows a success receipt and a manual rollback. What happens when an approved action fails in an external system is not designed." },
+];
+const COV_KEYS = [
+  { cls: "yes", label: "Demonstrated" },
+  { cls: "half", label: "Partly demonstrated" },
+  { cls: "partial", label: "Described only" },
+  { cls: "designed", label: "Designed, not built" },
+  { cls: "no", label: "Not yet covered" },
+].map((k) => ({ ...k, n: SCENARIOS.filter((s) => s.cls === k.cls).length })).filter((k) => k.n > 0);
+const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase()}`).join(", ")}`;
 ---
 
 <Base
-  title="Letting AI agents work without losing control of spend and data | Kishore Sudhamalla"
-  description="How can companies let AI agents do useful work while keeping control over important decisions? An independent product concept with a working coded prototype."
+  title="Agent Control Plane | Kishore Sudhamalla"
+  description="A self-initiated concept and working prototype of the control plane between an AI agent's intent and its execution."
 >
-  <!-- Progress rail: which of the 8 sections is in view, click to jump -->
+  <!-- Progress rail: eight story beats, click to jump -->
   <nav class="aw-rail" aria-label="Case study sections">
     {[
-      { id: "s-risk", label: "01 What's at stake" },
-      { id: "s-shift", label: "02 What changes with agents" },
-      { id: "s-landscape", label: "03 Why existing tools fail" },
-      { id: "s-systems", label: "04 How I framed it" },
-      { id: "s-autonomy", label: "05 What agents can do alone" },
-      { id: "s-decision", label: "06 How decisions are made" },
-      { id: "s-craft", label: "07 The review screen" },
-      { id: "s-evolution", label: "08 Designing with AI" },
-      { id: "s-product", label: "09 Working prototype" },
-      { id: "s-scenarios", label: "10 Scenario coverage" },
-      { id: "s-patterns", label: "11 Building blocks" },
-      { id: "s-vision", label: "12 Where this goes next" },
-      { id: "s-research", label: "13 Assumptions & scope" },
+      { id: "s-stakes", label: "01 The stakes" },
+      { id: "s-gap", label: "02 The gap" },
+      { id: "s-call", label: "03 The hard call" },
+      { id: "s-model", label: "04 Decision model" },
+      { id: "s-craft", label: "05 The workspace" },
+      { id: "s-try", label: "06 Try it" },
+      { id: "s-proof", label: "07 Scenario coverage" },
+      { id: "s-next", label: "08 What's real, what's next" },
     ].map((s) => (
       <a href={`#${s.id}`} class="aw-rail-dot" data-rail-target={s.id} aria-label={s.label}>
         <span class="aw-rail-tip">{s.label}</span>
@@ -227,65 +332,87 @@ const PINS: Pin[] = [
     ))}
   </nav>
 
-  <LiveDraftSwitch active="live" liveHref="/work/agent-control-plane" draftHref="/work/agent-control-plane-draft" />
-
-  <!-- 1. Hero + early interactive proof -->
+  <!-- HOOK: the stakes in one screenful -->
   <section class="container-pg aw-hero" data-reveal>
-    <p class="aw-eyebrow"><span class="aw-rule"></span>Independent product concept &middot; Enterprise AI agents</p>
-    <h1 class="aw-title">Letting AI agents work without losing control of spend and data</h1>
+    <p class="aw-eyebrow"><span class="aw-rule"></span>Self-initiated concept &middot; AI governance &middot; Enterprise SaaS</p>
+    <h1 class="aw-title">AI agents can now spend money at machine speed. Nobody can review at machine speed.</h1>
     <p class="aw-lede">
-      How can companies let AI agents do useful work while keeping control over important decisions? I designed and built a working prototype that answers this for spending and customer data. Safe actions run on their own. Risky ones pause with the evidence and a ready-made fix, and a person makes the call.
+      Agents can renew contracts, purchase software and move customer data in seconds. I explored the layer between an agent's intent and its execution: a control plane that lets permitted actions proceed, holds risky ones, and gives decision-makers the context and controls to intervene.
     </p>
-
-    <div class="aw-meta-strip">
-      <span class="aw-chip"><b>Role</b> Designer and builder, self-initiated</span>
-      <span class="aw-chip"><b>Scope</b> Product strategy, system design, coded prototype</span>
-      <span class="aw-chip"><b>Buyers</b> VP Finance &amp; InfoSec</span>
-    </div>
+    <p class="aw-thesis">
+      <span class="aw-thesis-k">Product thesis</span>
+      Let safe actions proceed. Intervene when an action crosses a boundary. Make the reason, consequence and next step clear.
+    </p>
 
     <figure class="aw-hero-shot">
       <div class="aw-hero-frame">
-        <img src={`${IMG}/hero.png`} alt="Agent Control Plane showing REQ-842 (VectorScale AI Enterprise) paused at Human Gate, Budget + GDPR Chapter V transfer conflict" />
-        <span class="aw-hero-live" style="left:42%; top:15%" aria-hidden="true">
-          <span class="aw-hero-live-dot" />
-        </span>
+        <img src={`${IMG}/hero.png`} alt="Agent Control Plane prototype showing REQ-842 (VectorScale AI Enterprise) held at the human gate for a budget overage and a potential GDPR Chapter V transfer conflict" />
       </div>
-      <figcaption class="aw-hero-caption">REQ-842 paused for a person's review: a $42,000 contract, $12,000 over the Q4 budget, with a possible GDPR Chapter V conflict over moving data outside the EU.</figcaption>
+      <figcaption class="aw-hero-caption">REQ-842 held at the human gate in the prototype. Illustrative scenario: a $42,000 renewal, $12,000 over the Q4 budget, with a potential GDPR Chapter V data-transfer conflict.</figcaption>
     </figure>
   </section>
 
-  <section class="container-pg aw-tldr-section" data-reveal>
-    <div class="aw-tldr">
-      <p class="aw-tldr-k">In short</p>
-      <p class="aw-tldr-b">
-        AI agents can now approve spending and move customer data in milliseconds,
-        with no one checking before it happens.
-      </p>
-      <p class="aw-tldr-b">
-        In this design, fixed rules decide which actions need a person. AI only
-        explains the conflict in plain language. It never approves anything.
-      </p>
-      <p class="aw-tldr-b">
-        An independent concept with a working coded prototype. There is no live AI
-        model and no connected finance system: I wrote the explanation text.
-      </p>
-    </div>
-  </section>
-
   <article class="container-pg r-case">
-    <!-- 01. The enterprise risk -->
-    <section id="s-risk" class="r-case-section" data-reveal>
-      <SectionLabel icon="impact">01 &middot; What's at stake</SectionLabel>
-      <h2>One unread approval can cost money and break privacy law.</h2>
+    <!-- 01. The stakes -->
+    <section id="s-stakes" class="r-case-section" data-reveal>
+      <SectionLabel icon="impact">01 &middot; The stakes</SectionLabel>
+      <h2>Dana is asked to approve a $42,000 contract she can't actually see.</h2>
       <p class="aw-story">
-        Meet Dana Okafor, VP of Finance. Before lunch, an AI procurement agent asks her to approve a $42,000 renewal with VectorScale. The details matter. It puts her $12,000 over the Q4 budget, and the vendor's default hosting region could break GDPR rules on moving personal data outside the EU (Chapter V). That needs a lawyer's read, not a guess. In a normal Slack ping, Dana sees none of this.
+        Dana Okafor is a VP of Finance. A Procurement Agent asks her to renew a $42,000 VectorScale AI contract. The renewal exceeds her remaining Q4 budget by $12,000, and the vendor's data agreement routes EU users' telemetry to US-East by default: a potential GDPR Chapter V data-transfer conflict requiring legal review. A conventional approval message shows none of this.
       </p>
-
       <p class="aw-tight">
-        Dana and this scenario are illustrative, built to test the design. This is not a real customer incident.
+        Same request, same moment. Switch between the two views.
       </p>
 
-      <div class="aw-stat-strip">
+      <CompareToggle
+        id="acp-dana"
+        label="Compare what Dana sees"
+        labels={["A conventional approval message", "The control plane"]}
+        caption="Illustrative scenario built to stress-test the design. Dana Okafor, VectorScale AI and REQ-842 are invented; the $42,000 contract and $12,000 overage are scenario values, not company data or a real incident."
+      >
+        <div slot="a" class="aw-mock aw-mock--chat">
+          <div class="aw-mock-msg">
+            <span class="aw-mock-avatar" aria-hidden="true">PA</span>
+            <div class="aw-mock-msg-body">
+              <p class="aw-mock-from">Procurement Agent <span>now</span></p>
+              <p class="aw-mock-text">Approve VectorScale AI Enterprise renewal? <b>$42,000</b></p>
+              <div class="aw-mock-btns">
+                <span class="aw-mock-btn aw-mock-btn--primary">Approve</span>
+                <span class="aw-mock-btn">Reject</span>
+              </div>
+            </div>
+          </div>
+          <p class="aw-mock-missing">Not shown: the $12,000 overage. Where EU users' data would go. Any way to fix the deal instead of rejecting it.</p>
+        </div>
+        <div slot="b" class="aw-mock aw-mock--plane">
+          <div class="aw-mock-head">
+            <span class="aw-mock-id">REQ-842</span>
+            <span class="aw-mock-title">VectorScale AI Enterprise</span>
+            <span class="aw-mock-status">Held at human gate</span>
+          </div>
+          <div class="aw-mock-rows">
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Spend</span>
+              <span class="aw-mock-row-v">$42,000 &middot; <b class="aw-warn">+$12,000 over Q4 budget</b></span>
+              <span class="aw-mock-row-tag">Adjustable constraint</span>
+            </div>
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Data</span>
+              <span class="aw-mock-row-v">Potential GDPR Chapter V transfer conflict, legal review needed <code>DPA §4.2</code></span>
+              <span class="aw-mock-row-tag aw-mock-row-tag--hard">Hard policy</span>
+            </div>
+            <div class="aw-mock-row">
+              <span class="aw-mock-row-k">Fixes</span>
+              <span class="aw-mock-row-v aw-mock-fixes">
+                <span class="aw-mtag-toggle"><span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>6-month pilot cap</span>
+                <span class="aw-mtag-toggle"><span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>US-only scope (drops EU telemetry)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </CompareToggle>
+
+      <div class="aw-stat-strip aw-stat-strip--spaced">
         {RISKS.map((r) => (
           <div class="aw-stat">
             <svg class="aw-stat-icon" style={`color:${r.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
@@ -295,13 +422,13 @@ const PINS: Pin[] = [
           </div>
         ))}
       </div>
-      <p class="aw-tight aw-stat-caption">Illustrative figures, not measured data.</p>
+      <p class="aw-tight aw-stat-caption">Scenario values, not measured data.</p>
     </section>
 
-    <!-- 02. The shift to autonomous execution -->
-    <section id="s-shift" class="r-case-section" data-reveal>
-      <SectionLabel icon="context">02 &middot; What changes with agents</SectionLabel>
-      <h2>Enterprise controls assume a person is the one acting.</h2>
+    <!-- 02. The gap: what existing tools do well, and what this concept explores -->
+    <section id="s-gap" class="r-case-section" data-reveal>
+      <SectionLabel icon="context">02 &middot; Why today's tools leave a gap</SectionLabel>
+      <h2>Existing tools cover important parts of the problem. The moment of action is the gap.</h2>
       <div class="aw-shift">
         <div class="aw-shift-col">
           <p class="aw-shift-k">Traditional enterprise software</p>
@@ -309,30 +436,21 @@ const PINS: Pin[] = [
             <li>Humans initiate actions.</li>
             <li>Humans review information.</li>
             <li>Humans approve transactions.</li>
-            <li>Systems follow fixed instructions.</li>
+            <li>Systems execute predefined instructions.</li>
           </ul>
         </div>
         <div class="aw-shift-col aw-shift-col--agentic">
-          <p class="aw-shift-k">Enterprise software with agents</p>
+          <p class="aw-shift-k">Agentic enterprise software</p>
           <ul class="aw-shift-list">
             <li>Agents initiate actions.</li>
             <li>Agents coordinate with other agents.</li>
             <li>Agents access business systems.</li>
-            <li>Agents run whole workflows on their own.</li>
+            <li>Agents execute workflows autonomously.</li>
           </ul>
         </div>
       </div>
       <p class="aw-tight">
-        Every control in enterprise software today assumes a person starts the action. Take that person away and you need three new things: rules that apply themselves, oversight that doesn't wait for someone to notice, and a way to step in without stopping the whole workflow. Dana's request above is what that gap looks like in practice.
-      </p>
-    </section>
-
-    <!-- 03. Competitive landscape -->
-    <section id="s-landscape" class="r-case-section" data-reveal>
-      <SectionLabel icon="context">03 &middot; Why existing tools fail</SectionLabel>
-      <h2>Existing tools were built for engineers or slow paperwork, not for AI agents.</h2>
-      <p class="aw-tight">
-        Before designing anything, I looked at four kinds of tools companies already use. Each one breaks down once software starts acting on its own.
+        Enterprise tools already solve real parts of this. The question is how their capabilities could be coordinated at the moment an autonomous agent attempts a consequential action.
       </p>
 
       <div class="aw-compete">
@@ -353,296 +471,254 @@ const PINS: Pin[] = [
             </div>
             <p class="aw-compete-cat">{c.category}</p>
             <div>
-              <p class="aw-compete-does-k">What it does</p>
+              <p class="aw-compete-does-k">What it does well</p>
               <p class="aw-compete-does">{c.does}</p>
             </div>
             <div class="aw-compete-blind">
-              <p class="aw-compete-blind-k">Why it fails</p>
-              <p class="aw-compete-blind-v">{c.blindSpot}</p>
+              <p class="aw-compete-blind-k">Opportunity explored</p>
+              <p class="aw-compete-blind-v">{c.opportunity}</p>
             </div>
           </div>
         ))}
       </div>
 
       <div class="aw-core">
-        <p class="aw-core-badge">The missing piece</p>
-        <h3 class="aw-core-title">Companies are forced to choose between turning AI off or letting it run unchecked.</h3>
-        <p class="aw-core-body">
-          I designed the missing middle: a workspace that pauses risky actions, explains the money and legal trade-offs in plain English, and lets leaders adjust the deal before it goes through.
-        </p>
+        <p class="aw-core-badge">Key insight</p>
+        <h3 class="aw-core-title">The gap is not another dashboard for monitoring agents. It is a coordinated decision and intervention layer between agent intent and consequential execution.</h3>
       </div>
     </section>
 
-    <!-- 03. Systems thinking -->
-    <section id="s-systems" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">04 &middot; How I framed the solution</SectionLabel>
-      <h2>Four simple rules, before I drew a single screen.</h2>
+    <!-- 03. The hard call: what I rejected and what I chose -->
+    <section id="s-call" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">03 &middot; The hard call</SectionLabel>
+      <h2>The model explains. It never decides.</h2>
+      <p class="aw-story">
+        The obvious shortcut is to let a language model judge risk: read the contract, score its own confidence, approve when it sounds sure. This design rules that out. Whether an agent may act alone comes down to permissions, policy and risk, checked the same way every time.
+      </p>
+      <p class="aw-tight">Five decisions shape the product. Each turns down an obvious default.</p>
 
-      <div class="aw-principles">
-        {PRINCIPLES.map((p) => (
-          <div class="aw-pcard">
-            <div class="aw-pcard-top">
-              <svg class="aw-pcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} />
-              <span class="aw-pcard-n">{p.n}</span>
+      <div class="aw-ledger" role="list">
+        <div class="aw-ledger-head" aria-hidden="true">
+          <span>Rejected</span>
+          <span>Chosen</span>
+        </div>
+        {LEDGER.map((l) => (
+          <div class="aw-ledger-row" role="listitem">
+            <div>
+              <p class="aw-ledger-n">{l.n}</p>
+              <p class="aw-ledger-no"><span class="aw-ledger-x" aria-hidden="true">&times;</span><span class="sr-only">Rejected: </span><span class="aw-ledger-strike">{l.no}</span></p>
             </div>
-            <h3 class="aw-pcard-title">{p.title}</h3>
-
-            {p.tag.kind === "pill" && <span class="aw-mtag aw-mtag--good">{p.tag.text}</span>}
-            {p.tag.kind === "split" && (
-              <span class="aw-mtag-split">
-                <span class="aw-mtag">{p.tag.parts![0]}</span>
-                <span class="aw-mtag">{p.tag.parts![1]}</span>
-              </span>
-            )}
-            {p.tag.kind === "toggle" && (
-              <span class="aw-mtag-toggle">
-                <span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>
-                {p.tag.text}
-              </span>
-            )}
-            {p.tag.kind === "mono" && <span class="aw-mtag aw-mtag--mono">{p.tag.text}</span>}
-
-            <p class="aw-pcard-rule">{p.rule}</p>
+            <div class="aw-ledger-yes">
+              <p class="aw-ledger-yes-t"><span class="sr-only">Chosen: </span>{l.yes}</p>
+              <p class="aw-ledger-yes-b">{l.why}</p>
+              {l.tag && l.tag.kind === "pill" && <span class="aw-mtag aw-mtag--good">{l.tag.text}</span>}
+              {l.tag && l.tag.kind === "split" && (
+                <span class="aw-mtag-split">
+                  <span class="aw-mtag">{l.tag.parts![0]}</span>
+                  <span class="aw-mtag">{l.tag.parts![1]}</span>
+                </span>
+              )}
+              {l.tag && l.tag.kind === "toggle" && (
+                <span class="aw-mtag-toggle">
+                  <span class="aw-mtag-toggle-switch"><span class="aw-mtag-toggle-dot" /></span>
+                  {l.tag.text}
+                </span>
+              )}
+              {l.tag && l.tag.kind === "mono" && <span class="aw-mtag aw-mtag--mono aw-mtag--wrap">{l.tag.text}</span>}
+            </div>
           </div>
         ))}
       </div>
 
-      <p class="aw-tight aw-arch-intro">
-        Behind the screen, one system turns department budgets and data-protection rules into checks that run before any action goes through.
-      </p>
-
-      <div class="aw-arch" role="img" aria-label="Architecture diagram: Finance rules and country policies feed into a Control Plane Interceptor, which branches into Auto-Execute or Pause and Steer">
-        <div class="aw-arch-col">
-          <div class="aw-arch-node aw-arch-node--input">
-            <p class="aw-arch-node-k">Input</p>
-            <p class="aw-arch-node-v">Finance rules<br/><span class="aw-arch-mono">Q4 dept caps</span></p>
-          </div>
-          <div class="aw-arch-node aw-arch-node--input">
-            <p class="aw-arch-node-k">Input</p>
-            <p class="aw-arch-node-v">Country policies<br/><span class="aw-arch-mono">GDPR §4.2</span></p>
-          </div>
-        </div>
-
-        <svg class="aw-arch-wires aw-arch-wires--in" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 20 Q 30 20 30 50 Q 30 80 60 80" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M0 80 Q 30 80 30 50 Q 30 20 60 20" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-
-        <div class="aw-arch-node aw-arch-node--core">
-          <p class="aw-arch-node-k">Core</p>
-          <p class="aw-arch-node-v">Control Plane<br/>Interceptor</p>
-        </div>
-
-        <svg class="aw-arch-wires aw-arch-wires--out" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 20 Q 30 20 30 50 Q 30 80 60 80" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M0 80 Q 30 80 30 50 Q 30 20 60 20" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-
-        <div class="aw-arch-col">
-          <div class="aw-arch-node aw-arch-node--good">
-            <p class="aw-arch-node-k">Output</p>
-            <p class="aw-arch-node-v">Auto-execute<br/><span class="aw-arch-mono">REQ-843</span></p>
-          </div>
-          <div class="aw-arch-node aw-arch-node--warn">
-            <p class="aw-arch-node-k">Output</p>
-            <p class="aw-arch-node-v">Pause &amp; steer<br/><span class="aw-arch-mono">REQ-842</span></p>
-          </div>
-        </div>
-      </div>
-
-      <p class="aw-tight aw-arch-intro">
-        This is how I would structure the full system, not a diagram of something running in production. The check above sits inside five layers:
-      </p>
-      <div class="aw-layers">
-        <div class="aw-layer">
+      <h3 class="aw-h3">Where the decisions sit</h3>
+      <p class="aw-model-label">Proposed system model: conceptual architecture, not a deployed production architecture.</p>
+      <ol class="aw-layers" aria-label="Five-layer proposed system model">
+        <li class="aw-layer">
           <p class="aw-layer-n">01</p>
-          <p class="aw-layer-k">Agents do the work</p>
-          <p class="aw-layer-v">Procurement, finance and security agents carry out tasks.</p>
-        </div>
-        <div class="aw-layer">
+          <p class="aw-layer-k">Agent execution</p>
+          <p class="aw-layer-v">The agent proposes an action.</p>
+        </li>
+        <li class="aw-layer">
           <p class="aw-layer-n">02</p>
-          <p class="aw-layer-k">Catch the request</p>
-          <p class="aw-layer-v">The interception layer records what the agent wants to do, which agent is asking, why, and in what context.</p>
-        </div>
-        <div class="aw-layer">
+          <p class="aw-layer-k">Interception</p>
+          <p class="aw-layer-v">The action is captured before consequential execution, with the agent's identity, intent and context.</p>
+        </li>
+        <li class="aw-layer">
           <p class="aw-layer-n">03</p>
-          <p class="aw-layer-k">Check the rules</p>
-          <p class="aw-layer-v">Fixed checks against budget, where data may be stored (data residency), permissions and risk level.</p>
-        </div>
-        <div class="aw-layer">
+          <p class="aw-layer-k">Policy &amp; risk evaluation</p>
+          <p class="aw-layer-v">Permissions, budget, policy and context are evaluated deterministically.</p>
+        </li>
+        <li class="aw-layer">
           <p class="aw-layer-n">04</p>
-          <p class="aw-layer-k">Decide, or ask a person</p>
-          <p class="aw-layer-v">Safe actions run and are logged. The rest pause, show the evidence, and are checked again after any change.</p>
-        </div>
-        <div class="aw-layer">
+          <p class="aw-layer-k">Decision &amp; intervention</p>
+          <p class="aw-layer-v">The action proceeds, is constrained, requires authorization, or is blocked.</p>
+        </li>
+        <li class="aw-layer">
           <p class="aw-layer-n">05</p>
-          <p class="aw-layer-k">Keep a record</p>
-          <p class="aw-layer-v">What was decided, under which rule version, who stepped in and what happened, so every decision can be traced.</p>
-        </div>
-      </div>
+          <p class="aw-layer-k">Audit &amp; learning</p>
+          <p class="aw-layer-v">The decision, reason and outcome can be recorded and reviewed.</p>
+        </li>
+      </ol>
+      <p class="aw-tight aw-mb0">
+        Two parts of this model are unresolved. Delegated authority (who grants an agent which permissions, and for how long) sits inside Layer 03 for now and needs its own explicit treatment. Verifying that an approved action executed as authorized is not designed; the prototype's "Executed &amp; Verified" receipt is simulated. Both are open problems in section 08.
+      </p>
     </section>
 
-    <!-- 05. Autonomy spectrum -->
-    <section id="s-autonomy" class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">05 &middot; What agents can do alone</SectionLabel>
-      <h2>Deciding what an agent can do on its own.</h2>
+    <!-- 04. Decision model: autonomy levels + the routing table -->
+    <section id="s-model" class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">04 &middot; Decision model</SectionLabel>
+      <h2>Four autonomy levels, routed by rules, not by confidence.</h2>
       <p class="aw-tight">
-        This is a model I designed, not something running in production. Whether an agent can act alone should never depend on how confident the AI sounds. It depends on the rules, the risk and the agent's permissions.
+        The autonomy level is an output, not an input. The engine checks the same conditions in the same order: is the action inside the agent's granted permissions, does it fit policy (budget, data residency, vendor list), and does it clear the risk threshold for its category. It returns a route, a reason code and the evidence.
       </p>
+
       <div class="aw-autonomy">
         <div class="aw-autolevel aw-autolevel--1">
           <p class="aw-autolevel-n">Level 1</p>
-          <p class="aw-autolevel-k">Runs on its own</p>
-          <p class="aw-autolevel-v">Low-risk actions within the agent's permissions, budget and rules go ahead without a person.</p>
-          <p class="aw-autolevel-ex">Example: REQ-843, a renewal within Q4 budget.</p>
+          <p class="aw-autolevel-k">Autonomous execution</p>
+          <p class="aw-autolevel-v">Within approved permissions, budgets and policies.</p>
+          <p class="aw-autolevel-route">Proceeds</p>
         </div>
         <div class="aw-autolevel aw-autolevel--2">
-          <p class="aw-autolevel-n">Level 2</p>
-          <p class="aw-autolevel-k">Runs with safeguards</p>
-          <p class="aw-autolevel-v">Actions that need an extra check, monitoring or a limit go ahead once those safeguards are in place.</p>
-          <p class="aw-autolevel-ex">Example: a renewal capped at a 6-month pilot, with data kept in the EU.</p>
+          <p class="aw-autolevel-n">Level 2 &middot; designed</p>
+          <p class="aw-autolevel-k">Supervised execution</p>
+          <p class="aw-autolevel-v">A minor issue with a known, safe, reversible constraint.</p>
+          <p class="aw-autolevel-route">Constrained, then re-evaluated</p>
         </div>
         <div class="aw-autolevel aw-autolevel--3">
           <p class="aw-autolevel-n">Level 3</p>
-          <p class="aw-autolevel-k">Needs a person's approval</p>
-          <p class="aw-autolevel-v">Actions with real financial, privacy or business impact pause until an authorised person signs off.</p>
-          <p class="aw-autolevel-ex">Example: REQ-842, $12k over budget with a transfer conflict.</p>
+          <p class="aw-autolevel-k">Human authorization</p>
+          <div class="aw-autolevel-branch">
+            <p class="aw-autolevel-v"><b>Adjustable constraint.</b> A person with authority approves or adjusts.</p>
+          </div>
+          <div class="aw-autolevel-branch aw-autolevel-branch--hard">
+            <p class="aw-autolevel-v"><b>Hard policy conflict.</b> Not approvable. Remediate, then re-evaluate.</p>
+          </div>
         </div>
         <div class="aw-autolevel aw-autolevel--4">
-          <p class="aw-autolevel-n">Level 4</p>
+          <p class="aw-autolevel-n">Level 4 &middot; designed</p>
           <p class="aw-autolevel-k">Block and escalate</p>
-          <p class="aw-autolevel-v">Prohibited actions, requests the agent has no authority for, and unresolved critical risks can't go ahead. They go to someone more senior instead.</p>
-          <p class="aw-autolevel-ex">Example: a request outside any approved vendor or budget category.</p>
+          <p class="aw-autolevel-v">Outside granted permissions, or a critical boundary.</p>
+          <p class="aw-autolevel-route">Denied and escalated</p>
         </div>
       </div>
-    </section>
 
-    <!-- 06. Decision model -->
-    <section id="s-decision" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">06 &middot; How decisions are made</SectionLabel>
-      <h2>Fixed rules decide. The AI only explains.</h2>
-      <p class="aw-tight">
-        The autonomy level is a result, not a setting. A rules engine checks the same conditions in the same order every time: is the action within the agent's permissions, does it fit company policy on budget, data location and approved vendors, and is it below the risk limit for its category? Same input, same answer. That is what makes it a deterministic policy engine.
-      </p>
-      <p class="aw-tight">
-        The engine returns a structured decision: a status, a reason code and the evidence. The AI never makes the call and never invents a reason. It reads that output and writes the plain-English version the reviewer sees in the evidence drawer.
-      </p>
-      <p class="aw-tight">
-        In the prototype, I wrote the drawer text; no connected model generates it. This section describes the intended design, not something the prototype runs end to end.
-      </p>
-      <div class="aw-decision">
-        <div class="aw-decision-row aw-decision-row--1">
-          <p class="aw-decision-cond"><b>If</b> the action is within budget, the vendor is approved, and no rule is flagged</p>
-          <p class="aw-decision-out">Goes ahead automatically</p>
-          <p class="aw-decision-why">Nothing crossed a limit, so there is nothing for a person to review.</p>
-        </div>
-        <div class="aw-decision-row aw-decision-row--2">
-          <p class="aw-decision-cond"><b>If</b> a minor risk has a known safeguard, like a shorter contract or narrower data access</p>
-          <p class="aw-decision-out">The agent applies the safeguard, then goes ahead</p>
-          <p class="aw-decision-why">The agent sets the limit itself, within what the rules already allow. The engine checks the changed request again before it runs, and never takes the agent's word that the limit was applied.</p>
-        </div>
-        <div class="aw-decision-row aw-decision-row--3">
-          <p class="aw-decision-tag">Can be approved</p>
-          <p class="aw-decision-cond"><b>If</b> the budget limit is exceeded, but the vendor, category and data handling are all allowed</p>
-          <p class="aw-decision-out">Pauses for a named person to approve or adjust</p>
-          <p class="aw-decision-why">This is a spending limit, not a legal rule. Someone with the right authority can approve the amount as it is, or send it back lower.</p>
-        </div>
-        <div class="aw-decision-row aw-decision-row--3b">
-          <p class="aw-decision-tag">Hard rule, can't be approved as is</p>
-          <p class="aw-decision-cond"><b>If</b> a hard rule is broken, such as moving personal data out of the EU with no legal basis or safeguard in place</p>
-          <p class="aw-decision-out">Pauses, but cannot be approved as written</p>
-          <p class="aw-decision-why">Approving it would mean approving the violation, not just the spend. The only way through is a fix that removes the conflict, like keeping the vendor's hosting in the EU.</p>
-        </div>
-        <div class="aw-decision-row aw-decision-row--4">
-          <p class="aw-decision-cond"><b>If</b> the action is outside the agent's permissions, outside any approved vendor or budget category, or carries an unresolved critical risk</p>
-          <p class="aw-decision-out">Blocked and escalated</p>
-          <p class="aw-decision-why">No rule allows it. It goes to someone with more authority than the original approver, not back to the agent.</p>
-        </div>
-        <div class="aw-decision-row aw-decision-row--5">
-          <p class="aw-decision-cond"><b>If</b> the rules engine is unreachable, the request is missing information, or two rules conflict</p>
-          <p class="aw-decision-out">Held for a person</p>
-          <p class="aw-decision-why">When the system can't settle something, it doesn't guess. It defaults to a person, never to approval.</p>
+      <div class="aw-router" data-router>
+        <p class="aw-router-k">Route a request through the table</p>
+        <div class="aw-router-chips">
+          {ROUTES.map((r) => (
+            <button type="button" class="aw-router-chip" data-route={r.to} aria-pressed="false">{r.label}</button>
+          ))}
         </div>
       </div>
-      <p class="aw-tight">
-        REQ-842 hits two rows at once. The $12,000 overage is the budget row, so it pauses for Dana instead of being blocked or approved unseen. The data-location conflict is the hard-rule row: no approval clears it, only the EU-only hosting fix in the steering panel. Dana sees the decision in three places: the queue status ("Awaiting authorization", not a generic "pending"), the evidence drawer citing the exact rule and contract clause, and the status chip on the request.
+
+      <div class="aw-dec-list">
+        {DECISIONS.map((d) => (
+          <details class={`aw-dec aw-dec--${d.cls}`} data-dec={d.id}>
+            <summary class="aw-dec-sum">
+              <span class="aw-dec-level">{d.level}<span class="aw-dec-tag"> &middot; {d.tag}</span></span>
+              <span class="aw-dec-cond"><b>If</b> {d.cond}</span>
+              <span class="aw-dec-out">{d.out}</span>
+              <span class="aw-dec-ex">{d.ex}</span>
+            </summary>
+            <div class="aw-dec-why">
+              <div class="aw-dec-grid">
+                <div>
+                  <p class="aw-dec-why-k">The reviewer</p>
+                  <p>{d.human}</p>
+                </div>
+                <div>
+                  <p class="aw-dec-why-k">What happens next</p>
+                  <p>{d.next}</p>
+                </div>
+                <div>
+                  <p class="aw-dec-why-k">Why</p>
+                  <p>{d.why}</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p class="aw-tight aw-dec-hint">Each row opens to show what the reviewer can change, what happens next, and why.</p>
+
+      <div class="aw-fork">
+        <p class="aw-fork-k">REQ-842 is two issues, routed separately</p>
+        <div class="aw-fork-cols">
+          <div class="aw-fork-col aw-fork-col--adj">
+            <p class="aw-fork-tag">Adjustable constraint</p>
+            <p class="aw-fork-t">$12,000 over the Q4 budget</p>
+            <ol class="aw-fork-steps">
+              <li>Held for a person with budget authority</li>
+              <li>Approve, or adjust: a 6-month pilot at $21,000</li>
+              <li>Re-evaluated</li>
+            </ol>
+          </div>
+          <div class="aw-fork-col aw-fork-col--hard">
+            <p class="aw-fork-tag">Hard policy conflict</p>
+            <p class="aw-fork-t">Potential GDPR Chapter V transfer conflict</p>
+            <ol class="aw-fork-steps">
+              <li>Not approvable as written</li>
+              <li>Remediate: US-only scope or an EU-isolated tenant. Or request a DPO waiver, which stays blocked</li>
+              <li>Re-evaluated</li>
+            </ol>
+          </div>
+        </div>
+        <p class="aw-fork-foot">Approval unlocks only when both routes are clear. In the prototype, turning on one fix leaves the request Blocked.</p>
+      </div>
+      <p class="aw-tight aw-note">
+        The rules in the prototype are authored, not a production policy engine, and the explanations are written copy, not generated by a live model.
       </p>
-      <p class="aw-tight"><b>What this model doesn't handle yet.</b> Three open gaps, named here rather than implied as covered:</p>
-      <ul class="aw-metrics">
-        <li><b>A formal exception path.</b> Someone with legal authority who could override a hard rule and put their name on it. I haven't designed who that is, how to stop exceptions becoming the norm, or how they would be audited differently from an ordinary approval.</li>
-        <li><b>Delegated authority.</b> Who gave this agent its permissions, and for how long. Today that sits inside the rule checks (layer 03) rather than as its own layer.</li>
-        <li><b>Checking after the action.</b> Approval authorises an action; it doesn't prove the action ran as approved. Nothing yet compares what Dana signed off (vendor, amount, terms) with what actually ran.</li>
-      </ul>
     </section>
 
-    <!-- 04. Interactive UI teardown -->
+    <!-- 05. The workspace: anatomy + design iterations -->
     <section id="s-craft" class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">07 &middot; The review screen</SectionLabel>
-      <h2>How the review screen is put together.</h2>
-      <p class="aw-tight">Click a pin to open the decision behind it.</p>
+      <SectionLabel icon="craft">05 &middot; The workspace</SectionLabel>
+      <h2>One screen answers what Dana needs before she decides.</h2>
+      <p class="aw-tight">What is the agent trying to do, why was it held, what does it cost, which policy is involved, what can she change, and what happens after. Click a pin for the decision behind each part.</p>
 
       <HotspotInspector
         client:visible
         imageSrc={`${IMG}/anatomy-annotated.png`}
-        imageAlt="Agent Control Plane workspace with the evidence drawer open, four numbered hotspots over the triage queue, risk card, evidence drawer and steering panel"
+        imageAlt="Agent Control Plane workspace with the evidence drawer open, four numbered hotspots over the case tabs, risk card, evidence drawer and steering panel"
         pins={PINS}
       />
-    </section>
 
-    <!-- 05. Visual evolution: before/after slider -->
-    <section id="s-evolution" class="r-case-section" data-reveal>
-      <SectionLabel icon="judgment">08 &middot; Designing with AI</SectionLabel>
-      <h2>What I changed from the AI-generated first draft.</h2>
-      <p class="aw-tight">AI builds fast, but its first instinct is to put every piece of data on screen. Drag the slider to see how I cut 14 rows of engineering detail, replaced blocking pop-ups with a slide-over drawer, and added fix toggles.</p>
+      <h3 class="aw-h3">From earlier exploration to refined concept</h3>
+      <p class="aw-tight">The earliest build put every field on screen. Drag the slider to compare. These are design iterations on the prototype, not a measured usability result.</p>
 
       <BeforeAfterShowcase
         client:visible
         beforeSrc="/images/acp-draft-1.png"
         afterSrc="/images/acp-final.webp"
         pins={[
-          { x: 35, y: 9, label: "Sorts the risky requests from the safe ones automatically." },
-          { x: 89, y: 52, label: "Shows the legal proof in a slide-over panel instead of a blocking pop-up." },
-          { x: 49, y: 54, label: "Turns a dead-end rejection into a one-click fix." },
+          { x: 35, y: 9, label: "Groups requests by priority instead of listing every event." },
+          { x: 89, y: 52, label: "Evidence in a slide-over panel instead of a blocking modal." },
+          { x: 49, y: 54, label: "Remediation controls instead of a dead-end rejection." },
         ]}
       />
 
-      <div class="bas-delta">
+      <div class="bas-delta aw-delta-2">
         <div class="bas-delta-col">
-          <p class="bas-delta-k">Screen layout</p>
-          <p class="bas-delta-v"><span class="bas-delta-from">14 dense log rows</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">3 clear priority groups</span></p>
+          <p class="bas-delta-k">Earlier exploration</p>
+          <p class="aw-delta-v">14 dense rows, a blocking modal and a dead-end rejection path.</p>
         </div>
         <div class="bas-delta-col">
-          <p class="bas-delta-k">Reading contracts</p>
-          <p class="bas-delta-v"><span class="bas-delta-from">Blocking pop-up window</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">Slide-over proof drawer</span></p>
-        </div>
-        <div class="bas-delta-col">
-          <p class="bas-delta-k">Fixing mistakes</p>
-          <p class="bas-delta-v"><span class="bas-delta-from">Dead-end Reject button</span><span class="bas-delta-arrow">&rarr;</span><span class="bas-delta-to">One-click fix toggles</span></p>
+          <p class="bas-delta-k">Refined concept</p>
+          <p class="aw-delta-v aw-delta-v--to">Three priority groups, a slide-over evidence panel and contextual remediation controls.</p>
         </div>
       </div>
     </section>
 
-    <!-- 06. Working product: live prototype -->
-    <section id="s-product" class="r-case-section" data-reveal>
-      <SectionLabel icon="film">09 &middot; Working prototype</SectionLabel>
-      <h2>Try the working prototype.</h2>
+    <!-- 06. Try it: live prototype -->
+    <section id="s-try" class="r-case-section" data-reveal>
+      <SectionLabel icon="film">06 &middot; Try it</SectionLabel>
+      <h2>Be Dana for a minute. Clear REQ-842 without rejecting it.</h2>
       <p class="aw-tight">
-        A working concept prototype built for this case study, not a production deployment. It shows the full decision flow, with no real finance or procurement system behind it.
+        A working concept prototype, built in code with Claude Code. It runs on authored data and simulated systems: no live model, and no connected finance or procurement backend.
       </p>
 
-      <div class="aw-lifecycle">
-        {["Evaluating", "Policy conflict detected", "Awaiting authorization", "Remediation selected", "Re-evaluating", "Approved", "Blocked", "Escalated"].map((s) => (
-          <span class="aw-lifecycle-state">{s}</span>
-        ))}
-      </div>
-
-      <div class="aw-steps">
-        <span class="aw-step"><span class="aw-step-n">1</span>Click <code>REQ-842</code> in the queue</span>
-        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-        <span class="aw-step"><span class="aw-step-n">2</span>Click <code>[DPA §4.2]</code> to inspect the vendor's data clause</span>
-        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-        <span class="aw-step"><span class="aw-step-n">3</span>Turn on a fix to clear the block</span>
-      </div>
+      <p class="aw-tight">Open REQ-842 from the queue, inspect the DPA clause, turn on both steering fixes, then approve the $21,000 pilot plan. Also try the Low confidence tab, which escalates REQ-844 to Legal, and the Simulate menu, where a timed-out check fails closed.</p>
 
       <div class="aw-embed">
         <div class="aw-embed-bar">
@@ -656,246 +732,225 @@ const PINS: Pin[] = [
           <iframe src={PROTOTYPE_URL} title="Agent Control Plane live prototype" loading="lazy"></iframe>
         </div>
       </div>
+
+      <p class="aw-lifecycle-k">Lifecycle states, and how to reach each one in the prototype</p>
+      <ol class="aw-life">
+        {LIFECYCLE.map((l, i) => (
+          <li class="aw-life-row">
+            <span class="aw-life-n">{i + 1}</span>
+            <span class="aw-life-s">{l.s}</span>
+            <span class="aw-life-how">{l.how}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="aw-tight aw-note aw-life-note">
+        All eight are reachable. The prototype also has Rejected, Rolled back (within 15 minutes) and a degraded, fail-closed mode. Every state runs on authored data; none reaches a real external system.
+      </p>
     </section>
 
-    <!-- 10. Scenario coverage -->
-    <section id="s-scenarios" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">10 &middot; Scenario coverage</SectionLabel>
-      <h2>What the prototype actually proves, and what it doesn't yet.</h2>
+    <!-- 07. Scenario coverage + the worked-through REQ-845 -->
+    <section id="s-proof" class="r-case-section" data-reveal>
+      <SectionLabel icon="validated">07 &middot; What it proves</SectionLabel>
+      <h2>What the prototype demonstrates, and what it doesn't yet.</h2>
       <p class="aw-tight">
-        Eight scenarios a system like this has to handle, and where each one stands. Three are demonstrated, in the prototype or in a named example above. Three are described in the design but have no walkthrough built. One is designed in full below but not built. One, failure after approval, isn't covered yet.
+        Each scenario is labeled by the strongest evidence behind it, checked against the prototype rather than the design intent.
       </p>
+
       <div class="aw-scenarios">
-        <div class="aw-scenario aw-scenario--yes">
-          <span class="aw-scenario-status">Demonstrated</span>
-          <p class="aw-scenario-k">Safe action proceeds without interruption</p>
-          <p class="aw-scenario-v">REQ-843 renews within budget and runs automatically. See Principle 01 and Level 1 of the autonomy spectrum.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--yes">
-          <span class="aw-scenario-status">Demonstrated</span>
-          <p class="aw-scenario-k">Approval required, with a clear reason</p>
-          <p class="aw-scenario-v">The whole live prototype walkthrough: REQ-842 pauses, the evidence drawer names the exact budget and policy conflict.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--yes">
-          <span class="aw-scenario-status">Demonstrated</span>
-          <p class="aw-scenario-k">A fix is offered, not a dead end</p>
-          <p class="aw-scenario-v">The steering panel's EU-only scope and 6-month pilot cap toggles, working in the prototype.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--partial">
-          <span class="aw-scenario-status">Described only</span>
-          <p class="aw-scenario-k">Policy violation is blocked and explained</p>
-          <p class="aw-scenario-v">Named as Level 4 of the autonomy spectrum. No concrete blocked-and-explained example is built into the prototype itself.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--partial">
-          <span class="aw-scenario-status">Described only</span>
-          <p class="aw-scenario-k">Agent attempts to share restricted data</p>
-          <p class="aw-scenario-v">Shown today only as the data-location conflict inside REQ-842, not as its own scenario.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--partial">
-          <span class="aw-scenario-status">Described only</span>
-          <p class="aw-scenario-k">Escalation to a higher-authority approver</p>
-          <p class="aw-scenario-v">Named in Level 4 ("escalated"). No second-approver handoff is shown anywhere in the case study.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--designed">
-          <span class="aw-scenario-status">Designed, not built</span>
-          <p class="aw-scenario-k">Permission denied: agent exceeds its own authority</p>
-          <p class="aw-scenario-v">Worked through below as REQ-845. Not in the live prototype, which has no permission-denied state to click through.</p>
-        </div>
-        <div class="aw-scenario aw-scenario--no">
-          <span class="aw-scenario-status">Not yet covered</span>
-          <p class="aw-scenario-k">Execution failure after approval, and recovery</p>
-          <p class="aw-scenario-v">Nothing in the design addresses what happens if an approved action fails partway, or how the user would recover from it.</p>
-        </div>
+        {SCENARIOS.map((s) => (
+          <div class={`aw-scenario aw-scenario--${s.cls}`}>
+            <span class="aw-scenario-status">{s.status}</span>
+            <p class="aw-scenario-k">{s.k}</p>
+            <p class="aw-scenario-v">{s.v}</p>
+          </div>
+        ))}
       </div>
 
       <div class="aw-walkthrough">
-        <p class="aw-walkthrough-kicker">Worked through, not built: REQ-845</p>
-        <h3 class="aw-walkthrough-title">An agent asks for something it was never granted.</h3>
+        <p class="aw-walkthrough-kicker">Designed, not built: REQ-845</p>
+        <h3 class="aw-walkthrough-title">A human approval cannot grant an agent authority it was never given.</h3>
         <p class="aw-tight">
-          This scenario specifies the behaviour. It is not a state you can click through in the prototype above.
+          A worked-through scenario that specifies the behavior. It is not a state you can click through in the prototype.
         </p>
-        <div class="aw-steps">
-          <span class="aw-step"><span class="aw-step-n">1</span>Procurement Agent requests <code>payments.update_routing</code> for VectorScale AI's bank details</span>
-          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-          <span class="aw-step"><span class="aw-step-n">2</span>The interception layer checks the agent's permissions first, before any risk or rule check</span>
-          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-          <span class="aw-step"><span class="aw-step-n">3</span>Permission missing. Blocked, with no option to approve</span>
-        </div>
+        <p class="aw-tight">The Procurement Agent requests <code>payments.update_routing</code> to change VectorScale AI's bank details. Interception checks its permission set before policy or risk evaluation runs. Permission is absent, so the request is denied with no approval offered.</p>
         <div class="aw-decision aw-decision--compact">
           <div class="aw-decision-row aw-decision-row--4">
-            <p class="aw-decision-cond"><b>What the agent asked for</b><br />Change the payment routing and bank account on file for an approved vendor, VectorScale AI Enterprise.</p>
-            <p class="aw-decision-out">Blocked outright</p>
-            <p class="aw-decision-why"><b>Missing permission:</b> <code>payments.update_routing</code>, a Treasury-level capability. The Procurement Agent can request and renew contracts, not change where money is sent. <b>This is not a limit to raise.</b> No budget headroom or vendor trust changes a role boundary, which is why this never reaches the approval drawer REQ-842 uses.</p>
+            <p class="aw-decision-cond"><b>What the agent asked for</b><br />Change the payment routing and bank account on file for an approved vendor.</p>
+            <p class="aw-decision-out">Permission denied</p>
+            <p class="aw-decision-why"><b>Missing permission:</b> <code>payments.update_routing</code>, a Treasury capability. The Procurement Agent can request and renew contracts, not change where money is sent. <b>This is not a threshold to raise.</b> No budget headroom or vendor trust changes a role boundary, so the request never reaches the approval drawer REQ-842 uses.</p>
           </div>
         </div>
         <p class="aw-tight">
-          The block shows the legitimate next step: <b>request the capability</b>. That request goes to the identity administrator who manages agent permissions. Sending it grants nothing. It only starts a review that a person has to decide. No AI is involved at any point, because a permission check is a lookup against a list, not a judgement call.
+          The next step is shown in the denial itself: <b>request the capability</b>, routed to the identity administrator who manages agent permissions, as a separate request. Filing it grants nothing; a person decides. No language model is involved, since the check is a lookup against a role-scoped permission list.
         </p>
         <p class="aw-tight aw-walkthrough-log-intro">
-          The attempt is still recorded permanently, the same as an approved action:
-        </p>
-        <span class="aw-mtag aw-mtag--mono">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>
-        <p class="aw-tight aw-walkthrough-log-note">
-          A blocked attempt is evidence that the boundary held. It doesn't disappear once the request is refused.
+          The attempt is recorded for review: <span class="aw-mtag aw-mtag--mono">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>. Approving an action and granting an agent authority are different decisions, made by different people.
         </p>
       </div>
-
     </section>
 
-    <!-- 07. Reusable patterns + builder note -->
-    <section id="s-patterns" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">11 &middot; Reusable building blocks</SectionLabel>
-      <h2>Four UI patterns any AI product team can reuse.</h2>
-
-      <div class="aw-patterns">
-        <div class="aw-pattern">
-          <div class="aw-pattern-head">
-            <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.gitCompare} />
-            <p class="aw-pattern-k">Before-and-after impact check</p>
-          </div>
-          <div class="aw-diff-table">
-            <div class="aw-diff-row">
-              <span class="aw-diff-label">Spend</span>
-              <span class="aw-diff-from">$42,000</span>
-              <span class="aw-diff-arrow">&rarr;</span>
-              <span class="aw-diff-to">$21,000</span>
-            </div>
-            <div class="aw-diff-row">
-              <span class="aw-diff-label">Region</span>
-              <span class="aw-diff-from">US-East</span>
-              <span class="aw-diff-arrow">&rarr;</span>
-              <span class="aw-diff-to">EU-Frankfurt</span>
-            </div>
-          </div>
-          <p class="aw-pattern-body">Shows the exact financial and privacy change before money leaves the account.</p>
-        </div>
-
-        <div class="aw-pattern">
-          <div class="aw-pattern-head">
-            <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.scale} />
-            <p class="aw-pattern-k">Send unclear contracts to Legal</p>
-          </div>
-          <div class="aw-pattern-conf">
-            <span class="aw-pattern-conf-tag">REQ-844 &middot; how certain</span>
-            <span class="aw-pattern-conf-score">61%</span>
-          </div>
-          <div class="aw-pattern-conf-bar"><div class="aw-pattern-conf-bar-fill" style="width:61%"></div></div>
-          <span class="aw-mtag aw-mtag--warn">[REDACTED §7.3]</span>
-          <p class="aw-pattern-body">Flags missing contract text automatically and routes it to Legal instead of guessing.</p>
-        </div>
-
-        <div class="aw-pattern">
-          <div class="aw-pattern-head">
-            <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.network} />
-            <p class="aw-pattern-k">Agent handoff trail</p>
-          </div>
-          <div class="aw-pattern-chain">
-            <span class="aw-pattern-node aw-pattern-node--ok">&check; Buying Agent</span>
-            <span class="aw-pattern-arrow">&rarr;</span>
-            <span class="aw-pattern-node aw-pattern-node--ok">&check; Finance Agent</span>
-            <span class="aw-pattern-arrow">&rarr;</span>
-            <span class="aw-pattern-node aw-pattern-node--flag">! Security Flag</span>
-          </div>
-          <p class="aw-pattern-body">Shows which agent raised a warning, so the team knows where to look.</p>
-        </div>
-
-        <div class="aw-pattern">
-          <div class="aw-pattern-head">
-            <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.fileCheck} />
-            <p class="aw-pattern-k">Preview before the agent acts</p>
-          </div>
-          <div class="aw-diff-table">
-            <div class="aw-diff-row">
-              <span class="aw-diff-label">Intent</span>
-              <span class="aw-diff-to">Renew VectorScale, 12 mo.</span>
-            </div>
-            <div class="aw-diff-row">
-              <span class="aw-diff-label">Permissions</span>
-              <span class="aw-diff-to">spend.write, data.export</span>
-            </div>
-            <div class="aw-diff-row">
-              <span class="aw-diff-label">Policies</span>
-              <span class="aw-diff-to">Q4 cap, data residency</span>
-            </div>
-          </div>
-          <p class="aw-pattern-body">Shows what the agent is about to do, which permissions it needs and which rules apply, before it runs.</p>
-        </div>
-      </div>
-      <p class="aw-tight aw-pattern-note">
-        Reusable UX patterns, not a finished design system. Each still needs testing against a real backend and a live rules engine before reuse elsewhere.
-      </p>
-    </section>
-
-    <!-- 08. Future vision and roadmap -->
-    <section id="s-vision" class="r-case-section" data-reveal>
-      <SectionLabel icon="systems">12 &middot; Where this goes next</SectionLabel>
-      <h2>From one agent's controls to company-wide rules.</h2>
+    <!-- 08. Reflection: what's real, open problems, what's next -->
+    <section id="s-next" class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">08 &middot; What's real, what's next</SectionLabel>
+      <h2>What exists today, and the questions it leaves open.</h2>
       <p class="aw-tight">
-        Rules written once in a document can't keep up when both laws and AI agents change every week. Here is how this would grow.
+        A self-initiated concept, built without a research team, a usability lab or production data. Here is what it rests on, and what is still a hypothesis.
       </p>
+      <div class="aw-research-grid">
+        <div class="aw-research-col">
+          <p class="aw-research-k">Grounded in</p>
+          <p class="aw-research-v">How enterprise governance already works: policy engines, audit trails, approval routing, plus public GDPR Chapter V guidance.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Inferred problem</p>
+          <p class="aw-research-v">Once agents can spend money and move data, approval flows built for a human's pace stop working.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Design hypothesis</p>
+          <p class="aw-research-v">Showing the consequence and a pre-checked alternative resolves exceptions better than a block or a bare approval request.</p>
+        </div>
+        <div class="aw-research-col">
+          <p class="aw-research-k">Still to validate</p>
+          <p class="aw-research-v">All of it, with real finance and InfoSec reviewers, against a live policy engine.</p>
+        </div>
+      </div>
 
-      <div class="aw-timeline">
+      <h3 class="aw-h3">Four system questions still open</h3>
+      <p class="aw-tight">These are governance and system questions, not UI polish. Each needs further design and validation.</p>
+      <ol class="aw-gaps">
+        <li>
+          <p class="aw-gaps-t">Execution failure and recovery.</p>
+          <p>What happens when an action is approved but the external system fails? The prototype shows a success receipt and a manual 15-minute rollback, but no branch for a partial or failed execution.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">Execution verification.</p>
+          <p>How does the control plane verify the action executed exactly as authorized? The prototype's "3 systems verified" receipt is simulated; nothing compares what was approved with what actually ran.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">Formal exception authority.</p>
+          <p>Who can legally or organizationally override a hard policy, under what conditions, with what audit treatment? The prototype lets a reviewer request a DPO waiver, which keeps the request blocked; the authority model behind it is not designed.</p>
+        </li>
+        <li>
+          <p class="aw-gaps-t">Delegated authority.</p>
+          <p>Who grants an agent permission, for which actions, within what scope, and for how long? Today it sits inside Layer 03's checks rather than as its own model.</p>
+        </li>
+      </ol>
+
+      <h3 class="aw-h3">Proposed roadmap directions</h3>
+      <p class="aw-tight">Directions to explore, not committed releases. None is built beyond the mocks noted.</p>
+      <div class="aw-timeline aw-timeline--plan">
         {ROADMAP.map((r, i) => (
-          <div class={`aw-tstage aw-tstage--${r.phase.toLowerCase()}`}>
+          <div class="aw-tstage">
             <div class="aw-tstage-head">
               <div class="aw-tnode">
                 <svg class="aw-tnode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
               </div>
               {i < ROADMAP.length - 1 && <span class="aw-tconnector" aria-hidden="true" />}
             </div>
-            <span class={`aw-phase aw-phase--${r.phase.toLowerCase()}`}>{r.phase}</span>
-            <p class="aw-tstage-tag">{r.phaseLabel}</p>
+            <span class="aw-phase">Phase {i + 1}</span>
+            <p class="aw-tstage-tag">{r.headline}</p>
             <p class="aw-tstage-copy">{r.copy}</p>
           </div>
         ))}
       </div>
-    </section>
 
-    <!-- 11. Research, assumptions, scope -->
-    <section id="s-research" class="r-case-section" data-reveal>
-      <SectionLabel icon="validated">13 &middot; Assumptions &amp; scope</SectionLabel>
-      <h2>Research, assumptions and validation.</h2>
-      <p class="aw-tight">
-        I built this on my own, with AI helping me move faster. There was no research team, no usability lab and no production data. So here is what the project is based on, and what is still a guess:
-      </p>
-      <div class="aw-research-grid">
-        <div class="aw-research-col">
-          <p class="aw-research-k">Grounded in</p>
-          <p class="aw-research-v">How enterprise controls already work elsewhere: rules engines, audit trails and approval routing, plus public GDPR Chapter V guidance.</p>
-        </div>
-        <div class="aw-research-col">
-          <p class="aw-research-k">Inferred problem</p>
-          <p class="aw-research-v">Once agents can spend money and move data, approval flows built for a person's pace stop working.</p>
-        </div>
-        <div class="aw-research-col">
-          <p class="aw-research-k">Design hypothesis</p>
-          <p class="aw-research-v">Show someone the risk and a fix already worked out, and they will resolve it faster than if you just block them.</p>
-        </div>
-        <div class="aw-research-col">
-          <p class="aw-research-k">Still to validate</p>
-          <p class="aw-research-v">All of it, with real finance and security reviewers, connected to a live rules engine.</p>
-        </div>
-      </div>
-      <p class="aw-tight aw-research-metrics-intro">What I'd want to measure, if this ever got there. None of this has happened yet:</p>
+      <p class="aw-tight aw-research-metrics-intro">Proposed validation measures. None has been measured:</p>
       <ul class="aw-metrics">
-        <li>How long it takes to resolve an exception.</li>
-        <li>What share of policy-compliant actions get through without a human.</li>
-        <li>How often the system flags something that turns out fine (false positives).</li>
-        <li>How often a suggested fix actually gets used.</li>
-        <li>How many decisions end up with a complete audit trail.</li>
+        <li>Exception resolution time.</li>
+        <li>Share of compliant actions that proceed without human intervention.</li>
+        <li>False-positive intervention rate.</li>
+        <li>Remediation adoption.</li>
+        <li>Audit trail completeness.</li>
       </ul>
-      <p class="aw-tight">
-        <b>My role:</b> I owned this end to end: strategy, problem framing, UX architecture, interaction design, and building the working prototype with AI assistance. Nothing has shipped to a real customer, so there is no adoption number or business outcome to report.
-      </p>
-    </section>
 
-    <!-- 7. Builder note -->
-    <section class="r-case-section" data-reveal>
+      <details class="rd aw-rd">
+        <summary>Four reusable UX patterns explored through this concept</summary>
+        <div class="rd-body">
+          <div class="aw-patterns">
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.gitCompare} />
+                <p class="aw-pattern-k">Before-and-after impact check</p>
+              </div>
+              <div class="aw-diff-table">
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Spend</span>
+                  <span class="aw-diff-from">$42,000</span>
+                  <span class="aw-diff-arrow">&rarr;</span>
+                  <span class="aw-diff-to">$21,000</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Region</span>
+                  <span class="aw-diff-from">US-East</span>
+                  <span class="aw-diff-arrow">&rarr;</span>
+                  <span class="aw-diff-to">EU-Frankfurt</span>
+                </div>
+              </div>
+              <p class="aw-pattern-body">Shows the financial and data change a remediation makes before anything executes. In the prototype, the pre-flight diff.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.scale} />
+                <p class="aw-pattern-k">Low-confidence legal routing</p>
+              </div>
+              <div class="aw-pattern-conf">
+                <span class="aw-pattern-conf-tag">REQ-844 &middot; extraction confidence</span>
+                <span class="aw-pattern-conf-score">61%</span>
+              </div>
+              <div class="aw-pattern-conf-bar"><div class="aw-pattern-conf-bar-fill" style="width:61%"></div></div>
+              <span class="aw-mtag aw-mtag--warn">[REDACTED §7.3]</span>
+              <p class="aw-pattern-body">When key contract text is missing and confidence falls below the floor, the request routes to Legal instead of guessing.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.network} />
+                <p class="aw-pattern-k">Step-by-step agent handoff</p>
+              </div>
+              <div class="aw-pattern-chain">
+                <span class="aw-pattern-node aw-pattern-node--ok">&check; FinOps</span>
+                <span class="aw-pattern-arrow">&rarr;</span>
+                <span class="aw-pattern-node aw-pattern-node--flag">! InfoSec</span>
+                <span class="aw-pattern-arrow">&rarr;</span>
+                <span class="aw-pattern-node">Ops: locked</span>
+              </div>
+              <p class="aw-pattern-body">Shows which agent in the chain raised the flag, and holds the agents downstream of it.</p>
+            </div>
+
+            <div class="aw-pattern">
+              <div class="aw-pattern-head">
+                <svg class="aw-pattern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.fileCheck} />
+                <p class="aw-pattern-k">Policy-aware action preview</p>
+              </div>
+              <div class="aw-diff-table">
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Intent</span>
+                  <span class="aw-diff-to">Renew VectorScale, 12 mo.</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Permissions</span>
+                  <span class="aw-diff-to">spend.write, data.export</span>
+                </div>
+                <div class="aw-diff-row">
+                  <span class="aw-diff-label">Policies</span>
+                  <span class="aw-diff-to">Q4 cap, data residency</span>
+                </div>
+              </div>
+              <p class="aw-pattern-body">Shows what the agent is about to do, which permissions it needs, and which policies constrain it, before it executes.</p>
+            </div>
+          </div>
+          <p class="aw-tight aw-pattern-note aw-mb0">
+            Patterns explored in one concept, not a finished design system or component library. Each needs validation against real policy engines, enterprise permissions and backend behavior.
+          </p>
+        </div>
+      </details>
+
       <div class="aw-footer-card">
-        <p class="aw-footer-k">Builder note</p>
-        <h3 class="aw-footer-title">Why I built this in code, not just Figma.</h3>
+        <p class="aw-footer-k">My role</p>
+        <h3 class="aw-footer-title">Product direction, system behavior and a working prototype, built in code.</h3>
         <p class="aw-footer-body">
-          Static Figma frames can't show how annoying 50 alerts feel, or whether a slide-over drawer actually saves time. Building a working prototype in Claude Code let me test real numbers, break my own assumptions and check that the interaction worked.
+          I defined the problem framing, product direction, system and UX approach, interaction model, and the working concept prototype, built with Claude Code. Building in code let me test behavior static frames hide: how a held request recomputes when a constraint changes, and what failing closed looks like to the person waiting. It is a self-initiated concept. No customer has used it, so there are no adoption or business results to report.
         </p>
       </div>
     </section>
@@ -903,21 +958,6 @@ const PINS: Pin[] = [
 </Base>
 
 <style>
-  /* on-ramp, same pattern as the Design Ops case study's "In short" block */
-  .aw-tldr-section { padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-  .aw-tldr {
-    border-left: 3px solid var(--color-ink);
-    padding: 0.35rem 0 0.35rem 1.6rem;
-    max-width: 42rem;
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-  .aw-tldr-k {
-    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--color-ink-3);
-  }
-  .aw-tldr-b {
-    font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink); margin: 0;
-  }
 
   .aw-hero { padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3rem); }
   .aw-eyebrow {
@@ -957,20 +997,6 @@ const PINS: Pin[] = [
   @media (prefers-reduced-motion: reduce) { .aw-hero-frame img { animation: none; } }
   .aw-hero-caption { margin: 0.9rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3); }
 
-  /* A small "this is live" tell over the Blocked status in the hero shot,
-     the same breathing-dot language as the timeline's NOW node. */
-  .aw-hero-live { position: absolute; width: 0; height: 0; }
-  .aw-hero-live-dot {
-    position: absolute; width: 0.5rem; height: 0.5rem; border-radius: 50%;
-    background: #b8604f; box-shadow: 0 0 0 0 rgba(184, 96, 79, 0.55);
-    animation: aw-hero-live-ping 2s ease-out infinite;
-  }
-  @keyframes aw-hero-live-ping {
-    0% { box-shadow: 0 0 0 0 rgba(184, 96, 79, 0.55); }
-    70% { box-shadow: 0 0 0 9px rgba(184, 96, 79, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(184, 96, 79, 0); }
-  }
-  @media (prefers-reduced-motion: reduce) { .aw-hero-live-dot { animation: none; } }
 
   /* Progress rail: a thin fixed strip of dots down the right edge marking
      which of the 8 sections is in view. Desktop only; there's no room
@@ -1137,14 +1163,6 @@ const PINS: Pin[] = [
   }
   .aw-scenario-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
   .aw-scenario-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
-  .aw-scenario--yes .aw-scenario-status { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 35%, var(--color-border)); }
-  .aw-scenario--partial .aw-scenario-status { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); }
-  .aw-scenario--no .aw-scenario-status { color: #b8604f; border-color: color-mix(in srgb, #b8604f 35%, var(--color-border)); }
-  /* A fourth status, distinct from both "Demonstrated" (live in the
-     prototype) and "Described only" (named in passing): this one has a
-     full worked-through spec below it, just not a clickable state in the
-     embedded app. Plum keeps it visually apart from the other three. */
-  .aw-scenario--designed .aw-scenario-status { color: #8a6a9e; border-color: color-mix(in srgb, #8a6a9e 35%, var(--color-border)); }
 
   /* Permission-denied walkthrough: reuses the step-chip and decision-row
      patterns from the Decision model and Working product sections above,
@@ -1235,7 +1253,7 @@ const PINS: Pin[] = [
   .aw-compete-cat {
     font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em;
     color: var(--color-ink); margin: 0;
-    line-height: 1.3; min-height: calc(1.3em * 2); display: flex; align-items: flex-end;
+    line-height: 1.3; min-height: calc(1.7em * 2); display: flex; align-items: flex-end;
   }
   /* height (not min-height), and no margin-top: auto on the divider below:
      that auto margin was bottom-anchoring "Why it fails" to the card's
@@ -1247,9 +1265,12 @@ const PINS: Pin[] = [
      card's header lands at the same fixed offset regardless of either
      text's length. */
   .aw-compete-does-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.35rem; }
-  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; height: calc(1.5em * 3 + 1px); overflow: hidden; }
+  /* min-height, not a clipped fixed height: the section's `p` rule wins on
+     size and leading here, so a fixed 3-line box was cutting off the third
+     line at ~1024px. Three lines' worth still keeps the row aligned. */
+  .aw-compete-does { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; min-height: calc(1.7em * 3); }
   .aw-compete-blind { padding-top: 0.7rem; border-top: 1px dashed var(--color-border); margin-top: 0; }
-  .aw-compete-blind-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b8604f; margin: 0 0 0.35rem; }
+  .aw-compete-blind-k { font-family: var(--font-mono); font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2e63e0; margin: 0 0 0.35rem; }
   .aw-compete-blind-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
 
   .aw-core {
@@ -1257,7 +1278,7 @@ const PINS: Pin[] = [
     background: color-mix(in srgb, #2e63e0 5%, var(--color-surface));
   }
   .aw-core-badge { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2e63e0; margin: 0 0 0.9rem; }
-  .aw-core-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.35; color: var(--color-ink); margin: 0 0 0.9rem; max-width: 42rem; }
+  .aw-core-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.35; color: var(--color-ink); margin: 0; max-width: 42rem; }
   .aw-core-body { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; max-width: 42rem; }
 
   /* 03. Principle + micro-UI strip (a column rhythm, not boxed cards,
@@ -1338,7 +1359,6 @@ const PINS: Pin[] = [
   .aw-step code {
     font-family: var(--font-mono); font-size: 0.75rem; padding: 0.1rem 0.35rem;
     border-radius: 0.3rem; background: var(--color-border); color: var(--color-ink);
-    overflow-wrap: anywhere;
   }
   .aw-step-n {
     flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%;
@@ -1426,17 +1446,11 @@ const PINS: Pin[] = [
   .aw-tstage:nth-child(2) .aw-tconnector { transition-delay: 430ms; }
   @media (prefers-reduced-motion: reduce) { .aw-tconnector { transition: none; } }
 
-  /* NEXT: the nearest unbuilt phase. Solid outline in the accent colour,
-     no glow or pulse: none of this is live yet, so nothing here should
-     read as if it is. */
-  .aw-tstage--next .aw-tnode { border-color: #2e63e0; border-width: 2px; }
+  /* NEXT / FUTURE phase styles from the live page are unused here: the
+     draft draws every phase as a plan (see .aw-timeline--plan). */
+  .aw-tstage--next .aw-tnode { border-color: #2e63e0; }
   .aw-tstage--next .aw-tnode-icon { color: #2e63e0; }
-  .aw-tstage--next .aw-tconnector { background: linear-gradient(90deg, #2e63e0, color-mix(in srgb, #2e63e0 50%, var(--color-border))); }
-
-  /* LATER: committed direction, further out. Dotted connector. */
-  .aw-tstage--later .aw-tnode { border-color: color-mix(in srgb, #2e63e0 55%, var(--color-border)); }
-  .aw-tstage--later .aw-tnode-icon { color: color-mix(in srgb, #2e63e0 55%, var(--color-ink-2)); }
-  .aw-tstage--later .aw-tconnector { background-image: linear-gradient(90deg, color-mix(in srgb, #2e63e0 60%, var(--color-border)) 0 6px, transparent 6px 12px); background-size: 12px 1px; background-color: transparent; }
+  .aw-tstage--next .aw-tconnector { background-image: linear-gradient(90deg, color-mix(in srgb, #2e63e0 60%, var(--color-border)) 0 6px, transparent 6px 12px); background-size: 12px 1px; background-color: transparent; }
 
   /* FUTURE: a vision, drawn dashed to say so. */
   .aw-tstage--future .aw-tnode { border-style: dashed; }
@@ -1466,42 +1480,381 @@ const PINS: Pin[] = [
   .aw-footer-k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.75rem; }
   .aw-footer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.75rem; }
   .aw-footer-body { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; max-width: 36rem; }
+
+
+  /* ════════════════════════════════════════════════════════════════
+     Draft-only additions. Everything above this line is carried over
+     from agent-control-plane.astro unchanged, so both versions share
+     one visual language; everything below is new for the storytelling
+     rewrite. Only opacity and transform animate.
+     ════════════════════════════════════════════════════════════════ */
+
+  .aw-mb0 { margin-bottom: 0 !important; }
+  .aw-h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.125rem;
+    letter-spacing: -0.01em; color: var(--color-ink); margin: 2.75rem 0 0.9rem;
+  }
+  .aw-note { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; }
+
+  /* "What's real here": the TL;DR, reframed as scope. Three columns, one
+     status dot each, read in a single glance under the hero. */
+  .aw-real-section { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .aw-real {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--color-border); border: 1px solid var(--color-border);
+    border-radius: 0.875rem; overflow: hidden;
+  }
+  @media (min-width: 760px) { .aw-real { grid-template-columns: repeat(3, 1fr); } }
+  .aw-real-col { background: var(--color-bg); padding: 1.2rem 1.35rem; }
+  .aw-real-k {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-ink); margin: 0 0 0.5rem;
+  }
+  .aw-real-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; flex-shrink: 0; }
+  .aw-real-dot--built { background: #4f8a7c; }
+  .aw-real-dot--rule { background: #2e63e0; }
+  .aw-real-dot--not { background: transparent; border: 1.5px solid var(--color-ink-3); }
+  .aw-real-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+
+  /* Dana's two views: illustrative mock-ups inside CompareToggle */
+  .aw-mock {
+    border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-surface); padding: 1.25rem; max-width: 40rem;
+  }
+  .aw-mock-msg { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .aw-mock-avatar {
+    flex-shrink: 0; width: 2.1rem; height: 2.1rem; border-radius: 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--color-ink); color: var(--color-bg);
+    font-size: 0.6875rem; font-weight: 700;
+  }
+  .aw-mock-msg-body { min-width: 0; }
+  .aw-mock-from { font-size: 0.875rem; font-weight: 700; color: var(--color-ink) !important; margin: 0 0 0.2rem !important; }
+  .aw-mock-from span { font-weight: 400; font-size: 0.75rem; color: var(--color-ink-3); margin-left: 0.35rem; }
+  .aw-mock-text { font-size: 0.9375rem !important; line-height: 1.5 !important; color: var(--color-ink) !important; margin: 0 0 0.75rem !important; }
+  .aw-mock-btns { display: flex; gap: 0.5rem; }
+  .aw-mock-btn {
+    font-size: 0.8125rem; font-weight: 600; padding: 0.4rem 0.95rem; border-radius: 0.4rem;
+    border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-ink);
+  }
+  .aw-mock-btn--primary { background: #4f8a7c; border-color: #4f8a7c; color: #fff; }
+  .aw-mock-missing {
+    margin: 1.1rem 0 0 !important; padding-top: 0.9rem; border-top: 1px dashed var(--color-border);
+    font-size: 0.8125rem !important; line-height: 1.55 !important; color: #b8604f !important;
+  }
+  .aw-mock-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 1rem; }
+  .aw-mock-id { font-size: 0.75rem; font-weight: 700; color: var(--color-ink-3); }
+  .aw-mock-title { font-size: 0.9375rem; font-weight: 700; color: var(--color-ink); }
+  .aw-mock-status {
+    font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.25rem 0.55rem; border-radius: var(--radius-pill); color: #c17a4a;
+    border: 1px solid color-mix(in srgb, #c17a4a 40%, var(--color-border));
+    background: color-mix(in srgb, #c17a4a 8%, var(--color-surface));
+  }
+  .aw-mock-rows { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.5rem; overflow: hidden; }
+  .aw-mock-row {
+    display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.35rem 0.75rem; align-items: center;
+    background: var(--color-bg); padding: 0.7rem 0.85rem; font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-2);
+  }
+  @media (min-width: 640px) { .aw-mock-row { grid-template-columns: 3.5rem 1fr auto; } }
+  .aw-mock-row-k { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-3); }
+  .aw-mock-row-v code { font-family: var(--font-code); font-size: 0.75rem; padding: 0.05rem 0.3rem; border-radius: 0.25rem; background: var(--color-border); color: var(--color-ink); }
+  .aw-mock-row-tag {
+    grid-column: 2; justify-self: start;
+    font-size: 0.625rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #c17a4a;
+  }
+  @media (min-width: 640px) { .aw-mock-row-tag { grid-column: auto; } }
+  .aw-mock-row-tag--hard { color: #8a6a9e; }
+  .aw-warn { color: #b8604f; font-weight: 700; }
+  .aw-mock-fixes { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .aw-stat-strip--spaced { margin-top: 2.25rem; }
+
+  /* 03. Trade-off ledger: rejected default on the left, choice on the
+     right. Stacks on mobile with the rejected line first. */
+  .aw-ledger { border-top: 1px solid var(--color-border); max-width: none; margin-bottom: 1rem; }
+  .aw-ledger-head { display: none; }
+  @media (min-width: 760px) {
+    .aw-ledger-head {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem; padding: 0.75rem 0;
+      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+  .aw-ledger-row {
+    display: grid; grid-template-columns: 1fr; gap: 0.6rem; padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 760px) { .aw-ledger-row { grid-template-columns: 1fr 1.6fr; gap: 2rem; } }
+  .aw-ledger-no {
+    display: flex; gap: 0.5rem; align-items: baseline;
+    font-size: 0.9375rem !important; line-height: 1.45 !important; color: var(--color-ink-3) !important; margin: 0 !important;
+  }
+  .aw-ledger-strike { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-ink-3) 45%, transparent); }
+  .aw-ledger-x { color: #b8604f; font-weight: 700; text-decoration: none; display: inline-block; }
+  .aw-ledger-yes { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+  .aw-ledger-yes-t { font-family: var(--font-display); font-weight: 700; font-size: 1rem !important; letter-spacing: -0.01em; color: var(--color-ink) !important; margin: 0 !important; }
+  .aw-ledger-yes-b { font-size: 0.875rem !important; line-height: 1.55 !important; color: var(--color-ink-2) !important; margin: 0 0 0.2rem !important; }
+
+  /* Collapsed "show your work" blocks: same convention as Design Ops */
+  .rd {
+    border: 1px solid var(--color-border); border-radius: 0.875rem;
+    background: var(--color-bg); max-width: none; margin: 1.75rem 0 0;
+  }
+  .rd > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 1.1rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
+    color: var(--color-ink);
+  }
+  .rd > summary::-webkit-details-marker { display: none; }
+  .rd > summary::before {
+    content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem;
+    border-right: 1px solid var(--color-ink-3); border-bottom: 1px solid var(--color-ink-3);
+    transform: rotate(-45deg); transition: transform var(--dur-micro) var(--ease-enter);
+  }
+  .rd[open] > summary::before { transform: rotate(45deg); }
+  .rd > summary:focus-visible { outline: 2px solid var(--color-ink-3); outline-offset: 3px; }
+  .rd-body { padding: 1.5rem 1.4rem 1.6rem; border-top: 1px solid var(--color-border); }
+  .rd-body .aw-layers { margin-top: 0; }
+  .rd-body .aw-patterns { margin-bottom: 1.25rem; }
+  @media (prefers-reduced-motion: reduce) { .rd > summary::before { transition: none; } }
+
+  /* 04. Decision router + accordion rows. The summary line carries the
+     condition and the outcome, so a skimmer gets every decision without
+     opening anything; only the reasoning is collapsed. */
+  .aw-router { margin: 2rem 0 0.9rem; max-width: none; display: none; }
+  :global(.js) .aw-router { display: block; }
+  .aw-router-k {
+    font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-ink-3) !important; margin: 0 0 0.6rem !important;
+  }
+  .aw-router-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .aw-router-chip {
+    font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer;
+    padding: 0.45rem 0.85rem; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink-2);
+    transition: color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
+  }
+  .aw-router-chip:hover { color: var(--color-ink); border-color: var(--color-ink-3); }
+  .aw-router-chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+
+  .aw-dec-list {
+    display: flex; flex-direction: column; gap: 1px; max-width: none;
+    background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden;
+    margin-top: 1rem;
+  }
+  .aw-dec { position: relative; background: var(--color-bg); border-left: 3px solid var(--color-ink-3); }
+  /* Router highlight: an overlay that fades in, so only opacity animates. */
+  .aw-dec::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--dec-c, var(--color-ink-3)) 9%, transparent);
+    opacity: 0; transition: opacity var(--dur-normal) var(--ease-enter);
+  }
+  .aw-dec.is-match::after { opacity: 1; }
+  .aw-dec--1 { --dec-c: #4f8a7c; border-left-color: #4f8a7c; }
+  .aw-dec--2 { --dec-c: #2e63e0; border-left-color: #2e63e0; }
+  .aw-dec--3 { --dec-c: #c17a4a; border-left-color: #c17a4a; }
+  .aw-dec--3b { --dec-c: #8a6a9e; border-left-color: #8a6a9e; }
+  .aw-dec--4 { --dec-c: #b8604f; border-left-color: #b8604f; }
+  .aw-dec--5 { --dec-c: var(--color-ink-3); }
+  .aw-dec-sum {
+    position: relative; z-index: 1;
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 0.35rem;
+    padding: 1rem 2.75rem 1rem 1.25rem;
+  }
+  .aw-dec-sum::-webkit-details-marker { display: none; }
+  .aw-dec-sum::after {
+    content: ""; position: absolute; right: 1.25rem; top: 1.35rem; width: 0.45rem; height: 0.45rem;
+    border-right: 1px solid var(--color-ink-3); border-bottom: 1px solid var(--color-ink-3);
+    transform: rotate(45deg); transition: transform var(--dur-micro) var(--ease-enter);
+  }
+  .aw-dec[open] > .aw-dec-sum::after { transform: rotate(-135deg); }
+  .aw-dec-sum:focus-visible { outline: 2px solid var(--color-ink-3); outline-offset: -3px; }
+  @media (min-width: 860px) {
+    .aw-dec-sum { grid-template-columns: 2fr 1.15fr 0.9fr; align-items: center; gap: 0.35rem 1.25rem; }
+    .aw-dec-sum::after { top: 50%; margin-top: -0.3rem; }
+    .aw-dec[open] > .aw-dec-sum::after { margin-top: -0.1rem; }
+  }
+  .aw-dec-level {
+    grid-column: 1 / -1; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3);
+  }
+  .aw-dec-tag { color: var(--dec-c, var(--color-ink-3)); }
+  .aw-dec-cond { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); }
+  .aw-dec-cond b { color: var(--color-ink); font-weight: 700; }
+  .aw-dec-out { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); }
+  .aw-dec-ex { font-size: 0.75rem; color: var(--color-ink-3); }
+  .aw-dec-why { position: relative; z-index: 1; padding: 0 1.25rem 1.1rem; }
+  .aw-dec-why-k { font-size: 0.625rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 0.3rem !important; }
+  .aw-dec-why p:last-child { font-size: 0.875rem !important; line-height: 1.6 !important; margin: 0 !important; max-width: 46rem; }
+  .aw-dec-hint { font-size: 0.8125rem !important; color: var(--color-ink-3) !important; margin-top: 0.75rem !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .aw-dec::after, .aw-dec-sum::after { transition: none; }
+  }
+
+  .aw-callout {
+    max-width: 44rem; padding: 1.4rem 1.6rem; margin: 1.75rem 0 1.25rem;
+    border-left: 3px solid var(--color-ink); background: var(--color-surface); border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .aw-callout-k { font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 0.6rem !important; }
+  .aw-callout p { font-size: 0.9375rem; line-height: 1.65; }
+
+  /* 06. Lifecycle states, now under the embed as a legend */
+  .aw-lifecycle-k { font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 1.5rem 0 0.6rem !important; }
+  .aw-lifecycle { margin-bottom: 0; }
+
+  /* 07. Coverage bar: eight equal segments, one per scenario row, filling
+     left to right on reveal (scaleX only). */
+  .aw-cov { max-width: none; margin: 0 0 1.25rem; }
+  .aw-cov-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; height: 0.55rem; }
+  .aw-cov-seg {
+    border-radius: 2px; background: var(--color-border); transform-origin: left center;
+    transition: transform var(--dur-slow) var(--ease-enter);
+  }
+  .aw-cov-seg--yes { background: #4f8a7c; }
+  .aw-cov-seg--partial { background: #2e63e0; }
+  .aw-cov-seg--designed { background: #8a6a9e; }
+  .aw-cov-seg--no { background: transparent; border: 1.5px dashed #b8604f; }
+  .r-case-section:not(.revealed) .aw-cov-seg { transform: scaleX(0); }
+  .aw-cov-seg:nth-child(2) { transition-delay: 40ms; }
+  .aw-cov-seg:nth-child(3) { transition-delay: 80ms; }
+  .aw-cov-seg:nth-child(4) { transition-delay: 120ms; }
+  .aw-cov-seg:nth-child(5) { transition-delay: 160ms; }
+  .aw-cov-seg:nth-child(6) { transition-delay: 200ms; }
+  .aw-cov-seg:nth-child(7) { transition-delay: 240ms; }
+  .aw-cov-seg:nth-child(8) { transition-delay: 280ms; }
+  .aw-cov-seg:nth-child(9) { transition-delay: 320ms; }
+  .aw-cov-seg--half { background: color-mix(in srgb, #4f8a7c 45%, var(--color-bg)); }
+  .aw-cov-key--half::before { background: color-mix(in srgb, #4f8a7c 45%, var(--color-bg)); }
+  @media (prefers-reduced-motion: reduce) { .aw-cov-seg { transition: none; } }
+  .aw-cov-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; }
+  .aw-cov-key { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--color-ink-2); }
+  .aw-cov-key b { font-weight: 700; color: var(--color-ink); }
+  .aw-cov-key::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 2px; flex-shrink: 0; }
+  .aw-cov-key--yes::before { background: #4f8a7c; }
+  .aw-cov-key--partial::before { background: #2e63e0; }
+  .aw-cov-key--designed::before { background: #8a6a9e; }
+  .aw-cov-key--no::before { border: 1.5px dashed #b8604f; }
+  .aw-mtag--wrap { white-space: normal; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; }
+  /* Long capability names (payments.update_routing) widened the whole page
+     on phones; let step chips and their code wrap inside the column. */
+  .aw-step { max-width: 100%; }
+  .aw-step code { overflow-wrap: anywhere; }
+  .aw-decision-why code { overflow-wrap: anywhere; }
+
+  /* 08. Open problems: a numbered list, first one marked as next */
+  .aw-gaps { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: gap; max-width: 44rem; border-top: 1px solid var(--color-border); }
+  .aw-gaps li { counter-increment: gap; position: relative; padding: 1.1rem 0 1.1rem 2.5rem; border-bottom: 1px solid var(--color-border); }
+  .aw-gaps li::before {
+    content: counter(gap); position: absolute; left: 0; top: 1.1rem;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px dashed var(--color-ink-3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; color: var(--color-ink-3);
+  }
+  .aw-gaps p { margin: 0 !important; font-size: 0.875rem; line-height: 1.6; }
+  .aw-gaps .aw-gaps-t { font-size: 0.9375rem !important; font-weight: 700; color: var(--color-ink) !important; margin-bottom: 0.3rem !important; }
+  .aw-gaps-next {
+    display: inline-block; margin-left: 0.4rem; vertical-align: 0.1em;
+    font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.15rem 0.45rem; border-radius: var(--radius-pill); color: #2e63e0;
+    border: 1px solid color-mix(in srgb, #2e63e0 40%, var(--color-border));
+  }
+
+  /* Plan timeline: every phase drawn dashed, since none is built yet */
+  .aw-timeline--plan { margin-bottom: 2rem; }
+  .aw-timeline--plan .aw-tnode { border-style: dashed; }
+  .aw-footer-card { margin-top: 2.5rem; }
+  .aw-footer-body { max-width: 44rem; }
+
+  /* Hero: the product thesis, one quiet line under the lede */
+  .aw-thesis {
+    max-width: 38rem; margin: -0.5rem 0 1.75rem; padding-left: 0.9rem;
+    border-left: 2px solid var(--color-ink); font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink);
+  }
+  .aw-thesis-k {
+    display: block; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin-bottom: 0.3rem;
+  }
+
+  /* 03. Decision number above each rejected default */
+  .aw-ledger-n {
+    font-family: var(--font-mono); font-size: 0.625rem !important; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 0.4rem !important;
+  }
+
+  /* 03. Five-layer model, now a visible ordered list with its scope label */
+  .aw-model-label {
+    font-family: var(--font-mono); font-size: 0.6875rem !important; letter-spacing: 0.02em;
+    color: var(--color-ink-3) !important; margin: 0 0 0.75rem !important;
+  }
+  ol.aw-layers { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+
+  /* 04. Autonomy cards: the route each level produces, and the Level 3 fork */
+  .aw-autolevel-route {
+    font-family: var(--font-mono); font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--color-ink) !important; margin: 0 !important;
+  }
+  .aw-autolevel-branch { padding: 0.55rem 0.7rem; border-radius: 0.5rem; border-left: 2px solid #c17a4a; background: color-mix(in srgb, #c17a4a 6%, var(--color-surface)); margin-bottom: 0.5rem; }
+  .aw-autolevel-branch .aw-autolevel-v { margin: 0; }
+  .aw-autolevel-branch--hard { border-left-color: #8a6a9e; background: color-mix(in srgb, #8a6a9e 7%, var(--color-surface)); margin-bottom: 0; }
+  .aw-autolevel-v b { color: var(--color-ink); font-weight: 700; }
+
+  /* 04. Expanded routing row: reviewer / next / why */
+  .aw-dec-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  @media (min-width: 860px) { .aw-dec-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+  /* 04. REQ-842 fork: two issues, two routes */
+  .aw-fork {
+    max-width: 48rem; margin: 1.75rem 0 1.25rem; padding: 1.4rem 1.5rem;
+    border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-surface);
+  }
+  .aw-fork-k { font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3) !important; margin: 0 0 1rem !important; }
+  .aw-fork-cols { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  @media (min-width: 640px) { .aw-fork-cols { grid-template-columns: 1fr 1fr; } }
+  .aw-fork-col { padding: 0.9rem 1rem; border-radius: 0.6rem; background: var(--color-bg); border-left: 3px solid #c17a4a; }
+  .aw-fork-col--hard { border-left-color: #8a6a9e; }
+  .aw-fork-tag { font-family: var(--font-mono); font-size: 0.625rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #c17a4a !important; margin: 0 0 0.35rem !important; }
+  .aw-fork-col--hard .aw-fork-tag { color: #8a6a9e !important; }
+  .aw-fork-t { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem !important; line-height: 1.4 !important; color: var(--color-ink) !important; margin: 0 0 0.6rem !important; }
+  .aw-fork-steps li::marker { color: var(--color-ink-3); font-size: 0.75rem; }
+  .aw-fork-steps { list-style: decimal; margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .aw-fork-steps li { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); }
+  .aw-fork-foot { font-size: 0.875rem !important; color: var(--color-ink) !important; margin: 1rem 0 0 !important; }
+
+  /* 05. Two-column iteration summary under the before/after slider */
+  @media (min-width: 720px) { .bas-delta.aw-delta-2 { grid-template-columns: repeat(2, 1fr); } }
+  .aw-delta-v { font-size: 0.875rem !important; line-height: 1.5 !important; color: var(--color-ink-3) !important; margin: 0 !important; }
+  .aw-delta-v--to { color: var(--color-ink) !important; }
+
+  /* 06. Secondary demo pointers + lifecycle legend */
+  .aw-also { font-size: 0.875rem !important; color: var(--color-ink-3) !important; margin-top: -0.75rem !important; }
+  .aw-life {
+    list-style: none; margin: 0; padding: 0; max-width: none;
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--color-border); border: 1px solid var(--color-border); border-radius: 0.875rem; overflow: hidden;
+  }
+  @media (min-width: 760px) { .aw-life { grid-template-columns: 1fr 1fr; } }
+  .aw-life-row { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.15rem 0.6rem; align-items: baseline; background: var(--color-bg); padding: 0.75rem 1rem; }
+  .aw-life-n { grid-row: span 2; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; color: var(--color-ink-3); }
+  .aw-life-s { font-size: 0.875rem; font-weight: 700; color: var(--color-ink); }
+  .aw-life-how { font-size: 0.8125rem; line-height: 1.5; color: var(--color-ink-2); }
+  .aw-life-note { margin-top: 0.9rem !important; }
 </style>
 
 <script>
-  import { watchVisibility } from "../../lib/motion";
+  // Re-bound on astro:page-load because the Live/Draft switch arrives here
+  // through a view transition; a dataset flag stops the first load binding
+  // twice (the direct call and the initial page-load event).
 
-  // Hero live-dot: pauses its pulse once the hero scrolls off-screen,
-  // same rule the site applies to every other ambient loop.
-  function initHeroDot() {
-    const dot = document.querySelector<HTMLElement>(".aw-hero-live-dot");
-    if (!dot || dot.dataset.ready) return;
-    dot.dataset.ready = "1";
-    watchVisibility(dot, (visible) => {
-      dot.style.animationPlayState = visible ? "running" : "paused";
-    });
-  }
-  initHeroDot();
-  document.addEventListener("astro:page-load", initHeroDot);
-
-  // Progress rail: highlight the dot for whichever of the 8 sections is
-  // most in view. One observer, re-bound on each page load since this is
-  // a single long page (no view-transition re-entry concern here, but the
-  // pattern matches the rest of the site's astro:page-load convention).
+  // Progress rail: highlight the dot for whichever section is in view.
   function initRail() {
-    const dots = document.querySelectorAll<HTMLAnchorElement>("[data-rail-target]");
-    if (!dots.length) return;
+    const rail = document.querySelector<HTMLElement>(".aw-rail");
+    if (!rail || rail.dataset.bound) return;
+    rail.dataset.bound = "1";
     const map = new Map<string, HTMLAnchorElement>();
-    dots.forEach((d) => map.set(d.dataset.railTarget!, d));
-
+    rail.querySelectorAll<HTMLAnchorElement>("[data-rail-target]").forEach((d) => map.set(d.dataset.railTarget!, d));
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const dot = map.get(entry.target.id);
-          if (!dot) return;
-          dot.classList.toggle("is-active", entry.isIntersecting);
-        });
-      },
+      (entries) => entries.forEach((e) => map.get(e.target.id)?.classList.toggle("is-active", e.isIntersecting)),
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
     );
     map.forEach((_, id) => {
@@ -1509,6 +1862,32 @@ const PINS: Pin[] = [
       if (el) io.observe(el);
     });
   }
-  initRail();
-  document.addEventListener("astro:page-load", initRail);
+
+  // Decision router: pick an example request, the matching row of the
+  // deterministic table opens and is highlighted. Same input, same row.
+  function initRouter() {
+    const router = document.querySelector<HTMLElement>("[data-router]");
+    if (!router || router.dataset.bound) return;
+    router.dataset.bound = "1";
+    const chips = Array.from(router.querySelectorAll<HTMLButtonElement>("[data-route]"));
+    const rows = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-dec]"));
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const on = chip.getAttribute("aria-pressed") !== "true";
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(on && c === chip)));
+        rows.forEach((r) => {
+          const match = on && r.dataset.dec === chip.dataset.route;
+          r.classList.toggle("is-match", match);
+          r.open = match;
+        });
+      });
+    });
+  }
+
+  function init() {
+    initRail();
+    initRouter();
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
 </script>
