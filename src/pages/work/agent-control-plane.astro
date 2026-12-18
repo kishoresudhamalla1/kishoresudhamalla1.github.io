@@ -1133,7 +1133,7 @@ const PINS: Pin[] = [
   @media (min-width: 760px) { .aw-scenario { grid-template-columns: 9rem 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
   .aw-scenario-status {
     font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.3rem 0.6rem; border-radius: 999px; width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
+    padding: 0.3rem 0.6rem; border-radius: var(--radius-pill); width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
   }
   .aw-scenario-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
   .aw-scenario-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
@@ -1168,7 +1168,7 @@ const PINS: Pin[] = [
   .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
   .aw-lifecycle-state {
     font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em;
-    padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
+    padding: 0.35rem 0.7rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
   }
 
   /* 09. Note under the reusable pattern grid */
@@ -1221,7 +1221,7 @@ const PINS: Pin[] = [
   .aw-compete-logo-mark { height: 100%; width: auto; max-width: 3.5rem; flex-shrink: 0; }
   .aw-compete-logo-mono {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--color-border);
+    width: 1.5rem; height: 1.5rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border);
     background: var(--color-surface); color: var(--color-ink-3);
     font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; line-height: 1;
   }
@@ -1293,7 +1293,7 @@ const PINS: Pin[] = [
     font-size: 0.8125rem; font-weight: 500; color: var(--color-ink);
   }
   .aw-mtag-toggle-switch {
-    position: relative; width: 1.75rem; height: 1rem; border-radius: 999px; background: #4f8a7c; flex-shrink: 0;
+    position: relative; width: 1.75rem; height: 1rem; border-radius: var(--radius-pill); background: #4f8a7c; flex-shrink: 0;
   }
   .aw-mtag-toggle-dot { position: absolute; top: 0.1rem; right: 0.1rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #fff; }
 
@@ -1384,8 +1384,8 @@ const PINS: Pin[] = [
   .aw-pattern-conf { display: flex; align-items: baseline; justify-content: space-between; }
   .aw-pattern-conf-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3); }
   .aw-pattern-conf-score { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: #c17a4a; }
-  .aw-pattern-conf-bar { height: 0.35rem; border-radius: 999px; background: var(--color-border); overflow: hidden; }
-  .aw-pattern-conf-bar-fill { height: 100%; border-radius: 999px; background: #c17a4a; transition: width 900ms var(--ease-enter) 200ms; }
+  .aw-pattern-conf-bar { height: 0.35rem; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+  .aw-pattern-conf-bar-fill { height: 100%; border-radius: var(--radius-pill); background: #c17a4a; transition: width 900ms var(--ease-enter) 200ms; }
   .r-case-section:not(.revealed) .aw-pattern-conf-bar-fill { width: 0 !important; }
   @media (prefers-reduced-motion: reduce) { .aw-pattern-conf-bar-fill { transition: none; } }
 
@@ -1443,7 +1443,7 @@ const PINS: Pin[] = [
 
   .aw-phase {
     display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em;
-    padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-3);
+    padding: 0.25rem 0.55rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-ink-3);
     margin-bottom: 0.9rem;
   }
   .aw-phase--now { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 40%, var(--color-border)); background: color-mix(in srgb, #4f8a7c 8%, var(--color-surface)); }

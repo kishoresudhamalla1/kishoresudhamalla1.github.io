@@ -26,7 +26,7 @@ const QUESTIONS = [
 ];
 const STATS = [
   { n: "16+", l: "Years in design" },
-  { n: "11+", l: "Years on enterprise products" },
+  { n: "11+", l: "Years in product design" },
   { n: "120+", l: "Countries served" },
 ];
 
@@ -351,6 +351,18 @@ const THINK_ICONS = [
     .r-h1 { transition: none; }
     .r-h1-accent { animation: none; }
   }
+
+  /* Redesign review: swap the six-hue animated sweep for one flat accent
+   * color, matching the single-accent-word treatment on the reference
+   * sites this review is working from. Needs !important here since this
+   * scoped style's own .r-h1-accent rule otherwise outranks global.css's
+   * .v2 override (Astro's scope attribute raises its specificity). */
+  :global(.v2) .r-h1-accent {
+    animation: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--color-accent) !important;
+  }
   .r-lede {
     font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.6;
     color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 1.25rem;
@@ -367,7 +379,7 @@ const THINK_ICONS = [
   .r-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0; }
   .r-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 0.8rem 1.6rem; border-radius: 100px;
+    padding: 0.8rem 1.6rem; border-radius: var(--radius-pill);
     font-size: 0.875rem; font-weight: 500; text-decoration: none;
     transition: opacity var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
   }
@@ -419,7 +431,7 @@ const THINK_ICONS = [
   }
   .r-signal-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
   .r-signal-dot {
-    width: 0.5rem; height: 0.5rem; border-radius: 999px; flex-shrink: 0;
+    width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill); flex-shrink: 0;
     background: var(--color-ink-3); transition: background-color var(--dur-micro) var(--ease-enter);
   }
   .r-signal-dot[data-tier="medium"] { background: #c08a1e; }
@@ -529,7 +541,7 @@ const THINK_ICONS = [
   .r-step:nth-child(4) .r-step-line { transition-delay: 660ms; }
   .r-step-n {
     display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em;
-    padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-3);
+    padding: 0.25rem 0.55rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-ink-3);
     margin-bottom: 0.9rem;
   }
   .r-step-q { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.5rem; }

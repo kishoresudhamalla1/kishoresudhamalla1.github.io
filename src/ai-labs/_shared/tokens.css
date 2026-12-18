@@ -89,7 +89,7 @@
 .labs .lab-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   font: inherit; font-weight: 500; line-height: 1; cursor: pointer; white-space: nowrap;
-  border: 1px solid var(--color-border); border-radius: 100px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
   background: var(--color-bg); color: var(--color-ink);
   transition: background-color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter),
     color var(--dur-micro) var(--ease-enter), opacity var(--dur-micro) var(--ease-enter);
@@ -113,7 +113,7 @@
 
 .labs .lab-chip {
   font: inherit; font-size: 0.8125rem; padding: 0.5rem 0.9rem; cursor: pointer;
-  border: 1px solid var(--color-border); border-radius: 100px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
   background: var(--color-bg); color: var(--color-ink);
   transition: background-color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), color var(--dur-micro) var(--ease-enter);
 }
@@ -126,14 +126,14 @@
 .labs .lab-seg { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); max-width: 100%; }
 .labs .lab-seg-i {
   font: inherit; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.85rem; cursor: pointer;
-  border: 0; border-radius: 100px; background: transparent; color: var(--color-ink-3);
+  border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-3);
   transition: background-color var(--dur-micro) var(--ease-enter), color var(--dur-micro) var(--ease-enter);
 }
 .labs .lab-seg-i:hover { color: var(--color-ink); }
 .labs .lab-seg-i.is-active { background: var(--color-bg); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-border); }
 
 .labs .lab-badge {
-  display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.3rem; padding: 0.2rem 0.55rem; border-radius: 100px;
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.3rem; padding: 0.2rem 0.55rem; border-radius: var(--radius-pill);
   font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
 }
@@ -167,7 +167,7 @@
 /* ── run-level pill ─────────────────────────────────────────────────── */
 .labs .lab-pill {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem 0.35rem 0.6rem;
-  border-radius: 100px; font-size: 0.8125rem; font-weight: 600; border: 1px solid transparent;
+  border-radius: var(--radius-pill); font-size: 0.8125rem; font-weight: 600; border: 1px solid transparent;
   transition: background-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter);
 }
 .labs .lab-pill-mark { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -190,14 +190,14 @@
 .labs .lab-toast {
   animation: lab-in var(--dur-normal) var(--ease-enter) both;
   background: var(--color-ink); color: var(--color-bg); font-size: 0.8125rem; padding: 0.6rem 1rem;
-  border-radius: 100px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4); max-width: 90vw;
+  border-radius: var(--radius-pill); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4); max-width: 90vw;
 }
 
 /* ── citations ──────────────────────────────────────────────────────── */
 .labs .lab-cite-wrap { position: relative; display: inline-block; vertical-align: baseline; margin: 0 0.1rem; }
 .labs .lab-cite {
   font: inherit; font-size: 0.625rem; font-weight: 700; line-height: 1; cursor: pointer;
-  min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: 100px;
+  min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: var(--radius-pill);
   border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink-2);
   vertical-align: 0.15em;
   transition: background-color var(--dur-micro) var(--ease-enter), color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter);

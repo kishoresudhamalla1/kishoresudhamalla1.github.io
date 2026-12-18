@@ -35,18 +35,18 @@ REMAINING.splice(1, 0, twenty);
       Understanding, then acting, then trusting what came back, in the same order as any request to an agent.
     </p>
 
-    <div class="cards cards--3">
-      <div class="card">
-        <p class="card-t">Understanding</p>
-        <p class="card-b">Comes first, before a single action is taken.</p>
+    <div class="dx-cols dx-cols--3">
+      <div class="dx-col">
+        <p class="dx-col-t">Understanding</p>
+        <p class="dx-col-b">Comes first, before a single action is taken.</p>
       </div>
-      <div class="card">
-        <p class="card-t">Acting</p>
-        <p class="card-b">Everything from there: how it plans, how much it does on its own, what you see while it runs.</p>
+      <div class="dx-col">
+        <p class="dx-col-t">Acting</p>
+        <p class="dx-col-b">Everything from there: how it plans, how much it does on its own, what you see while it runs.</p>
       </div>
-      <div class="card">
-        <p class="card-t">Trusting and recovering</p>
-        <p class="card-b">What happens after. Can you fix what it gave you, tell why it said what it said, get out cleanly when it's wrong.</p>
+      <div class="dx-col">
+        <p class="dx-col-t">Trusting and recovering</p>
+        <p class="dx-col-b">What happens after. Can you fix what it gave you, tell why it said what it said, get out cleanly when it's wrong.</p>
       </div>
     </div>
 
@@ -199,7 +199,7 @@ REMAINING.splice(1, 0, twenty);
     border-top: 1px solid var(--color-border);
   }
   .pt-case-section:first-child { border-top: none; padding-top: 0; }
-  .pt-case-section > :is(p, h2, .land-head, .land, .cards, .pt-compare, .pt-compare-caption, ul, .rp-list) {
+  .pt-case-section > :is(p, h2, .land-head, .land, .dx-cols, .pt-compare, .pt-compare-caption, ul, .rp-list) {
     max-width: var(--measure);
   }
   .pt-case-section h2 {
@@ -234,12 +234,13 @@ REMAINING.splice(1, 0, twenty);
     }
   }
 
-  /* ── three-group cards ── */
-  .cards { display: grid; gap: 1rem; }
-  @media (min-width: 800px) { .cards--3 { grid-template-columns: repeat(3, 1fr); } }
-  .card { border: 1px solid var(--color-border); border-radius: 1rem; padding: 1.4rem 1.5rem; background: var(--color-bg); }
-  .card-t { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); margin-bottom: 0.5rem; }
-  .card-b { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
+  /* ── three-group columns: a top rule instead of a bordered box, same
+     convention as the Design Ops case study's dx-cols ── */
+  .dx-cols { display: grid; gap: 1.75rem; }
+  @media (min-width: 800px) { .dx-cols--3 { grid-template-columns: repeat(3, 1fr); } }
+  .dx-col { padding-top: 1.1rem; border-top: 1px solid var(--color-border); }
+  .dx-col-t { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); margin-bottom: 0.5rem; }
+  .dx-col-b { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
 
   /* ── reflection pointers ──*/
   .r-point-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }

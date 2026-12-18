@@ -6,7 +6,7 @@
 .labs .al-rail-collapsed { display: flex; align-self: start; }
 .labs .al-seeall {
   font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-2);
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 100px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-pill);
   padding: 0.5rem 1rem; cursor: pointer; transition: color var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter);
 }
 .labs .al-seeall:hover { color: var(--color-ink); border-color: var(--color-ink-3); }

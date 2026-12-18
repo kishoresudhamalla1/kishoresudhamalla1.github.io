@@ -39,13 +39,13 @@ const { active, liveHref, draftHref, draftLabel = "Draft" } = Astro.props;
   }
   .lds {
     position: relative; display: inline-flex; gap: 0.15rem;
-    padding: 0.2rem; border-radius: 999px;
+    padding: 0.2rem; border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--color-ink) 6%, var(--color-bg));
     border: 1px solid var(--color-border);
   }
   .lds-opt {
     position: relative; z-index: 1;
-    padding: 0.3rem 0.85rem; border-radius: 999px;
+    padding: 0.3rem 0.85rem; border-radius: var(--radius-pill);
     font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
     letter-spacing: 0.04em; text-decoration: none; color: var(--color-ink-3);
     transition: color var(--dur-micro) var(--ease-enter);
@@ -54,7 +54,7 @@ const { active, liveHref, draftHref, draftLabel = "Draft" } = Astro.props;
   .lds-opt[aria-current="page"] { color: var(--color-bg); }
   .lds-thumb {
     position: absolute; top: 0.2rem; bottom: 0.2rem; width: calc(50% - 0.2rem);
-    border-radius: 999px; background: var(--color-ink);
+    border-radius: var(--radius-pill); background: var(--color-ink);
     transition: transform var(--dur-fast) var(--ease-enter);
   }
   .lds-thumb--live { transform: translateX(0.15rem); }

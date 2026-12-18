@@ -63,14 +63,14 @@ const { id, label, labels, initial = 0, caption } = Astro.props;
   .cmp { max-width: none; }
   .cmp-tabs {
     display: none; gap: 0.15rem; padding: 0.2rem; margin: 0 0 1rem;
-    border-radius: 999px; border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill); border: 1px solid var(--color-border);
     background: color-mix(in srgb, var(--color-ink) 5%, var(--color-bg));
     width: fit-content; max-width: 100%;
   }
   .cmp[data-ready] .cmp-tabs { display: inline-flex; flex-wrap: wrap; }
   .cmp-tab {
     font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1.2;
-    padding: 0.5rem 1rem; border-radius: 999px; border: 0; cursor: pointer;
+    padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 0; cursor: pointer;
     background: transparent; color: var(--color-ink-3);
     transition: color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
   }

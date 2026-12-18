@@ -49,9 +49,13 @@ const QUESTIONS = [
 
 ---
 
-<Base title="Kishore Sudhamalla | Principal Product Designer (draft)">
+<Base
+  title="Kishore Sudhamalla | Principal Product Designer (draft)"
+  description="Draft homepage layout under review, not the published version."
+  noindex={true}
+>
   <div class="r-draft-bar container-pg">
-    <span><strong>Draft</strong> — asymmetric work-section layout. Not published, not linked anywhere.</span>
+    <span><strong>Draft:</strong> asymmetric work-section layout. Not published, not linked anywhere.</span>
     <a href="/">← Back to the live homepage</a>
   </div>
 
@@ -254,7 +258,7 @@ const QUESTIONS = [
   .r-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
   .r-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 0.8rem 1.6rem; border-radius: 100px;
+    padding: 0.8rem 1.6rem; border-radius: var(--radius-pill);
     font-size: 0.875rem; font-weight: 500; text-decoration: none;
     transition: opacity var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
   }
@@ -277,7 +281,7 @@ const QUESTIONS = [
   .work-card-tags span {
     font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-2);
     background: color-mix(in srgb, var(--color-ink) 8%, transparent);
-    border-radius: 100px; padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill); padding: 0.5rem 1rem;
   }
 
   .r-text-link {

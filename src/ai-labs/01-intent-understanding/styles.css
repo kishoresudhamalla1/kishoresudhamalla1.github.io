@@ -13,7 +13,7 @@
 .labs .iu-q { margin: 0; font-size: 1rem; font-weight: 600; color: var(--color-ink); }
 .labs .iu-likely {
   margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--lab-user); border: 1px solid currentColor; border-radius: 100px; padding: 0.1rem 0.4rem;
+  color: var(--lab-user); border: 1px solid currentColor; border-radius: var(--radius-pill); padding: 0.1rem 0.4rem;
 }
 .labs .iu-strip {
   display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; font-size: 0.9375rem;

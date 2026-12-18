@@ -9,7 +9,7 @@
 
 .labs .fr-batch { display: flex; flex-direction: column; gap: 0.7rem; max-width: 40rem; }
 .labs .fr-batch-h { justify-content: space-between; }
-.labs .fr-bar { height: 0.55rem; border-radius: 100px; background: var(--color-border); overflow: hidden; }
+.labs .fr-bar { height: 0.55rem; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
 .labs .fr-bar i { display: block; height: 100%; width: 0; background: var(--lab-agent); border-radius: inherit; transition: width 0.12s linear, background-color var(--dur-fast) var(--ease-enter); }
 .labs .fr-bar i.is-partial { background: var(--lab-warn); }
 .labs .fr-bar i.is-ok { background: var(--lab-ok); }

@@ -20,8 +20,8 @@
 .labs .eo-span-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .labs .eo-chev { flex-shrink: 0; display: inline-flex; color: var(--color-ink-3); transition: transform var(--dur-fast) var(--ease-enter); }
 .labs .eo-chev.is-open { transform: rotate(90deg); }
-.labs .eo-track { position: relative; height: 0.55rem; border-radius: 100px; background: var(--color-surface); overflow: hidden; }
-.labs .eo-track i { position: absolute; top: 0; bottom: 0; border-radius: 100px; background: var(--lab-agent); }
+.labs .eo-track { position: relative; height: 0.55rem; border-radius: var(--radius-pill); background: var(--color-surface); overflow: hidden; }
+.labs .eo-track i { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-pill); background: var(--lab-agent); }
 .labs .eo-track i.is-error { background: var(--lab-danger); }
 .labs .eo-track i.is-skipped { background: var(--color-border); }
 .labs .eo-ms { text-align: right; }

@@ -21,15 +21,37 @@ const items = [
     <a href="/" class="r-nav-brand">Kishore Sudhamalla</a>
     <nav class="r-nav-links" aria-label="Primary">
       {items.map((it) => (
-        <a href={it.href}>{it.label}</a>
+        <a href={it.href} data-nav-link>{it.label}</a>
       ))}
     </nav>
     <div class="r-nav-right">
-      <a href="/resume" class="r-nav-resume">Résumé</a>
+      <a href="/resume" class="r-nav-resume" data-nav-link>Résumé</a>
       {/* <DarkModeToggle client:load /> -- disabled with the dark theme, see above */}
     </div>
   </div>
 </header>
+
+<script>
+  /**
+   * Current-page indication. Scoped to .v2 (the redesign under review) so a
+   * v1 page is byte-for-byte unaffected: this never runs unless <html> has
+   * the v2 class, which only Base.astro's theme="v2" pages add.
+   */
+  function markCurrentNavLink() {
+    if (!document.documentElement.classList.contains("v2")) return;
+    const path = location.pathname.replace(/\/$/, "") || "/";
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      const target = href.split("#")[0].replace(/\/$/, "") || "/";
+      const isHome = href.includes("#work") && path === "/";
+      const current = isHome || (target !== "/" && path === target);
+      a.toggleAttribute("aria-current", current);
+      if (current) a.setAttribute("aria-current", "page");
+    });
+  }
+  markCurrentNavLink();
+  document.addEventListener("astro:page-load", markCurrentNavLink);
+</script>
 
 <style>
   .r-nav {

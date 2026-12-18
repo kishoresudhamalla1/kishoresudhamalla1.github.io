@@ -2,5 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /work/chatbot-to-agentic
 Disallow: /thinking
+Disallow: /index-v2
+Disallow: /work/time-management-redesign
+Disallow: /work/flows-journeys-playbooks-redesign
+Disallow: /work/design-ops-redesign
 
 Sitemap: https://kishoresudhamalla.com/sitemap.xml

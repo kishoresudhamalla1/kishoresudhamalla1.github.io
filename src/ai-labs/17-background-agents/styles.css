@@ -8,5 +8,5 @@
 .labs .bg-away { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 0; max-width: 28rem; }
 .labs .bg-chip {
   display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.8125rem; color: var(--color-ink);
-  border: 1px solid var(--color-border); border-radius: 100px; padding: 0.5rem 1rem; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill); padding: 0.5rem 1rem; background: var(--color-surface);
 }

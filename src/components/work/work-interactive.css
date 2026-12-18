@@ -123,7 +123,7 @@
 }
 .bas-badge {
   font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  padding: 0.35rem 0.7rem; border-radius: 999px; white-space: nowrap;
+  padding: 0.35rem 0.7rem; border-radius: var(--radius-pill); white-space: nowrap;
   transition: opacity 160ms linear;
 }
 .bas-badge--before { color: var(--color-ink-2); background: color-mix(in srgb, var(--color-bg) 85%, transparent); border: 1px solid var(--color-border); backdrop-filter: blur(4px); }
@@ -133,7 +133,7 @@
   position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 3;
   display: inline-flex; align-items: center; gap: 0.4rem; pointer-events: none;
   font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em;
-  color: #fff; background: rgba(17, 17, 16, 0.78); padding: 0.4rem 0.8rem; border-radius: 999px;
+  color: #fff; background: rgba(17, 17, 16, 0.78); padding: 0.4rem 0.8rem; border-radius: var(--radius-pill);
   animation: bas-hint-bob 1.8s ease-in-out infinite;
 }
 @keyframes bas-hint-bob {

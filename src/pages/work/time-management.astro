@@ -32,11 +32,13 @@ import Base from "../../layouts/Base.astro";
 import CaseHero from "../../components/CaseHero.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
 import SectionLabel from "../../components/SectionLabel.astro";
+import LiveDraftSwitch from "../../components/LiveDraftSwitch.astro";
 
 const IMG = "/images/work/time-management";
 ---
 
 <Base title="Redesigning an eight-year-old Time Management product | Kishore Sudhamalla" description="How I led the redesign of Darwinbox's time, attendance and leave product, used in 120+ countries, after eight years without a redesign.">
+  <LiveDraftSwitch active="live" liveHref="/work/time-management" draftHref="/work/time-management-redesign" draftLabel="Redesign" />
   <CaseHero
     eyebrow="Case study 01 · Darwinbox"
     title="Redesigning an eight-year-old Time Management product"
@@ -997,12 +999,12 @@ const IMG = "/images/work/time-management";
   .r-stat-bar-item { display: grid; grid-template-columns: 3rem 1fr 2.75rem; align-items: center; gap: 0.75rem; }
   .r-stat-bar-label { font-size: 0.75rem; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
   .r-stat-bar-track {
-    height: 0.5rem; border-radius: 100px;
+    height: 0.5rem; border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--color-ink) 8%, transparent);
     overflow: hidden;
   }
   .r-stat-bar-fill {
-    height: 100%; width: var(--pct); border-radius: 100px;
+    height: 100%; width: var(--pct); border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--color-ink) 35%, transparent);
   }
   .r-stat-bar-fill--after {

@@ -351,37 +351,12 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
       Let safe actions proceed. Intervene when an action crosses a boundary. Make the reason, consequence and next step clear.
     </p>
 
-    <div class="aw-meta-strip">
-      <span class="aw-chip"><b>Role</b> Designer and builder</span>
-      <span class="aw-chip"><b>Project</b> Self-initiated concept</span>
-      <span class="aw-chip"><b>Scope</b> Product strategy, UX architecture, interaction design and working code prototype</span>
-      <span class="aw-chip"><b>Intended users</b> VP Finance and InfoSec</span>
-    </div>
-
     <figure class="aw-hero-shot">
       <div class="aw-hero-frame">
         <img src={`${IMG}/hero.png`} alt="Agent Control Plane prototype showing REQ-842 (VectorScale AI Enterprise) held at the human gate for a budget overage and a potential GDPR Chapter V transfer conflict" />
       </div>
       <figcaption class="aw-hero-caption">REQ-842 held at the human gate in the prototype. Illustrative scenario: a $42,000 renewal, $12,000 over the Q4 budget, with a potential GDPR Chapter V data-transfer conflict.</figcaption>
     </figure>
-  </section>
-
-  <!-- The honest frame, stated up front as scope, not as a disclaimer -->
-  <section class="container-pg aw-real-section" data-reveal>
-    <div class="aw-real">
-      <div class="aw-real-col">
-        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--built"></span>Built</p>
-        <p class="aw-real-v">A working concept prototype demonstrating the core decision and intervention experience. Try it in section 06.</p>
-      </div>
-      <div class="aw-real-col">
-        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--rule"></span>Deterministic by design</p>
-        <p class="aw-real-v">The proposed policy engine determines the action route. AI assists with explanations; it does not approve actions or decide policy outcomes.</p>
-      </div>
-      <div class="aw-real-col">
-        <p class="aw-real-k"><span class="aw-real-dot aw-real-dot--not"></span>Not yet</p>
-        <p class="aw-real-v">No live model, connected finance or procurement backend, customer deployment or production policy engine. Agent results and explanations in the prototype are authored.</p>
-      </div>
-    </div>
   </section>
 
   <article class="container-pg r-case">
@@ -750,16 +725,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
         A working concept prototype, built in code with Claude Code. It runs on authored data and simulated systems: no live model, and no connected finance or procurement backend.
       </p>
 
-      <div class="aw-steps">
-        <span class="aw-step"><span class="aw-step-n">1</span>Open <code>REQ-842</code> from the queue</span>
-        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-        <span class="aw-step"><span class="aw-step-n">2</span>Click <code>DPA §4.2</code> to inspect the clause</span>
-        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-        <span class="aw-step"><span class="aw-step-n">3</span>Turn on both steering fixes</span>
-        <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-        <span class="aw-step"><span class="aw-step-n">4</span>Approve the $21,000 pilot plan</span>
-      </div>
-      <p class="aw-tight aw-also">Also try the Low confidence tab, which escalates REQ-844 to Legal, and the Simulate menu, where a timed-out check fails closed.</p>
+      <p class="aw-tight">Open REQ-842 from the queue, inspect the DPA clause, turn on both steering fixes, then approve the $21,000 pilot plan. Also try the Low confidence tab, which escalates REQ-844 to Legal, and the Simulate menu, where a timed-out check fails closed.</p>
 
       <div class="aw-embed">
         <div class="aw-embed-bar">
@@ -797,17 +763,6 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
         Each scenario is labeled by the strongest evidence behind it, checked against the prototype rather than the design intent.
       </p>
 
-      <div class="aw-cov" aria-label={COV_LABEL}>
-        <div class="aw-cov-bar" aria-hidden="true" style={`grid-template-columns: repeat(${SCENARIOS.length}, 1fr)`}>
-          {SCENARIOS.map((s) => <span class={`aw-cov-seg aw-cov-seg--${s.cls}`}></span>)}
-        </div>
-        <div class="aw-cov-legend">
-          {COV_KEYS.map((k) => (
-            <span class={`aw-cov-key aw-cov-key--${k.cls}`}><b>{k.n}</b> {k.label}</span>
-          ))}
-        </div>
-      </div>
-
       <div class="aw-scenarios">
         {SCENARIOS.map((s) => (
           <div class={`aw-scenario aw-scenario--${s.cls}`}>
@@ -824,13 +779,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
         <p class="aw-tight">
           A worked-through scenario that specifies the behavior. It is not a state you can click through in the prototype.
         </p>
-        <div class="aw-steps">
-          <span class="aw-step"><span class="aw-step-n">1</span>Procurement Agent requests <code>payments.update_routing</code> to change VectorScale AI's bank details</span>
-          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-          <span class="aw-step"><span class="aw-step-n">2</span>Interception checks the agent's permission set before policy or risk evaluation</span>
-          <span class="aw-step-arrow" aria-hidden="true">&rarr;</span>
-          <span class="aw-step"><span class="aw-step-n">3</span>Permission absent. Denied, with no approval offered</span>
-        </div>
+        <p class="aw-tight">The Procurement Agent requests <code>payments.update_routing</code> to change VectorScale AI's bank details. Interception checks its permission set before policy or risk evaluation runs. Permission is absent, so the request is denied with no approval offered.</p>
         <div class="aw-decision aw-decision--compact">
           <div class="aw-decision-row aw-decision-row--4">
             <p class="aw-decision-cond"><b>What the agent asked for</b><br />Change the payment routing and bank account on file for an approved vendor.</p>
@@ -842,11 +791,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
           The next step is shown in the denial itself: <b>request the capability</b>, routed to the identity administrator who manages agent permissions, as a separate request. Filing it grants nothing; a person decides. No language model is involved, since the check is a lookup against a role-scoped permission list.
         </p>
         <p class="aw-tight aw-walkthrough-log-intro">
-          The attempt is recorded for review. Illustrative audit entry:
-        </p>
-        <span class="aw-mtag aw-mtag--mono aw-mtag--wrap">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>
-        <p class="aw-tight aw-walkthrough-log-note aw-mb0">
-          The audit log is a design concept, not built infrastructure. The point is the distinction: approving an action and granting an agent authority are different decisions, made by different people.
+          The attempt is recorded for review: <span class="aw-mtag aw-mtag--mono">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>. Approving an action and granting an agent authority are different decisions, made by different people.
         </p>
       </div>
     </section>
@@ -1221,18 +1166,10 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   @media (min-width: 760px) { .aw-scenario { grid-template-columns: 9rem 1fr 1.6fr; align-items: center; gap: 1.25rem; } }
   .aw-scenario-status {
     font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.3rem 0.6rem; border-radius: 999px; width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
+    padding: 0.3rem 0.6rem; border-radius: var(--radius-pill); width: fit-content; border: 1px solid var(--color-border); color: var(--color-ink-2);
   }
   .aw-scenario-k { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0; }
   .aw-scenario-v { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); margin: 0; }
-  .aw-scenario--yes .aw-scenario-status { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 35%, var(--color-border)); }
-  .aw-scenario--partial .aw-scenario-status { color: #2e63e0; border-color: color-mix(in srgb, #2e63e0 35%, var(--color-border)); }
-  .aw-scenario--no .aw-scenario-status { color: #b8604f; border-color: color-mix(in srgb, #b8604f 35%, var(--color-border)); }
-  /* A fourth status, distinct from both "Demonstrated" (live in the
-     prototype) and "Described only" (named in passing): this one has a
-     full worked-through spec below it, just not a clickable state in the
-     embedded app. Plum keeps it visually apart from the other three. */
-  .aw-scenario--designed .aw-scenario-status { color: #8a6a9e; border-color: color-mix(in srgb, #8a6a9e 35%, var(--color-border)); }
 
   /* Permission-denied walkthrough: reuses the step-chip and decision-row
      patterns from the Decision model and Working product sections above,
@@ -1256,7 +1193,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; max-width: none; }
   .aw-lifecycle-state {
     font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em;
-    padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
+    padding: 0.35rem 0.7rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-ink-2); background: var(--color-surface);
   }
 
   /* 09. Note under the reusable pattern grid */
@@ -1309,7 +1246,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-compete-logo-mark { height: 100%; width: auto; max-width: 3.5rem; flex-shrink: 0; }
   .aw-compete-logo-mono {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--color-border);
+    width: 1.5rem; height: 1.5rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border);
     background: var(--color-surface); color: var(--color-ink-3);
     font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; line-height: 1;
   }
@@ -1384,7 +1321,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
     font-size: 0.8125rem; font-weight: 500; color: var(--color-ink);
   }
   .aw-mtag-toggle-switch {
-    position: relative; width: 1.75rem; height: 1rem; border-radius: 999px; background: #4f8a7c; flex-shrink: 0;
+    position: relative; width: 1.75rem; height: 1rem; border-radius: var(--radius-pill); background: #4f8a7c; flex-shrink: 0;
   }
   .aw-mtag-toggle-dot { position: absolute; top: 0.1rem; right: 0.1rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #fff; }
 
@@ -1474,8 +1411,8 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-pattern-conf { display: flex; align-items: baseline; justify-content: space-between; }
   .aw-pattern-conf-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-3); }
   .aw-pattern-conf-score { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: #c17a4a; }
-  .aw-pattern-conf-bar { height: 0.35rem; border-radius: 999px; background: var(--color-border); overflow: hidden; }
-  .aw-pattern-conf-bar-fill { height: 100%; border-radius: 999px; background: #c17a4a; transition: width 900ms var(--ease-enter) 200ms; }
+  .aw-pattern-conf-bar { height: 0.35rem; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+  .aw-pattern-conf-bar-fill { height: 100%; border-radius: var(--radius-pill); background: #c17a4a; transition: width 900ms var(--ease-enter) 200ms; }
   .r-case-section:not(.revealed) .aw-pattern-conf-bar-fill { width: 0 !important; }
   @media (prefers-reduced-motion: reduce) { .aw-pattern-conf-bar-fill { transition: none; } }
 
@@ -1527,7 +1464,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
 
   .aw-phase {
     display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em;
-    padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-ink-3);
+    padding: 0.25rem 0.55rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-ink-3);
     margin-bottom: 0.9rem;
   }
   .aw-phase--now { color: #4f8a7c; border-color: color-mix(in srgb, #4f8a7c 40%, var(--color-border)); background: color-mix(in srgb, #4f8a7c 8%, var(--color-surface)); }
@@ -1618,7 +1555,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-mock-title { font-size: 0.9375rem; font-weight: 700; color: var(--color-ink); }
   .aw-mock-status {
     font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.25rem 0.55rem; border-radius: 999px; color: #c17a4a;
+    padding: 0.25rem 0.55rem; border-radius: var(--radius-pill); color: #c17a4a;
     border: 1px solid color-mix(in srgb, #c17a4a 40%, var(--color-border));
     background: color-mix(in srgb, #c17a4a 8%, var(--color-surface));
   }
@@ -1702,7 +1639,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-router-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .aw-router-chip {
     font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer;
-    padding: 0.45rem 0.85rem; border-radius: 999px;
+    padding: 0.45rem 0.85rem; border-radius: var(--radius-pill);
     border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink-2);
     transition: color var(--dur-micro) var(--ease-enter), border-color var(--dur-micro) var(--ease-enter), background-color var(--dur-micro) var(--ease-enter);
   }
@@ -1796,7 +1733,6 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-cov-seg:nth-child(9) { transition-delay: 320ms; }
   .aw-cov-seg--half { background: color-mix(in srgb, #4f8a7c 45%, var(--color-bg)); }
   .aw-cov-key--half::before { background: color-mix(in srgb, #4f8a7c 45%, var(--color-bg)); }
-  .aw-scenario--half .aw-scenario-status { color: #4f8a7c; border-style: dashed; border-color: color-mix(in srgb, #4f8a7c 45%, var(--color-border)); }
   @media (prefers-reduced-motion: reduce) { .aw-cov-seg { transition: none; } }
   .aw-cov-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; }
   .aw-cov-key { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--color-ink-2); }
@@ -1827,7 +1763,7 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
   .aw-gaps-next {
     display: inline-block; margin-left: 0.4rem; vertical-align: 0.1em;
     font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.15rem 0.45rem; border-radius: 999px; color: #2e63e0;
+    padding: 0.15rem 0.45rem; border-radius: var(--radius-pill); color: #2e63e0;
     border: 1px solid color-mix(in srgb, #2e63e0 40%, var(--color-border));
   }
 
