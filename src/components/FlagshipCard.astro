@@ -17,10 +17,11 @@ interface Props {
   shotAlt: string;
   shotLabel: string;
   shotRatio?: string;
+  gated?: boolean;
 }
 const {
   title, description, tags, href, prototypeHref, shotSrc,
-  shotAlt, shotLabel, shotRatio = "10 / 7",
+  shotAlt, shotLabel, shotRatio = "10 / 7", gated = false,
 } = Astro.props;
 ---
 
@@ -29,6 +30,11 @@ const {
     <h3 class="fc-title"><a href={href}>{title}</a></h3>
     <p class="fc-desc">{description}</p>
     <ul class="fc-tags">{tags.map((t) => <li>{t}</li>)}</ul>
+    {gated && (
+      <p class="fc-gated">
+        <a href="mailto:build@kishoresudhamalla.com">Password on request</a>
+      </p>
+    )}
     <div class="fc-actions">
       <a href={href} class="fc-btn">View case study</a>
       {prototypeHref && (
@@ -100,6 +106,10 @@ const {
     font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em; color: var(--color-ink-2);
     padding: 0.3rem 0.7rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border);
   }
+
+  .fc-gated { font-size: 0.8125rem; margin: -0.6rem 0 1.1rem; }
+  .fc-gated a { color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.2em; }
+  .fc-gated a:hover { color: var(--color-ink); }
 
   .fc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .fc-btn {
