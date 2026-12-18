@@ -45,19 +45,20 @@ const THINK_ICONS = [
 ];
 ---
 
-<Base title="Kishore Sudhamalla | Principal Product Designer" description="Founding Product Designer at Darwinbox. I design complex enterprise products and AI experiences that make work simpler.">
+<Base title="Kishore Sudhamalla | Product Design Leader, Agentic AI" description="Product design leader at Darwinbox. I design agentic AI for enterprise products hands-on, and I've led the team that ships it.">
   <!-- Hero -->
   <section class="r-hero-wrap">
   <div class="r-hero-grid" data-cursor-grid aria-hidden="true"></div>
   <div class="container-pg r-hero">
-    <p class="r-eyebrow enter" style="--tier:0">Principal Product Designer</p>
+    <p class="r-eyebrow enter" style="--tier:0">Product Design Leader &middot; Agentic AI &middot; Enterprise</p>
     <h1 class="r-h1 enter" style="--tier:0">
-      I design complex enterprise products
-      <span class="r-h1-accent">and AI experiences that make work simpler.</span>
+      I design agentic AI for enterprise products hands-on,
+      <span class="r-h1-accent">and I've led the team that ships it.</span>
     </h1>
 
     <p class="r-lede enter" style="--tier:1">
-      Founding Product Designer at Darwinbox, where I helped grow an early startup into an HR platform used in 120+ countries. Now I design and build AI products for enterprise teams, from product direction through to a working prototype.
+      <!-- TODO: blank not filled in - correct user figure (1M+ daily users of Time Management, or 1.6M+ end users of the whole platform). Left as the page's existing figure; do not change without the real number. -->
+      Nine years at a global HR platform used by 1.6M+ people, from founding designer to Associate Director UX. I led six direct reports and the UX of its agentic AI platform, and kept the hardest design problems for myself.
     </p>
 
     <div class="r-stats enter" style="--tier:1">
@@ -69,9 +70,12 @@ const THINK_ICONS = [
       ))}
     </div>
 
+    <p class="r-roles enter" style="--tier:1">Open to Principal, Staff, Lead Product Designer and Design Manager roles in AI &middot; Hyderabad &middot; Bengaluru &middot; Remote &middot; Dubai &middot; Abu Dhabi, with visa sponsorship for UAE</p>
+
     <div class="r-cta-row enter" style="--tier:2">
       <a href="#work" class="r-btn r-btn-primary">View my work</a>
-      <a href="/ai-lab" class="r-btn r-btn-ghost">Explore AI Lab</a>
+      <!-- TODO: confirm /kishore-sudhamalla-resume.pdf exists in public/ before shipping; add the file if it doesn't. -->
+      <a href="/kishore-sudhamalla-resume.pdf" class="r-btn r-btn-ghost">Download résumé (PDF)</a>
     </div>
   </div>
   </section>
@@ -82,19 +86,8 @@ const THINK_ICONS = [
 
     <div class="r-work-grid">
       <FlagshipCard
-        title="Letting AI agents work without losing control of spend and data"
-        description="An independent product concept with a working coded prototype. Safe agent actions run on their own. Risky ones pause, show the budget and privacy evidence side by side, and offer a fix instead of a flat no."
-        tags={["Enterprise SaaS", "AI agents", "System design", "Working prototype"]}
-        href="/work/agent-control-plane"
-        prototypeHref={PROTOTYPE_URL}
-        shotSrc="/images/work/agent-control-plane/flagship-queue-2col.webp"
-        shotAlt="Agent Control Plane's Governance Queue showing three AI spend requests awaiting review"
-        shotLabel={"Screenshot, Agent Control Plane's Governance Queue\n/public/images/work/agent-control-plane/flagship-queue-2col.webp"}
-      />
-
-      <FlagshipCard
         title="Redesigning an eight-year-old Time Management product"
-        description="Shipped and in daily use. One dashboard framework gives employees, managers and HR business partners their own view of time, attendance and leave, for 1M+ daily users across 120+ countries."
+        description="One dashboard framework for employees, managers and HR, shipped in 120+ countries."
         tags={["Product design", "Systems thinking", "Enterprise UX"]}
         href="/work/time-management"
         shotSrc="/images/work/time-management/tm-manager-dashboard-poster.jpg"
@@ -104,12 +97,33 @@ const THINK_ICONS = [
 
       <FlagshipCard
         title="From Flows to Journeys to AI Playbooks"
-        description="Flows handled single HR requests. Journeys, released and in use by clients, connects them into one guided experience. AI Playbooks, still in build, recommends a Playbook and waits for the admin's approval."
+        description="Clients using Journeys grew from about 20% to 70% in the six months after release."
         tags={["Product strategy", "Workflow design", "AI experiences"]}
         href="/work/flows-journeys-playbooks"
         shotSrc="/images/work/journeys/journeys-hero-crop.webp"
         shotAlt="Journeys list view showing assignable workflow playbooks for an HR admin"
         shotLabel={"Screenshot, Journeys list view\n/public/images/work/journeys/journeys-hero-crop.webp"}
+      />
+
+      <FlagshipCard
+        title="Letting AI agents work without losing control of spend and data"
+        description="A coded prototype of when AI agents act alone and when they stop for a person."
+        tags={["Enterprise SaaS", "AI agents", "System design", "Working prototype"]}
+        href="/work/agent-control-plane"
+        prototypeHref={PROTOTYPE_URL}
+        shotSrc="/images/work/agent-control-plane/flagship-queue-2col.webp"
+        shotAlt="Agent Control Plane's Governance Queue showing three AI spend requests awaiting review"
+        shotLabel={"Screenshot, Agent Control Plane's Governance Queue\n/public/images/work/agent-control-plane/flagship-queue-2col.webp"}
+      />
+
+      <FlagshipCard
+        title="A delivery-risk tool built on live Jira data"
+        description="A delivery tool on live Jira, used by 3 design managers and a VP, with an AI layer prototyped on top."
+        tags={["Design ops", "Delivery tooling", "AI prototype"]}
+        href="/work/design-ops"
+        shotSrc="/images/work/design-ops/hero-window.webp"
+        shotAlt="Design Ops dashboard showing quarter planning and delivery-risk flags across design pods"
+        shotLabel={"Screenshot, Design Ops dashboard\n/public/images/work/design-ops/hero-window.webp"}
       />
     </div>
   </section>
@@ -193,9 +207,11 @@ const THINK_ICONS = [
   <!-- Let's talk -->
   <section id="contact" class="r-talk" data-reveal>
     <div class="container-pg">
-      <h2 class="r-talk-head">Let's talk</h2>
-      <p class="r-talk-p">If you're building complex enterprise products, or working out what AI should do inside them, I'd like to compare notes.</p>
-      <a href="mailto:build@kishoresudhamalla.com" class="r-btn r-btn-primary">Get in touch</a>
+      <h2 class="r-talk-head">Hiring for a Principal or Lead role in AI design? I'd like to hear about it.</h2>
+      <div class="r-cta-row">
+        <a href="mailto:build@kishoresudhamalla.com" class="r-btn r-btn-primary">Email me</a>
+        <a href="/kishore-sudhamalla-resume.pdf" class="r-btn r-btn-ghost">Download résumé</a>
+      </div>
     </div>
   </section>
 
@@ -316,6 +332,7 @@ const THINK_ICONS = [
     color: var(--color-ink-2); max-width: var(--measure); margin: 0 0 1.25rem;
   }
   .r-stats { display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 3rem); margin: 0 0 1.75rem; }
+  .r-roles { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-3); max-width: var(--measure); margin: 0 0 1.75rem; }
   .r-stat-n {
     font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em;
     font-size: clamp(1.5rem, 2.5vw, 1.875rem); line-height: 1; color: var(--color-ink); margin: 0 0 0.3rem;
