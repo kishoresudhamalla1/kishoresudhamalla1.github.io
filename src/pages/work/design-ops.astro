@@ -30,6 +30,12 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   }
   .cs-lede { font-size: 1.0625rem; line-height: 1.7; color: var(--color-ink-2); }
 
+  /* At a glance: same pattern as the other case studies (Context, Problem, My role, Outcome). */
+  .r-exec-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: none; }
+  @media (min-width: 700px) { .r-exec-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+  .r-exec-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.5rem; }
+  .r-exec-v { font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
+
   .shot {
     margin: 0; border: 1px solid var(--color-border); border-radius: 1rem;
     overflow: hidden; background: var(--color-surface);
@@ -238,22 +244,6 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   :global(.dark) .v-src { color: #dcc07a; border-color: rgba(220,180,80,.35); background: rgba(220,180,80,.12); }
   :global(.dark) .v-no  { color: #e79a86; border-color: rgba(226,120,100,.35); background: rgba(226,120,100,.12); }
 
-  /* summary on-ramp */
-  .tldr {
-    border-left: 3px solid var(--color-ink);
-    padding: 0.35rem 0 0.35rem 1.6rem;
-    max-width: 42rem;
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-  .tldr-k {
-    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--color-ink-3);
-  }
-  .tldr-b {
-    font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink);
-  }
-  .tldr-b em { font-style: italic; }
-
 
   /* ── the one-way pipeline: rules produce truth, AI only annotates ── */
   .pipe { margin: 0; }
@@ -432,20 +422,23 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
   <section class="pb-4" data-reveal>
     <div class="container-pg">
       <!-- On-ramp: the payoff otherwise doesn't land until deep in the page. -->
-      <div class="tldr">
-        <p class="tldr-k">In short</p>
-        <p class="tldr-b">
-          Jira tracked tickets, not whether the design team was on pace. Managers rebuilt
-          that picture by hand before every weekly review.
-        </p>
-        <p class="tldr-b">
-          I built a tool on the live Jira board. Fixed rules flag delivery risks from the
-          ticket history; AI explains why, and shows what it read.
-        </p>
-        <p class="tldr-b">
-          Shipped: the Jira sync and the rules, live from Sep 2026. Prototype: the AI
-          layer, with the model call stubbed.
-        </p>
+      <div class="r-exec-grid">
+        <div>
+          <p class="r-exec-k">Context</p>
+          <p class="r-exec-v">A design org's delivery tracked in Jira, with no shared view of whether the team was actually on pace.</p>
+        </div>
+        <div>
+          <p class="r-exec-k">Problem</p>
+          <p class="r-exec-v">Jira tracked tickets, not whether the design team was on pace. Managers rebuilt that picture by hand before every weekly review.</p>
+        </div>
+        <div>
+          <p class="r-exec-k">My role</p>
+          <p class="r-exec-v">Designer and builder, end to end, requested by my manager. I built a tool on the live Jira board. Fixed rules flag delivery risks from the ticket history; AI explains why, and shows what it read.</p>
+        </div>
+        <div>
+          <p class="r-exec-k">Outcome</p>
+          <p class="r-exec-v">Shipped: the Jira sync and the rules, live from Sep 2026, in use with 3 design managers and a VP. The managers stopped using the manual CSV export after launch. Prototype: the AI layer, with the model call stubbed.</p>
+        </div>
       </div>
     </div>
   </section>
