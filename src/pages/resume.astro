@@ -404,10 +404,11 @@ const si = (icon: keyof typeof SECTION_ICON) =>
 
   <!-- Download bar -->
   <div class="dl-bar no-print">
-    <button class="dl-btn" onclick="window.print()">
+    <!-- TODO: confirm /kishore-sudhamalla-resume.pdf exists in public/ before shipping; add the file if it doesn't. -->
+    <a class="dl-btn" href="/kishore-sudhamalla-resume.pdf">
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M6.5 1v7M3.5 5.5l3 3 3-3M1.5 11h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Save as PDF
-    </button>
+      Download résumé (PDF)
+    </a>
   </div>
 
   <!-- ══ Resume sheet ══════════════════════════════════════════ -->
@@ -418,22 +419,21 @@ const si = (icon: keyof typeof SECTION_ICON) =>
       <div class="r-ident">
         <div>
           <h1 class="r-name">Kishore Sudhamalla</h1>
-          <p class="r-title">Principal Product Designer · AI-Native Experiences · Enterprise SaaS · Agentic UX</p>
+          <p class="r-title">Product Design Leader · Agentic AI · Enterprise SaaS</p>
         </div>
       </div>
       <div class="r-contacts">
         <a class="r-contact-line" href="mailto:build@kishoresudhamalla.com">build@kishoresudhamalla.com</a>
-        <span class="r-contact-line">+91 99120 86069</span>
         <a class="r-contact-line" href="https://linkedin.com/in/kishuxer" target="_blank">linkedin.com/in/kishuxer</a>
       </div>
     </div>
 
     <!-- Philosophy statement -->
     <p class="r-philosophy">
-      Principal Product Designer with 16+ years in design (11 in product). Founding
-      Product Designer at Darwinbox (2017 to 2026), led UX for its agentic AI platform
-      and enterprise modules. Builds working AI prototypes in code. Seeking a hands-on
-      Principal/Staff role in AI-native and enterprise AI products.
+      Product design leader with 16+ years in design (11 in product), most recently
+      Associate Director UX at Darwinbox, where I managed a team of six direct reports
+      and the UX of its agentic AI platform while staying hands-on. Looking for a
+      Principal, Staff, Lead or Design Manager role in AI products.
     </p>
 
     <!-- Impact bar -->
@@ -469,27 +469,22 @@ const si = (icon: keyof typeof SECTION_ICON) =>
         </div>
         <div class="r-role-body">
           <div class="r-role-title">Associate Director UX</div>
+          <!-- TODO: blank not filled in - "what I owned for the six direct reports" (e.g. hiring, performance reviews, growth plans). Add it here; do not invent. -->
           <p class="r-role-text">
-            Led design direction for Darwinbox Super Agent's move from an intent-based
-            chatbot to an agentic chat experience, partnering with a junior designer:
-            defining where the system acts on its own, where it assists, and where it needs
-            a person to review and approve first, along with what it's allowed to do,
-            how it explains itself, and what happens when an action fails.
+            Managed a team of six direct reports across seven product areas (Time
+            Management, Core, Payroll, Benefits, Extensibility, HR Documents, Workflows
+            &amp; Journeys), owning [TODO: what I owned for them], while taking the
+            hardest design problem in each area myself.
           </p>
           <p class="r-role-text">
-            Setting design direction across seven product areas: Time Management, Core,
-            Payroll, Benefits, Extensibility, HR Documents and Workflows &amp; Journeys.
-            Staying hands-on with the hardest problems in each, and shaping how the
-            platform evolves toward AI-native experiences.
-          </p>
-          <p class="r-role-text">
-            Partner directly with product and engineering leaders on the hardest calls:
-            product direction, system trade-offs, and design quality across teams.
-            Mentorship happens inside that work, not as a separate management layer.
+            Led UX for Darwinbox's agentic AI platform (Darwin Sense, Super Agent, AI
+            Hub): deciding what the system does on its own, where it assists, and where
+            a person approves.
           </p>
         </div>
       </div>
 
+      <!-- TODO: blank not filled in - exact months for the Senior Manager UX -> Associate Director UX transition. These dates currently overlap (this role shown ending May 2024, the one above starting Apr 2024); fix with the real months once given, do not invent them. -->
       <div class="r-subrole">
         <div class="r-role-meta"><div class="r-role-date">Apr 2023 – May 2024</div></div>
         <div class="r-role-body">
