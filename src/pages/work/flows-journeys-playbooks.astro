@@ -15,6 +15,7 @@
  * an invented screenshot.
  */
 import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
 import ConfidentialityNotice from "../../components/ConfidentialityNotice.astro";
 import ShotPlaceholder from "../../components/ShotPlaceholder.astro";
 import FilmPlayer from "../../components/FilmPlayer.astro";
@@ -53,6 +54,29 @@ const TM = "/images/work/time-management";
     <p class="fp-scope"><strong>Scope &amp; attribution.</strong> Product, Engineering and CoE partners contributed to the wider product and implementation effort. This case study covers what I personally owned within it, not a claim on the whole outcome.</p>
   </section>
 
+  <section class="container-pg r-exec" data-reveal>
+    <SectionLabel icon="context">At a glance</SectionLabel>
+    <div class="r-exec-grid">
+      <div>
+        <p class="r-exec-k">Context</p>
+        <p class="r-exec-v">Darwinbox's workflow engine (Flows) could run business processes, but employees couldn't see the process as a whole, and administrators struggled to configure it.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">Problem</p>
+        <p class="r-exec-v">A set of working Flows didn't add up to a guided experience. Employees had to chase HR to understand what was happening; administrators had to configure every process by hand.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">My role &amp; the core decisions</p>
+        <!-- TODO: blank not filled in - years worked on this and the title held for it. Added below, pending the real values. -->
+        <p class="r-exec-v">A manager's title, a deeply hands-on project. I led the work across product strategy and design as [TODO: title held] over [TODO: years], while staying the primary hands-on designer, with the core team shown below.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">Outcome</p>
+        <p class="r-exec-v">Clients using Journeys grew from about 20% to 70% in the six months after release. This counts clients who set up at least one Journey, not active use, and the roadshows were one part of a wider effort.</p>
+      </div>
+    </div>
+  </section>
+
   <article class="container-pg r-case fp-case">
     <!-- SECTION 02: THE STARTING POINT -->
     <section id="s-start" class="r-case-section" data-reveal>
@@ -84,23 +108,9 @@ const TM = "/images/work/time-management";
         alt="A screen recording of the My Flows list, starting a request from a form, grouping flows by category, and opening one flow to see each stage and who has acted"
         ratio="1920 / 1188"
       />
-    </section>
 
-    <!-- SECTION 03: REFRAMING THE OPPORTUNITY -->
-    <section id="s-reframe" class="r-case-section" data-reveal>
-      <div class="fp-lead">
-      <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">02</span><span class="fp-kicker-t">Reframing the opportunity</span></p>
-        <div class="fp-note" aria-hidden="true">
-          <p class="fp-note-k">Two sides of one problem</p>
-          <dl class="fp-note-dl">
-            <div><dt>Employees</dt><dd>Know what comes next, without chasing HR.</dd></div>
-            <div><dt>Administrators</dt><dd>A ready-made process to start from.</dd></div>
-          </dl>
-        </div>
-      </aside>
-      <div class="fp-lead-main">
-      <h2>The opportunity was bigger than making Flows look better.</h2>
+      <div class="fp-lead-main" style="max-width: var(--measure); margin-top: 2rem;">
+      <h3 class="rx-h3">The opportunity was bigger than making Flows look better.</h3>
       <p>
         This was part of a broader product experience revamp, and I looked at the problem from two sides.
       </p>
@@ -117,15 +127,14 @@ const TM = "/images/work/time-management";
         Solving either side alone would have left the other unresolved. Both needed one connected experience, from creation to completion.
       </p>
       </div>
-      </div>
       <blockquote class="r-pullquote">Flows answered “how do we execute this task?” Journeys needed to answer “how do we guide someone through the entire process?”</blockquote>
     </section>
 
-    <!-- SECTION 04: THE DECISION THAT CHANGED THE SCOPE -->
+    <!-- SECTION 03: THE DECISION THAT CHANGED THE SCOPE -->
     <section id="s-scope" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">03</span><span class="fp-kicker-t">The decision that changed the scope</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">02</span><span class="fp-kicker-t">The decision that changed the scope</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-k">Beyond the UI</p>
           <ul class="fp-note-list"><li>API changes the experience needed</li><li>Leadership alignment on product direction</li><li>Out-of-the-box Journey templates, with CoE</li></ul>
@@ -157,7 +166,7 @@ const TM = "/images/work/time-management";
     <section id="s-design" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">04</span><span class="fp-kicker-t">Designing Journeys</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">03</span><span class="fp-kicker-t">Designing Journeys</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-k">Three roles, one Journey</p>
           <ul class="fp-note-list"><li>Admin configures</li><li>Manager initiates and tracks</li><li>Employee follows</li></ul>
@@ -202,7 +211,7 @@ const TM = "/images/work/time-management";
     <section id="s-create" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">05</span><span class="fp-kicker-t">Three ways to create a Journey</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">04</span><span class="fp-kicker-t">Three ways to create a Journey</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-p">The three-path approach was later picked up as a pattern in other Darwinbox modules.</p>
         </div>
@@ -220,7 +229,7 @@ const TM = "/images/work/time-management";
           <ul class="r-schema-list">
             <li><strong>Start with a template:</strong> administrators choose from predefined Journey templates and adapt them to their requirements.</li>
             <li><strong>Create from scratch:</strong> for business processes that don’t fit an available template, administrators build their own Journey.</li>
-            <li><strong>Create using a prompt:</strong> when generative AI capabilities became available, I introduced a third entry point. Administrators describe what they want and use that to create a Journey.</li>
+            <li><strong>Create using a prompt:</strong> when generative AI capabilities became available, I introduced a third entry point, shipped in 2024. Administrators describe what they want and use that to create a Journey.</li>
           </ul>
         </div>
         <figure class="r-schema-shot">
@@ -237,7 +246,7 @@ const TM = "/images/work/time-management";
     <section id="s-craft" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">06</span><span class="fp-kicker-t">Designing the complete experience</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">05</span><span class="fp-kicker-t">Designing the complete experience</span></p>
         <nav class="fp-note" aria-label="Decisions in this section">
           <ol class="fp-note-index">
             <li><a href="#d-1"><span>1</span>Make discovery and creation easier</a></li>
@@ -293,7 +302,7 @@ const TM = "/images/work/time-management";
     <section id="s-role" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">07</span><span class="fp-kicker-t">My role and execution</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">06</span><span class="fp-kicker-t">My role and execution</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-k">Core team</p>
           <ul class="fp-note-list"><li>1 PM</li><li>1 CoE partner</li><li>3 engineers</li><li>An intern designer</li></ul>
@@ -332,7 +341,7 @@ const TM = "/images/work/time-management";
     <section id="s-adoption" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">08</span><span class="fp-kicker-t">From product release to client implementation</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">07</span><span class="fp-kicker-t">From product release to client implementation</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-k">Roadshow goals</p>
           <ol class="fp-note-list fp-note-list--n"><li>Explain the UX decisions</li><li>Show product value against practical business processes</li><li>Support CS teams in business conversations</li></ol>
@@ -376,7 +385,7 @@ const TM = "/images/work/time-management";
     <section id="s-playbooks" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">09</span><span class="fp-kicker-t">The next evolution</span><span class="fp-flag fp-flag--concept">Concept exploration &middot; not shipped or client validated</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">08</span><span class="fp-kicker-t">The next evolution</span><span class="fp-flag fp-flag--concept">Concept exploration &middot; not shipped or client validated</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-k">The model</p>
           <ol class="fp-note-list fp-note-list--n"><li>Signals</li><li>Moment</li><li>Playbook</li><li>Journey experience</li></ol>
@@ -482,7 +491,7 @@ const TM = "/images/work/time-management";
     <section id="s-learned" class="r-case-section" data-reveal>
       <div class="fp-lead">
       <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-n">10</span><span class="fp-kicker-t">What I learned</span></p>
+        <p class="fp-kicker"><span class="fp-kicker-n">09</span><span class="fp-kicker-t">What I learned</span></p>
         <div class="fp-note" aria-hidden="true">
           <p class="fp-note-q">Autonomy is a dial, not a switch.</p>
         </div>
@@ -494,24 +503,6 @@ const TM = "/images/work/time-management";
       </p>
       <p>
         Shipping is only one part of product design. Client understanding, implementation and business value matter just as much, and that’s what the roadshows were for. For AI Playbooks, I came to treat autonomy as a dial, not a switch. The useful question wasn’t whether to automate. It was how much autonomy to grant, where, and how an administrator sets that deliberately instead of inheriting a fixed default.
-      </p>
-      </div>
-      </div>
-    </section>
-
-    <!-- SECTION 12: CLOSING -->
-    <section id="s-close" class="r-case-section" data-reveal>
-      <div class="fp-lead">
-      <aside class="fp-rail">
-        <p class="fp-kicker"><span class="fp-kicker-t">Closing</span></p>
-        <div class="fp-note" aria-hidden="true">
-          <ol class="fp-note-list fp-note-list--n"><li>Flows</li><li>Journeys</li><li>Playbooks</li></ol>
-        </div>
-      </aside>
-      <div class="fp-lead-main">
-      <h2>From executing tasks to creating connected experiences.</h2>
-      <p>
-        Each stage of this work moved up a level. Flows automated individual business processes. Journeys connected those processes into a guided employee experience. Playbooks explored whether the system could recognize when that experience was needed and assemble it in context.
       </p>
       </div>
       </div>
@@ -844,6 +835,12 @@ const TM = "/images/work/time-management";
      would re-center a narrower box and shift its left edge. Width is capped
      per child instead. */
   .fp-hero { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(4.5rem, 9vw, 7rem); }
+  .r-exec { padding-block: 0 clamp(2rem, 5vw, 3rem); }
+  .r-exec-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: none; }
+  @media (min-width: 700px) { .r-exec-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+  .r-exec-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.5rem; }
+  .r-exec-v { font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
+  .rx-h3 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.125rem, 2vw, 1.375rem); letter-spacing: -0.015em; color: var(--color-ink); margin: 0 0 1rem; }
   .fp-eyebrow {
     font-size: 0.875rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.005em;
     color: var(--color-ink); margin: 0 0 1.5rem;
