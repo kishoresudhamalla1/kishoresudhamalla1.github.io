@@ -414,16 +414,16 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     alt="Design Ops, delivery overview"
     cards={[
       {
-        eyebrow: "AI · root cause (prototype)",
-        value: "High",
-        label: "Requirements weren't ready",
-        note: "Cited: two date changes, 27 days of slip, and the ticket's own note.",
+        eyebrow: "Adoption",
+        value: "In use",
+        label: "3 design managers and a VP",
+        note: "Since handover, Sep 2026.",
       },
       {
-        eyebrow: "Verified (prototype)",
-        value: "+12d",
-        label: "Slipped further after the decision",
-        note: "15 days of slip at decision, 27 now. The loop reports when its own advice failed.",
+        eyebrow: "Before",
+        value: "30–45 min",
+        label: "A week rebuilding the picture by hand",
+        note: "What the dashboard replaced.",
       },
     ]}
   />
@@ -529,7 +529,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       </p>
 
       <details class="rd mb-4">
-        <summary>Read the PRD I wrote before building (about 2 min)</summary>
+        <summary>Design notes: the PRD I wrote before building, and how I built it (about 4 min)</summary>
         <div class="rd-body">
       <p class="cs-lede max-w-2xl mb-12">
         My manager asked for a fix because the team was tracking delivery by hand.
@@ -668,6 +668,55 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         <b>The rule I held this to:</b> every claim above has to trace to something earlier on
         this page: a quote, a bug, a screen, a cut feature. If I couldn't point to where a line
         came from, it didn't go in.
+      </div>
+
+      <h3 class="cs-h2 mt-16 mb-4" style="font-size: 1.25rem;">How it was built: constraints chosen on purpose</h3>
+      <p class="cs-lede max-w-2xl mb-12">
+        No spec, no backend and no tooling budget. Three decisions I'd defend rather than
+        apologise for.
+      </p>
+
+      <div class="cards cards--3">
+        <div class="card">
+          <p class="card-k">Decision 01</p>
+          <p class="card-t">No framework, no build step</p>
+          <p class="card-b">
+            Every screen is rendered by hand-written template functions. Anyone on the
+            team runs it with one command. No CI, no deploy pipeline and no dependency
+            rot on an internal tool nobody is paid to maintain.
+          </p>
+        </div>
+        <div class="card">
+          <p class="card-k">Decision 02</p>
+          <p class="card-t">No database</p>
+          <p class="card-b">
+            Data lives in memory and is replaced by each Jira sync. It is saved to the
+            browser's local storage, so a reload never falls back to demo data. Running on
+            one machine is a real trade-off, taken for zero infrastructure cost.
+          </p>
+        </div>
+        <div class="card">
+          <p class="card-k">Decision 03</p>
+          <p class="card-t">The smallest possible backend</p>
+          <p class="card-b">
+            Jira's API won't accept calls from a browser. An 83-line local proxy sends the
+            request from the machine instead, and the token never leaves it. A three-step
+            setup matches each org's own Jira field names, even when they are named
+            differently, so the tool works for other teams, not just mine.
+          </p>
+        </div>
+      </div>
+
+      <p class="cs-label mt-16 mb-4">What actually took the time</p>
+      <div class="rows">
+        {[
+          ["The same bug, found three times", "“Status says at risk, detail shows nothing” appeared in three views that each derived risk from a different definition. Seeing one problem and not three fixes kept it from coming back."],
+        ].map(([t, d]) => (
+          <div class="row">
+            <p class="row-t">{t}</p>
+            <p class="row-d">{d}</p>
+          </div>
+        ))}
       </div>
         </div>
       </details>
@@ -1049,60 +1098,6 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
     </div>
   </section>
 
-  <!-- ══ 08 HOW IT WAS BUILT ══ -->
-  <section class="bg-[var(--color-surface)] sec-y" data-reveal>
-    <div class="container-pg">
-      <SectionLabel icon="craft">07. How it was built</SectionLabel>
-      <h2 class="cs-h2 mb-4 max-w-2xl">Constraints chosen on purpose.</h2>
-      <p class="cs-lede max-w-2xl mb-12">
-        No spec, no backend and no tooling budget. Three decisions I'd defend rather than
-        apologise for.
-      </p>
-
-      <div class="cards cards--3">
-        <div class="card">
-          <p class="card-k">Decision 01</p>
-          <p class="card-t">No framework, no build step</p>
-          <p class="card-b">
-            Every screen is rendered by hand-written template functions. Anyone on the
-            team runs it with one command. No CI, no deploy pipeline and no dependency
-            rot on an internal tool nobody is paid to maintain.
-          </p>
-        </div>
-        <div class="card">
-          <p class="card-k">Decision 02</p>
-          <p class="card-t">No database</p>
-          <p class="card-b">
-            Data lives in memory and is replaced by each Jira sync. It is saved to the
-            browser's local storage, so a reload never falls back to demo data. Running on
-            one machine is a real trade-off, taken for zero infrastructure cost.
-          </p>
-        </div>
-        <div class="card">
-          <p class="card-k">Decision 03</p>
-          <p class="card-t">The smallest possible backend</p>
-          <p class="card-b">
-            Jira's API won't accept calls from a browser. An 83-line local proxy sends the
-            request from the machine instead, and the token never leaves it. A three-step
-            setup matches each org's own Jira field names, even when they are named
-            differently, so the tool works for other teams, not just mine.
-          </p>
-        </div>
-      </div>
-
-      <p class="cs-label mt-16 mb-4">What actually took the time</p>
-      <div class="rows">
-        {[
-          ["The same bug, found three times", "“Status says at risk, detail shows nothing” appeared in three views that each derived risk from a different definition. Seeing one problem and not three fixes kept it from coming back."],
-        ].map(([t, d]) => (
-          <div class="row">
-            <p class="row-t">{t}</p>
-            <p class="row-d">{d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <!-- ══ 09 OUTCOME AND REFLECTION ══ -->
   <section class="sec-y" data-reveal>
@@ -1110,7 +1105,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
       <SectionLabel icon="impact">08. What it changed</SectionLabel>
       <h2 class="cs-h2 mb-4 max-w-2xl">An operations problem, solved with a dashboard.</h2>
       <p class="cs-lede max-w-2xl mb-12">
-        The dashboard didn't make the weekly rebuild faster. It removed the need for it.
+        It was built to remove the weekly rebuild. After launch, the design managers
+        stopped using the manual CSV export they'd relied on for the same picture.
       </p>
 
       <div class="proof-tile mb-6">
@@ -1119,7 +1115,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
         <p class="stat-s">Plus about half a day each quarter-end</p>
         <p class="proof-fn">
           Reported by the design managers before the build. Not a measured
-          after-state: I left before a post-launch measurement.
+          after-state: I left before a post-launch measurement, beyond knowing the
+          manual CSV export fell out of use.
         </p>
       </div>
 

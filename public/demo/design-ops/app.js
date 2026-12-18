@@ -4236,7 +4236,7 @@ function refreshStatusBar() {
   var lbl  = document.getElementById("jira-status-label");
   if (dot) {
     if (!cfg.token) {
-      dot.style.background = "var(--border)"; lbl.textContent = "Jira not connected";
+      dot.style.background = "var(--border)"; lbl.textContent = "Sample data";
     } else if (last) {
       dot.style.background = "var(--green)"; lbl.textContent = "Synced " + timeAgo(new Date(last));
     } else {

@@ -352,6 +352,29 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
     </figure>
   </section>
 
+  <section class="container-pg r-exec" data-reveal>
+    <SectionLabel icon="context">At a glance</SectionLabel>
+    <div class="r-exec-grid">
+      <div>
+        <p class="r-exec-k">Context</p>
+        <p class="r-exec-v">A working concept prototype, built in code with Claude Code. It runs on authored data and simulated systems: no live model, and no connected finance or procurement backend.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">Problem</p>
+        <p class="r-exec-v">AI agents can renew contracts, purchase software and move customer data in seconds, faster than a person can review. Today's approval tools weren't built for that speed.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">My role &amp; the core decisions</p>
+        <p class="r-exec-v">A self-initiated concept and solo build: deciding what an agent can do on its own, where it should pause, and what a decision-maker needs to see and control in that moment.</p>
+      </div>
+      <div>
+        <p class="r-exec-k">Outcome</p>
+        <!-- TODO: blank not filled in - "what I'd change" if I ran this back. Add it in the Judgment section below; do not invent. -->
+        <p class="r-exec-v">A coded prototype of when AI agents act alone and when they stop for a person. See "What's real, what's next" below for what's demonstrated versus designed.</p>
+      </div>
+    </div>
+  </section>
+
   <article class="container-pg r-case">
     <!-- 01. The stakes -->
     <section id="s-stakes" class="r-case-section" data-reveal>
@@ -714,9 +737,6 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
     <section id="s-try" class="r-case-section" data-reveal>
       <SectionLabel icon="film">06 &middot; Try it</SectionLabel>
       <h2>Be Dana for a minute. Clear REQ-842 without rejecting it.</h2>
-      <p class="aw-tight">
-        A working concept prototype, built in code with Claude Code. It runs on authored data and simulated systems: no live model, and no connected finance or procurement backend.
-      </p>
 
       <p class="aw-tight">Open REQ-842 from the queue, inspect the DPA clause, turn on both steering fixes, then approve the $21,000 pilot plan. Also try the Low confidence tab, which escalates REQ-844 to Legal, and the Simulate menu, where a timed-out check fails closed.</p>
 
@@ -769,6 +789,9 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
       <div class="aw-walkthrough">
         <p class="aw-walkthrough-kicker">Designed, not built: REQ-845</p>
         <h3 class="aw-walkthrough-title">A human approval cannot grant an agent authority it was never given.</h3>
+        <details class="rd aw-rd">
+          <summary>Design notes: the second walkthrough, worked through end to end</summary>
+          <div class="rd-body">
         <p class="aw-tight">
           A worked-through scenario that specifies the behavior. It is not a state you can click through in the prototype.
         </p>
@@ -786,6 +809,8 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
         <p class="aw-tight aw-walkthrough-log-intro">
           The attempt is recorded for review: <span class="aw-mtag aw-mtag--mono">LOG #9944 &middot; Procurement Agent &middot; payments.update_routing &middot; Denied &middot; Immutable</span>. Approving an action and granting an agent authority are different decisions, made by different people.
         </p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -796,6 +821,9 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
       <p class="aw-tight">
         A self-initiated concept, built without a research team, a usability lab or production data. Here is what it rests on, and what is still a hypothesis.
       </p>
+      <details class="rd aw-rd">
+        <summary>Design notes: what it's grounded in, what's still open, and the proposed roadmap</summary>
+        <div class="rd-body">
       <div class="aw-research-grid">
         <div class="aw-research-col">
           <p class="aw-research-k">Grounded in</p>
@@ -862,6 +890,12 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
         <li>Remediation adoption.</li>
         <li>Audit trail completeness.</li>
       </ul>
+        </div>
+      </details>
+
+      <h3 class="aw-h3">What I'd change</h3>
+      <!-- TODO: blank not filled in - "what I'd change" about the Agent Control Plane if I ran it back. Add it here; do not invent. -->
+      <p class="aw-tight">[TODO: what I'd change about this concept, if I ran it back.]</p>
 
       <details class="rd aw-rd">
         <summary>Four reusable UX patterns explored through this concept</summary>
@@ -960,6 +994,11 @@ const COV_LABEL = `Coverage: ${COV_KEYS.map((k) => `${k.n} ${k.label.toLowerCase
 <style>
 
   .aw-hero { padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3rem); }
+  .r-exec { padding-block: 0 clamp(2rem, 5vw, 3rem); }
+  .r-exec-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: none; }
+  @media (min-width: 700px) { .r-exec-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+  .r-exec-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); margin: 0 0 0.5rem; }
+  .r-exec-v { font-size: 0.875rem; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
   .aw-eyebrow {
     display: flex; align-items: center; gap: 0.9rem;
     font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
