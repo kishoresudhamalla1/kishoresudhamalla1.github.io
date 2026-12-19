@@ -19,11 +19,20 @@ interface Card {
   note: string;
 }
 
+interface ResultTile {
+  v: string;
+  l: string;
+  note?: string;
+}
+
 interface Props {
   eyebrow: string;
   title: string;
   lede: string;
   meta: { k: string; v: string }[];
+  /** Optional results strip, rendered under the meta grid. Only used by
+   *  pages with confirmed scale/impact facts to lead with. */
+  resultsStrip?: ResultTile[];
   /** Still image for the window. Ignored when `video` is supplied. */
   img?: string;
   /** Motion for the window — base path without extension; .webm and .mp4
@@ -35,7 +44,7 @@ interface Props {
   cards?: Card[];
 }
 
-const { eyebrow, title, lede, meta, img, video, poster, alt, cards = [] } = Astro.props;
+const { eyebrow, title, lede, meta, resultsStrip = [], img, video, poster, alt, cards = [] } = Astro.props;
 ---
 
 <section class="ch" data-ch>
@@ -56,6 +65,18 @@ const { eyebrow, title, lede, meta, img, video, poster, alt, cards = [] } = Astr
           </div>
         ))}
       </dl>
+
+      {resultsStrip.length > 0 && (
+        <dl class="ch-strip">
+          {resultsStrip.map((r) => (
+            <div>
+              <dd>{r.v}</dd>
+              <dt>{r.l}</dt>
+              {r.note && <p class="ch-strip-note">{r.note}</p>}
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
 
     <!-- plane 2, the product window, slowest -->
@@ -207,6 +228,22 @@ const { eyebrow, title, lede, meta, img, video, poster, alt, cards = [] } = Astr
   }
   .ch-meta dd {
     margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--color-ink);
+  }
+
+  .ch-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 2rem; margin: 1.75rem 0 0; padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .ch-strip dd {
+    margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink);
+  }
+  .ch-strip dt {
+    margin-top: 0.3rem; font-size: 0.8125rem; color: var(--color-ink-2);
+  }
+  .ch-strip-note {
+    margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--color-ink-3);
   }
 
   /* ── product window ── */

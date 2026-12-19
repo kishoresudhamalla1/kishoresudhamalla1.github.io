@@ -116,13 +116,18 @@ const stickyGroups = [
   <CaseHero
     eyebrow="Darwinbox"
     title="Redesigning an eight-year-old Time Management product"
-    lede="One dashboard framework for employees, managers and HR, shipped in 120+ countries."
+    lede="One dashboard framework for employees and managers, shipped in 120+ countries."
     meta={[
       { k: "Project", v: "Time Management UX revamp" },
       { k: "Role", v: "Senior Manager UX, leading and hands-on" },
       { k: "Team", v: "2 POs · 2 UX designers · 2 FE devs · 5 QA" },
       { k: "Scope", v: "Attendance & Leave, web and mobile" },
       { k: "Timeline", v: "2.5 months (AMJ 2024)" },
+    ]}
+    resultsStrip={[
+      { v: "120+", l: "Countries using Time Management" },
+      { v: "1M+", l: "Daily users of Time Management" },
+      { v: "3.2 → 3.5", l: "Gartner Workforce Management score", note: "Alongside other platform work." },
     ]}
     video={`${IMG}/tm-manager-dashboard`}
     poster={`${IMG}/tm-manager-dashboard-poster.jpg`}
@@ -201,17 +206,11 @@ const stickyGroups = [
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="systems">Key findings</SectionLabel>
       <h2>Pain points, what people couldn't find, and what they asked for.</h2>
-      <div class="rx-cols rx-cols--3">
+      <div class="rx-cols rx-cols--2">
         <div class="rx-col">
           <p class="rx-col-k">Pain points</p>
           <ul class="r-point-list r-point-list--tight">
             {findings.pain.map((f) => <li>{f}</li>)}
-          </ul>
-        </div>
-        <div class="rx-col">
-          <p class="rx-col-k">Discovery issues</p>
-          <ul class="r-point-list r-point-list--tight">
-            {findings.discovery.map((f) => <li>{f}</li>)}
           </ul>
         </div>
         <div class="rx-col">
@@ -221,18 +220,27 @@ const stickyGroups = [
           </ul>
         </div>
       </div>
+      <details class="wf-disclosure">
+        <summary>Show discovery issues</summary>
+        <div class="rx-col">
+          <p class="rx-col-k">Discovery issues</p>
+          <ul class="r-point-list r-point-list--tight">
+            {findings.discovery.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="systems">Jobs to be done</SectionLabel>
       <h2>What an employee is really trying to get done.</h2>
       <ul class="wf-jtbd">
-        {primaryJobs.map((j) => <li>{j}</li>)}
+        {primaryJobs.slice(0, 2).map((j) => <li>{j}</li>)}
       </ul>
       <details class="wf-disclosure">
-        <summary>Show 7 more</summary>
+        <summary>Show 9 more</summary>
         <ul class="wf-jtbd wf-jtbd--secondary">
-          {secondaryJobs.map((j) => <li>{j}</li>)}
+          {[...primaryJobs.slice(2), ...secondaryJobs].map((j) => <li>{j}</li>)}
         </ul>
       </details>
     </section>
@@ -255,10 +263,16 @@ const stickyGroups = [
       </div>
     </section>
 
-    <p class="r-chapter" data-reveal>03 · From research to structure</p>
+    <p class="r-chapter" data-reveal>03 · The calls I made</p>
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">The first call</SectionLabel>
+      <h2>The first call: refresh or redesign.</h2>
+      <p>The product managers wanted a visual refresh. A module tied to payroll made backend change risky. I made the case for a redesign instead, backed by discovery sessions with managers and employees. It added a month to the timeline. It shipped as a patch release, so clients could switch to the new experience without disrupting their existing flow.</p>
+    </section>
+
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="craft">Research to recommendations</SectionLabel>
-      <h2>Seven recommendations, carried into the brief.</h2>
+      <h2>One framework for every role, not separate screens.</h2>
       <ol class="wf-reco">
         {recommendations.map((r) => <li>{r}</li>)}
       </ol>
@@ -282,7 +296,7 @@ const stickyGroups = [
 
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="craft">From wireframe to layout</SectionLabel>
-      <h2>Two columns, so the day's actions come first.</h2>
+      <h2>Two columns, settled by the data map, not by taste.</h2>
       <div class="r-craft-compare r-craft-compare--wireframes">
         <figure>
           <div class="wf-wireframe-labels"><span>2 columns</span><span>3 columns</span></div>
@@ -384,6 +398,7 @@ const stickyGroups = [
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="impact">What moved, and what I can't claim</SectionLabel>
       <h2>Two numbers I can point to, and one I can only estimate.</h2>
+      <p>Shipped across 120+ countries, to the 1M+ people who use Time Management daily.</p>
 
       <div class="rx-cols rx-cols--2">
         <div class="rx-col rx-col--fixed">
