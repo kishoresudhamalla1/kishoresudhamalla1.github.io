@@ -548,9 +548,16 @@ const stickyGroups = [
   .r-craft-compare img { width: 100%; display: block; }
   .r-craft-compare figcaption { margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-ink-3); }
 
-  /* Wireframe pair: equal height, no empty space under either image. */
-  .r-craft-compare--wireframes .rx-frame { height: auto; }
-  .r-craft-compare--wireframes img { height: auto; object-fit: contain; }
+  /* Wireframe pair: same visual weight even though the two source images
+     have very different aspect ratios — stretch both figures to the row's
+     height (set by the taller one) and center the shorter image inside its
+     frame, rather than leaving a gap above its caption. */
+  .r-craft-compare--wireframes { align-items: stretch; }
+  .r-craft-compare--wireframes figure { display: flex; flex-direction: column; }
+  .r-craft-compare--wireframes .rx-frame {
+    flex: 1; height: auto; display: flex; align-items: center; justify-content: center;
+  }
+  .r-craft-compare--wireframes img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
   .wf-wireframe-labels {
     display: flex; justify-content: space-around; margin: 0 0 0.5rem;
     font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em;
