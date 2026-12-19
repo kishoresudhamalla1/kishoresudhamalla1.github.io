@@ -1,0 +1,617 @@
+---
+/**
+ * DRAFT — review-only rebuild of /work/time-management (2026-12-19).
+ * Not linked from anywhere on the live site; the real case study at
+ * src/pages/work/time-management.astro is untouched.
+ *
+ * Replaces the prose-led version with a research-forward structure that
+ * follows the author's original Framer deck: process shown as artifacts
+ * (sticky notes, quote cards, screens), short captions around them.
+ * Sourced only from the Framer export (public/images/work/time-management/
+ * image-*, re-cropped per-product screenshots live in framer/) and facts
+ * already on the live page. Client names/logos anonymised to industry;
+ * community-quote authors and internal participants anonymised to role;
+ * no Gartner Magic Quadrant graphic (a different Gartner product; we have
+ * no MQ placement data, only Critical Capabilities / Peer Insights scores).
+ *
+ * If this draft is approved: replace time-management.astro's contents with
+ * this file's, then delete this file.
+ */
+import Base from "../../layouts/Base.astro";
+import CaseHero from "../../components/CaseHero.astro";
+import FilmPlayer from "../../components/FilmPlayer.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+
+const IMG = "/images/work/time-management";
+const FR = "/images/work/time-management/framer";
+
+const findings = {
+  pain: [
+    "Replacing leave is cumbersome: a 4-step process on mobile.",
+    "The system doesn't help people understand their attendance habits.",
+    "The system doesn't assist with missed actions.",
+    "No communication on policy breaches or upcoming holidays.",
+    "Planning leave is a pain.",
+  ],
+  discovery: [
+    "Upcoming holidays",
+    "Leave history",
+    "Leave request status",
+    "Bulk regularisation",
+    "Switching modules to track status",
+  ],
+  suggestions: [
+    "Proactive nudges for missed clock-ins and policy violations.",
+    "Show delegation proactively while applying for leave.",
+    "Surface upcoming holidays as a small delight.",
+    "Let people club leaves to plan a vacation.",
+    "Call out policy violations, e.g. exceeding WFH days.",
+    "Show who else on the team is out, while applying.",
+  ],
+};
+
+const primaryJobs = [
+  "Make attendance simple: let me log in no matter where I'm working.",
+  "Make time-off requests quick, whatever type of leave I need.",
+  "Let me fix attendance mistakes easily; it shouldn't be stressful.",
+  "Show my leave balance up front so I can plan with confidence.",
+];
+const secondaryJobs = [
+  "Help me spot patterns in my attendance so I can plan better.",
+  "Make logging overtime smooth, so extra effort means extra credit or rest.",
+  "Let me request a quick hour or half day off.",
+  "When one leave type runs out, let me mix types within the rules.",
+  "Let me edit a leave or swap it with a teammate, no red tape.",
+  "Make cancelling a leave easy.",
+  "Give me the option to cash out unused leave.",
+];
+
+const competitors = [
+  {
+    name: "Kronos",
+    img: "competitor-kronos",
+    points: ["Consolidated dashboard", "Timesheet widget", "Dynamic calendar visualisation", "Tasks (My Mailbox) shown upfront"],
+  },
+  {
+    name: "Workday",
+    img: "competitor-workday",
+    points: ["Quick actions", "Proactive system nudges", "Reminder settings"],
+  },
+  {
+    name: "BambooHR",
+    img: "competitor-bamboohr",
+    points: ["Employee unavailability (who's out)", "Clock-in action shown upfront", "Simplified timesheets", "Visually clean"],
+  },
+  {
+    name: "ZingHR",
+    img: "competitor-zinghr",
+    points: ["Quick actions", "Calendar shown with details", "Leave balance", "Holidays, as a delight"],
+  },
+  {
+    name: "Jibble",
+    img: "competitor-jibble",
+    points: ["Engaging, intuitive dashboard", "Reminders", "Switch-to-manager view", "Employee availability (who's in/out)"],
+  },
+];
+
+const recommendations = [
+  "Merge leave and attendance into one experience.",
+  "Build a dashboard for easy clock-ins and attendance detail.",
+  "Add system nudges that prompt action.",
+  "Let people set their own reminders.",
+  "Simplify leave requests, with calendar context built in.",
+  "Show attendance trends with interactive analytics.",
+  "Optimise nearly every feature for mobile first.",
+];
+
+const stickies = [
+  "Upcoming Holidays", "Timesheets", "Total Balance", "Attendance Status", "Clock-In Clock Out", "Attendance Overview", "Early Departures",
+  "Who's Out", "Timesheet Approvals", "Attendance %, Weekly, Monthly", "Time Off Request", "Upcoming Time Off", "Leave Summary", "Shift Details",
+  "Policies", "Late Arrivals", "Absenteeism Rate", "Request Off Specific Days", "Half Day Leave", "Short Leave", "Hourly Leave",
+  "Unpaid Leave", "Leave Balances", "Comp Off", "Overtime Hours",
+];
+const stickyGroups = [
+  { name: "Overview", items: ["Attendance Overview", "Leave Summary", "Upcoming Holidays", "Upcoming Time Off"] },
+  { name: "Insights", items: ["Overtime Hours", "Early Departures", "Attendance %, Weekly, Monthly", "Late Arrivals", "Absenteeism Rate"] },
+  { name: "Secondary info", items: ["Who's Out", "Leave History", "Holidays List", "Policies"] },
+  { name: "Tasks / Actions", items: ["Attendance Status", "Clock-In Clock Out", "Timesheets", "Time Off Request", "Apply Leave (4-5 Types)", "Shift Details"] },
+];
+---
+
+<Base title="Time Management (draft rebuild) | Kishore Sudhamalla" description="Draft rebuild of the Time Management case study, for review only — not linked from the site." noindex={true}>
+  <CaseHero
+    eyebrow="Darwinbox"
+    title="Redesigning an eight-year-old Time Management product"
+    lede="One dashboard framework for employees, managers and HR, shipped in 120+ countries."
+    meta={[
+      { k: "Project", v: "Time Management UX revamp" },
+      { k: "Role", v: "Lead UX and strategy" },
+      { k: "Team", v: "2 POs · 2 UX designers · 2 FE devs · 5 QA" },
+      { k: "Scope", v: "Attendance & Leave, web and mobile" },
+      { k: "Timeline", v: "2.5 months (AMJ 2024)" },
+    ]}
+    img={`${FR}/hero-dashboards.webp`}
+    alt="Time Management overview dashboard, desktop and mobile"
+  />
+
+  <article class="container-pg r-case">
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="context">Context</SectionLabel>
+      <h2>An eight-year-old module had become a maze.</h2>
+      <p>Darwinbox's Attendance and Leave module had been part of the platform for nearly eight years, growing from something simple into a dense, feature-rich tool.</p>
+      <p>Finding the right feature became a challenge, and navigating the module turned confusing, just as the product prepared to expand into new countries.</p>
+      <div class="r-craft-compare">
+        <figure>
+          <div class="rx-frame"><img src={`${IMG}/before/old-attendance.webp`} alt="Attendance module before the redesign" loading="lazy" /></div>
+          <figcaption>Attendance as a list of transactions, with no summary for the person reading it.</figcaption>
+        </figure>
+        <figure>
+          <div class="rx-frame"><img src={`${IMG}/before/old-roster.webp`} alt="Roster view before the redesign" loading="lazy" /></div>
+          <figcaption>The roster view had the same density problem, with no exceptions pulled out of the raw data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="context">Who it's for</SectionLabel>
+      <h2>Two people, two different jobs.</h2>
+      <div class="wf-personas">
+        <div class="wf-persona">
+          <p class="wf-persona-k">Employee</p>
+          <p class="wf-persona-job">Make attendance simple: log in, no matter where I'm working.</p>
+        </div>
+        <div class="wf-persona">
+          <p class="wf-persona-k">Manager</p>
+          <p class="wf-persona-job">See who needs me today, without rebuilding a report by hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">How we listened</SectionLabel>
+      <h2>Primary interviews, plus a scan of the market.</h2>
+      <div class="rx-cols rx-cols--2">
+        <div class="rx-col rx-col--line">
+          <p class="rx-col-k">Primary research</p>
+          <p class="rx-col-v">Client and expert interviews.</p>
+        </div>
+        <div class="rx-col rx-col--line">
+          <p class="rx-col-k">Secondary research</p>
+          <p class="rx-col-v">Five competitor products: Kronos, Workday, BambooHR, ZingHR and Jibble.</p>
+        </div>
+      </div>
+      <p class="r-sys-note">Primary research covered 3 enterprise clients (manufacturing and corporate) and 5 internal experts across product, presales, implementation and solutioning.</p>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">What we heard</SectionLabel>
+      <h2>Dashboards, named unprompted, again and again.</h2>
+      <blockquote class="rx-quote">
+        "If I had a magic wand to change one thing about the Time module, I'd add dashboards for employees and managers."
+      </blockquote>
+      <div class="wf-quote-grid">
+        <div class="wf-quote-card">"No central place to track employee data"</div>
+        <div class="wf-quote-card">"Employee & Manager dashboard is where we need to focus on!"</div>
+        <div class="wf-quote-card">"There is a need of dashboards for managers & permission holders"</div>
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">Key findings</SectionLabel>
+      <h2>Pain points, what people couldn't find, and what they asked for.</h2>
+      <div class="rx-cols rx-cols--3">
+        <div class="rx-col">
+          <p class="rx-col-k">Pain points</p>
+          <ul class="r-point-list r-point-list--tight">
+            {findings.pain.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="rx-col">
+          <p class="rx-col-k">Discovery issues</p>
+          <ul class="r-point-list r-point-list--tight">
+            {findings.discovery.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="rx-col">
+          <p class="rx-col-k">Suggestions</p>
+          <ul class="r-point-list r-point-list--tight">
+            {findings.suggestions.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="systems">Jobs to be done</SectionLabel>
+      <h2>What an employee is really trying to get done.</h2>
+      <ul class="wf-jtbd">
+        {primaryJobs.map((j) => <li>{j}</li>)}
+      </ul>
+      <details class="wf-disclosure">
+        <summary>Show 7 more</summary>
+        <ul class="wf-jtbd wf-jtbd--secondary">
+          {secondaryJobs.map((j) => <li>{j}</li>)}
+        </ul>
+      </details>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">What competitors do well</SectionLabel>
+      <h2>What the market already did better.</h2>
+      <div class="wf-competitors">
+        {competitors.map((c) => (
+          <div class="wf-competitor-row">
+            <figure class="wf-competitor-fig">
+              <div class="rx-frame"><img src={`${FR}/${c.img}.webp`} alt={`${c.name} product screenshot`} loading="lazy" /></div>
+            </figure>
+            <div class="wf-competitor-body">
+              <p class="rx-col-k">{c.name}</p>
+              <ul class="r-point-list r-point-list--tight">
+                {c.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">Research to recommendations</SectionLabel>
+      <h2>Seven recommendations, carried into the brief.</h2>
+      <ol class="wf-reco">
+        {recommendations.map((r) => <li>{r}</li>)}
+      </ol>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">Card sorting</SectionLabel>
+      <h2>Every data point the module could show, sorted by what it's for.</h2>
+      <div class="wf-stickies">
+        {stickies.map((s) => <div class="wf-sticky">{s}</div>)}
+      </div>
+      <p class="rx-sub">Regrouped</p>
+      <div class="wf-sticky-groups">
+        {stickyGroups.map((g) => (
+          <div class="wf-sticky-group">
+            <p class="rx-col-k">{g.name}</p>
+            <div class="wf-stickies wf-stickies--group">
+              {g.items.map((s) => <div class="wf-sticky">{s}</div>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">From wireframe to layout</SectionLabel>
+      <h2>Two columns, so the day's actions come first.</h2>
+      <div class="r-craft-compare">
+        <figure>
+          <div class="rx-frame"><img src={`${FR}/wireframe-2col-3col.webp`} alt="2-column and 3-column dashboard layout wireframes, compared" loading="lazy" /></div>
+          <figcaption>Two structures considered: 2 columns against 3.</figcaption>
+        </figure>
+        <figure>
+          <div class="rx-frame"><img src={`${FR}/wireframe-finalized.webp`} alt="Finalized 2-column layout with sticky notes placed on it, showing where each data group landed" loading="lazy" /></div>
+          <figcaption>The finalized 2-column layout, with the sorted groups placed on it.</figcaption>
+        </figure>
+      </div>
+      <p class="r-sys-note">This was also the platform's first ground-up layout revamp.</p>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="craft">What a manager sees now</SectionLabel>
+      <h2>Exceptions and team context, without building a report by hand.</h2>
+
+      <figure class="r-impact" data-impact>
+        <div class="r-impact-img" data-parallax>
+          <img src={`${IMG}/tm-manager-overview-full.webp`} alt="Manager Time Management overview: pending requests, today's logged-in status, team attendance chart, upcoming time off, team insights, my team vs org, and reportee analysis" loading="lazy" />
+          <button type="button" class="r-impact-dot" data-idx="1" style="--x: 45%; --y: 13%;" aria-label="Highlight: approvals, with context"><span>1</span></button>
+          <button type="button" class="r-impact-dot" data-idx="2" style="--x: 92%; --y: 12%;" aria-label="Highlight: who still needs a nudge"><span>2</span></button>
+          <button type="button" class="r-impact-dot" data-idx="3" style="--x: 45%; --y: 32%;" aria-label="Highlight: exceptions visible at a glance"><span>3</span></button>
+          <button type="button" class="r-impact-dot" data-idx="4" style="--x: 86%; --y: 40%;" aria-label="Highlight: patterns the manager didn't have to look for"><span>4</span></button>
+          <button type="button" class="r-impact-dot" data-idx="5" style="--x: 44%; --y: 78%;" aria-label="Highlight: a full reportee record, on demand"><span>5</span></button>
+        </div>
+        <ol class="r-impact-legend">
+          <li data-idx="1"><b>Approvals, with context.</b> Each leave request shows when it was applied for, so a manager isn't approving blind.</li>
+          <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not something cross-checked against a roster by hand.</li>
+          <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same attendance view as everyone present.</li>
+          <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> The system flags things like employees overdue for time off or repeatedly clocking in late, now surfaced automatically.</li>
+          <li data-idx="5"><b>A full reportee record, on demand.</b> Picking one person shows their attendance for the last month, average working hours, and what the system noticed, including someone consistently overworking.</li>
+        </ol>
+      </figure>
+
+      <div class="r-film-frame">
+        <FilmPlayer src={`${IMG}/tm-hero-film.mp4`} poster={`${IMG}/tm-hero-film-poster.jpg`} label="A short animated film of the Time Management redesign: the module before, one front door, and the employee, manager and HRBP dashboards it opened into" />
+      </div>
+      <p class="r-film-note">About 55 seconds, with sound. The dashboards are rebuilt from the shipped screens; names are demo data.</p>
+    </section>
+
+    <section class="r-case-section r-wide" data-reveal>
+      <SectionLabel icon="validated">Validated with clients</SectionLabel>
+      <h2>Taken to enterprise clients before rollout.</h2>
+      <p>7 client teams across Singapore, the Philippines and Dubai, UAE saw the shipped direction and gave their reaction in the room, before global rollout.</p>
+
+      <div class="r-photos-strip r-photos-strip--quad">
+        {[
+          { f: "session-classroom", alt: "Presenting the redesigned time dashboard to a client team in a classroom-style session" },
+          { f: "session-studio-tiered", alt: "Presenting the redesigned time dashboard to a client team in a tiered studio space", posX: "68%" },
+          { f: "session-manila-boardroom", alt: "Walking a client team through the dashboard in a Manila boardroom" },
+          { f: "session-boardroom-dashboard", alt: "Walking a client team through the manager dashboard in a boardroom" },
+        ].map((p) => (
+          <figure class="r-photo">
+            <img src={`${IMG}/roadshow/${p.f}.webp`} alt={p.alt} loading="lazy" decoding="async" style={p.posX ? `object-position: ${p.posX} center;` : undefined} />
+          </figure>
+        ))}
+      </div>
+
+      <div class="rx-cols rx-cols--2">
+        <div class="rx-col rx-col--line">
+          <p class="rx-col-k">What went well</p>
+          <ul class="r-point-list r-point-list--tight">
+            <li>All functionality aligned with user intent</li>
+            <li>Consolidated view of leave and attendance</li>
+            <li>Manager overview of all their reports</li>
+            <li>Evident clock-in widget to address missed ones</li>
+            <li>Leave lineup identified as a standout feature</li>
+          </ul>
+          <blockquote class="rx-quote rx-quote--sm">"Now everything's in one place, and we look forward to enabling this." <cite>Manufacturing client, Philippines</cite></blockquote>
+        </div>
+        <div class="rx-col rx-col--line">
+          <p class="rx-col-k">Areas of improvement</p>
+          <ul class="r-point-list r-point-list--tight">
+            <li>Dashboard utility with just leave data when attendance is not enabled</li>
+            <li>Offline capability in mobile for desk-less employees with limited connectivity</li>
+          </ul>
+          <blockquote class="rx-quote rx-quote--sm">"Time dashboard with only leave data, what would it look like?" <cite>Education client, Singapore</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="impact">What moved, and what I can't claim</SectionLabel>
+      <h2>Two numbers I can point to, and one I can only estimate.</h2>
+
+      <div class="rx-cols rx-cols--2">
+        <div class="rx-col rx-col--fixed">
+          <p class="rx-col-k">Gartner · Workforce Management</p>
+          <p class="r-stat-line">3.2 (2024) &rarr; 3.5 (2025), out of 5, alongside other platform investment.</p>
+          <p class="r-stat-note">Not solely because of this redesign. <a href="https://darwinbox.com/blog/darwinbox-secures-challenger-position-in-gartner-magic-quadrant-for-second-year" target="_blank" rel="noopener">Source: Darwinbox, on its second-year Challenger position in the Gartner Magic Quadrant</a>.</p>
+        </div>
+        <div class="rx-col rx-col--line">
+          <p class="rx-col-k">Release walkthrough videos</p>
+          <p class="r-stat-line">Employee dashboard: 1,16,374 plays. Manager dashboard: 28,547 plays.</p>
+          <p class="r-stat-note">Plays of the release walkthrough videos, not active users.</p>
+        </div>
+      </div>
+      <p>On the new experience, a manager's review time is estimated at 5 to 10 minutes instead of roughly 45, by estimate, not a measured result.</p>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <SectionLabel icon="judgment">Judgment</SectionLabel>
+      <h2>What I would change if I ran it back.</h2>
+      <ul class="r-point-list">
+        <li><b>Commit to the data model earlier.</b> We lost weeks chasing the flexibility a three-column layout promised on paper. The data mapping had already given us the answer; we spent too long ignoring it.</li>
+        <li><b>Show clients wireframes, not polished screens.</b> The roadshow gave us our most useful feedback, but it came too late. Because the screens were nearly final, strong client feedback went into the backlog instead of shaping the structure. Showing rougher concepts sooner would have let clients steer the build, not just react to the finished result.</li>
+      </ul>
+      <p class="r-ai-link">I use the same approach in my AI work: work out what each person needs to decide before designing the screen. See the <a href="/ai-lab">AI Lab</a>.</p>
+    </section>
+  </article>
+</Base>
+
+<script>
+  function initImpactLinks() {
+    const figure = document.querySelector<HTMLElement>("[data-impact]");
+    if (!figure || figure.dataset.wired) return;
+    figure.dataset.wired = "1";
+    const dots = Array.from(figure.querySelectorAll<HTMLElement>(".r-impact-dot"));
+    const items = Array.from(figure.querySelectorAll<HTMLElement>(".r-impact-legend li"));
+    const pairsFor = (idx: string | null) => ({
+      dot: dots.find((d) => d.dataset.idx === idx),
+      item: items.find((i) => i.dataset.idx === idx),
+    });
+    const setActive = (idx: string | null) => {
+      dots.forEach((d) => d.classList.toggle("is-active", d.dataset.idx === idx));
+      items.forEach((i) => i.classList.toggle("is-active", i.dataset.idx === idx));
+    };
+    dots.forEach((d) => {
+      d.addEventListener("pointerenter", () => setActive(d.dataset.idx ?? null));
+      d.addEventListener("focus", () => setActive(d.dataset.idx ?? null));
+      d.addEventListener("click", () => {
+        const { item } = pairsFor(d.dataset.idx ?? null);
+        item?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+    items.forEach((i) => {
+      i.addEventListener("pointerenter", () => setActive(i.dataset.idx ?? null));
+      i.addEventListener("focus", () => setActive(i.dataset.idx ?? null));
+    });
+    figure.addEventListener("pointerleave", () => setActive(null));
+  }
+  initImpactLinks();
+  document.addEventListener("astro:page-load", initImpactLinks);
+
+  function initParallax() {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax], .rx-frame, .r-photo"));
+    if (!els.length) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      if (reduce.matches) { els.forEach((el) => (el.style.transform = "")); return; }
+      const vh = window.innerHeight;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const center = r.top + r.height / 2;
+        const progress = Math.max(-1, Math.min(1, (center - vh / 2) / vh));
+        const strength = Math.max(6, Math.min(20, r.width / 24));
+        el.style.transform = `translateY(${progress * -strength}px)`;
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    apply();
+  }
+  initParallax();
+  document.addEventListener("astro:page-load", initParallax);
+</script>
+
+<style>
+  .r-case { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
+  .r-case-section > :is(p, h2, h3, blockquote, ul, ol, .rx-sub) { max-width: var(--measure); }
+  .r-case-section { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+  .r-case-section h2 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 2.8vw, 2rem); letter-spacing: -0.015em;
+    color: var(--color-ink); margin: 0 0 1.25rem;
+  }
+  .r-case-section p { font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); margin: 0 0 1.25rem; }
+  .r-sys-note { font-size: 0.875rem !important; color: var(--color-ink-3) !important; }
+
+  .rx-cols { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 1.5rem 0; max-width: var(--measure-head); }
+  .rx-cols--2 { max-width: none; }
+  @media (min-width: 700px) {
+    .rx-cols--2, .rx-cols--3 { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+  }
+  @media (min-width: 900px) {
+    .rx-cols--3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .rx-col { padding-top: 1rem; border-top: 2px solid var(--color-border); }
+  .rx-col--line { border-top-width: 1px; }
+  .rx-col--fixed { border-top-color: var(--color-accent); }
+  .rx-col-k { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 0 0 0.5rem; }
+  .rx-col-v { font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); margin: 0; }
+  .rx-sub { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); margin: 2.5rem 0 1rem !important; }
+
+  .rx-frame {
+    border-radius: 1rem; overflow: hidden; padding: 0.5rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    border: 1px solid var(--color-border);
+  }
+  .rx-frame img, .rx-frame video { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: 0.6rem; }
+
+  .r-craft-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 640px) { .r-craft-compare { grid-template-columns: 1fr; } }
+  .r-craft-compare figure { margin: 0; }
+  .r-craft-compare .rx-frame { height: auto; }
+  .r-craft-compare img { width: 100%; display: block; }
+  .r-craft-compare figcaption { margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-ink-3); }
+
+  .rx-quote {
+    margin: 1.5rem 0; padding: 1.5rem 1.75rem; border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    font-size: 1.0625rem; line-height: 1.6; font-style: italic; color: var(--color-ink);
+    max-width: none;
+  }
+  .rx-quote cite { display: block; margin-top: 0.75rem; font-size: 0.8125rem; font-style: normal; color: var(--color-ink-3); }
+  .rx-quote--sm { font-size: 0.9375rem; padding: 1.1rem 1.4rem; margin: 0.75rem 0; }
+
+  .r-point-list { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+  .r-point-list li { position: relative; font-size: 1rem; line-height: 1.7; color: var(--color-ink-2); padding-left: 1.5rem; }
+  .r-point-list li::before { content: "–"; position: absolute; left: 0; top: 0; color: var(--color-ink-3); }
+  .r-point-list li b { color: var(--color-ink); font-weight: 600; }
+  .r-point-list--tight { gap: 0.6rem; margin-bottom: 0; }
+  .r-point-list--tight li { font-size: 0.9375rem; line-height: 1.5; }
+
+  .r-photo { margin: 0; overflow: hidden; border-radius: 0.875rem; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg)); }
+  .r-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .r-photos-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .r-photos-strip .r-photo { aspect-ratio: 3 / 2; }
+
+  .r-impact { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 1.5rem 0 2rem; max-width: none; }
+  @media (min-width: 900px) {
+    .r-impact { grid-template-columns: repeat(4, 1fr); align-items: stretch; }
+    .r-impact-img { grid-column: span 2; }
+    .r-impact-legend { grid-column: span 2; }
+  }
+  .r-impact-img { position: relative; line-height: 0; padding: 0.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg)); border: 1px solid var(--color-border); }
+  .r-impact-img img { width: 100%; display: block; border-radius: 0.6rem; }
+  .r-impact-dot {
+    position: absolute; left: var(--x); top: var(--y);
+    width: 1.625rem; height: 1.625rem; margin: -0.8125rem 0 0 -0.8125rem;
+    border-radius: 50%; background: #121210; border: 1.5px solid rgba(255,255,255,0.65);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; cursor: pointer; appearance: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  }
+  .r-impact-dot span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: #fdfdfb; pointer-events: none; }
+  .r-impact-dot:hover, .r-impact-dot:focus-visible, .r-impact-dot.is-active { transform: scale(1.18); background: var(--color-accent); box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent) 50%, transparent); }
+  .r-impact-legend { margin: 0; padding: 0; list-style: none; counter-reset: impact; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+  .r-impact-legend li { counter-increment: impact; position: relative; padding: 0.4rem 0 0.4rem 2rem; font-size: 0.875rem; line-height: 1.55; color: var(--color-ink-2); border-radius: 0.6rem; cursor: pointer; transition: background-color 220ms ease; }
+  .r-impact-legend li::before {
+    content: counter(impact); position: absolute; left: 0; top: 0.45rem;
+    width: 1.375rem; height: 1.375rem; border-radius: 50%;
+    background: transparent; border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    color: var(--color-ink-3); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+  }
+  .r-impact-legend li:hover, .r-impact-legend li.is-active { background: color-mix(in srgb, var(--color-ink) 5%, transparent); }
+  .r-impact-legend li:hover::before, .r-impact-legend li.is-active::before { background: var(--color-accent); border-color: var(--color-accent); color: #fdfdfb; }
+  .r-impact-legend b { color: var(--color-ink); font-weight: 600; }
+
+  .r-film-frame { border: 1px solid var(--color-border); border-radius: 1.25rem; overflow: hidden; background: #000; max-width: 72rem; margin-top: 1.75rem; }
+  .r-film-frame video { display: block; width: 100%; height: auto; }
+  .r-film-note { font-size: 0.8125rem; color: var(--color-ink-3); margin: 0.75rem 0 0; }
+
+  .r-stat-line { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; color: var(--color-ink) !important; line-height: 1.4 !important; margin: 0.4rem 0 0.6rem !important; }
+  .r-stat-note { font-size: 0.8125rem !important; line-height: 1.5 !important; color: var(--color-ink-3) !important; margin: 0 !important; }
+  .r-stat-note a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-ink) 25%, transparent); }
+
+  .r-ai-link { font-size: 0.9375rem !important; color: var(--color-ink-3) !important; margin-top: 1.5rem !important; }
+  .r-ai-link a { color: var(--color-ink-2); }
+
+  /* ── New artifact components for the draft rebuild ── */
+  .wf-personas { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: var(--measure-head); }
+  @media (min-width: 600px) { .wf-personas { grid-template-columns: repeat(2, 1fr); } }
+  .wf-persona { padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; }
+  .wf-persona-k { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; color: var(--color-ink); margin: 0 0 0.4rem; }
+  .wf-persona-job { font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-2); margin: 0; }
+
+  .wf-quote-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 1rem; max-width: var(--measure-head); }
+  @media (min-width: 700px) { .wf-quote-grid { grid-template-columns: repeat(3, 1fr); } }
+  .wf-quote-card {
+    padding: 1.1rem 1.25rem; border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-bg));
+    font-size: 0.9375rem; line-height: 1.5; font-style: italic; color: var(--color-ink-2);
+  }
+
+  .wf-jtbd { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; max-width: var(--measure); }
+  .wf-jtbd li { position: relative; font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); padding-left: 1.4rem; }
+  .wf-jtbd li::before { content: "–"; position: absolute; left: 0; top: 0; color: var(--color-ink-3); }
+  .wf-disclosure { margin-top: 1rem; max-width: var(--measure); }
+  .wf-disclosure summary {
+    cursor: pointer; font-size: 0.8125rem; font-weight: 500;
+    color: var(--color-ink-3); list-style: none;
+  }
+  .wf-disclosure summary::-webkit-details-marker { display: none; }
+  .wf-disclosure summary::before { content: "+ "; }
+  .wf-disclosure[open] summary::before { content: "– "; }
+  .wf-disclosure .wf-jtbd--secondary { margin-top: 0.9rem; }
+
+  .wf-competitors { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 1rem; }
+  .wf-competitor-row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 700px) { .wf-competitor-row { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; } }
+  .wf-competitor-fig { margin: 0; }
+  .wf-competitor-fig .rx-frame { height: auto; }
+  .wf-competitor-fig img { width: 100%; display: block; }
+  .wf-competitor-body .rx-col-k { margin-bottom: 0.6rem; }
+
+  .wf-reco { margin: 0; padding-left: 1.3rem; max-width: var(--measure); display: flex; flex-direction: column; gap: 0.7rem; }
+  .wf-reco li { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); padding-left: 0.3rem; }
+
+  /* Sticky notes: HTML text, not screenshots — one muted yellow, no gradients. */
+  .wf-stickies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1rem; }
+  @media (min-width: 560px) { .wf-stickies { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 820px) { .wf-stickies { grid-template-columns: repeat(5, 1fr); } }
+  .wf-stickies--group { margin-top: 0.75rem; }
+  .wf-sticky {
+    background: #f6e58d; color: #3a3420;
+    border-radius: 0.25rem; padding: 0.9rem 0.8rem;
+    font-size: 0.8125rem; font-weight: 500; line-height: 1.35; text-align: center;
+    display: flex; align-items: center; justify-content: center; min-height: 4.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .wf-sticky-groups { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.5rem; }
+</style>
