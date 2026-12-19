@@ -133,13 +133,9 @@ const stickyGroups = [
   />
 
   <article class="container-pg r-case">
-    <section class="r-case-section" data-reveal>
-      <div class="r-film-frame">
-        <FilmPlayer src={`${IMG}/tm-hero-film.mp4`} poster={`${IMG}/tm-hero-film-poster.jpg`} label="A short animated film of the Time Management redesign: the module before, one front door, and the employee, manager and HRBP dashboards it opened into" />
-      </div>
-      <p class="r-film-note">About 55 seconds, with sound. The dashboards are rebuilt from the shipped screens; names are demo data.</p>
-    </section>
+    <p class="r-jump-link"><a href="#final-design">Jump to the final design →</a></p>
 
+    <p class="r-chapter" data-reveal>01 · The problem</p>
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="context">Context</SectionLabel>
       <h2>An eight-year-old module had become a maze.</h2>
@@ -172,6 +168,7 @@ const stickyGroups = [
       </div>
     </section>
 
+    <p class="r-chapter" data-reveal>02 · Research</p>
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="systems">How we listened</SectionLabel>
       <h2>Primary interviews, plus a scan of the market.</h2>
@@ -199,40 +196,6 @@ const stickyGroups = [
         <div class="wf-quote-card">"Employee & Manager dashboard is where we need to focus on!"</div>
         <div class="wf-quote-card">"There is a need of dashboards for managers & permission holders"</div>
       </div>
-    </section>
-
-    <section class="r-case-section" data-reveal>
-      <SectionLabel icon="craft">What a manager sees now</SectionLabel>
-      <h2>Exceptions and team context, without building a report by hand.</h2>
-
-      <figure class="r-impact" data-impact>
-        <div class="r-impact-img" data-parallax>
-          <img src={`${IMG}/tm-manager-overview-full.webp`} alt="Manager Time Management overview: pending requests, today's logged-in status, team attendance chart, upcoming time off, team insights, my team vs org, and reportee analysis" loading="lazy" />
-          <button
-            type="button"
-            class="r-impact-enlarge"
-            data-lightbox-src={`${IMG}/tm-manager-overview-full.webp`}
-            data-lightbox-alt="Manager Time Management overview, enlarged"
-            aria-label="Enlarge screenshot"
-          >
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-              <path d="M5.5 1H1v4.5M9.5 1H14v4.5M5.5 14H1V9.5M9.5 14H14V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button type="button" class="r-impact-dot" data-idx="1" style="--x: 68%; --y: 9%;" aria-label="Highlight: approvals, with context"><span>1</span></button>
-          <button type="button" class="r-impact-dot" data-idx="2" style="--x: 97%; --y: 9%;" aria-label="Highlight: who still needs a nudge"><span>2</span></button>
-          <button type="button" class="r-impact-dot" data-idx="3" style="--x: 68%; --y: 27%;" aria-label="Highlight: exceptions visible at a glance"><span>3</span></button>
-          <button type="button" class="r-impact-dot" data-idx="4" style="--x: 97%; --y: 39%;" aria-label="Highlight: patterns the manager didn't have to look for"><span>4</span></button>
-          <button type="button" class="r-impact-dot" data-idx="5" style="--x: 68%; --y: 69%;" aria-label="Highlight: a full reportee record, on demand"><span>5</span></button>
-        </div>
-        <ol class="r-impact-legend">
-          <li data-idx="1"><b>Approvals, with context.</b> Each leave request shows when it was applied for, so a manager isn't approving blind.</li>
-          <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not something cross-checked against a roster by hand.</li>
-          <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same attendance view as everyone present.</li>
-          <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> The system flags things like employees overdue for time off or repeatedly clocking in late, now surfaced automatically.</li>
-          <li data-idx="5"><b>A full reportee record, on demand.</b> Picking one person shows their attendance for the last month, average working hours, and what the system noticed, including someone consistently overworking.</li>
-        </ol>
-      </figure>
     </section>
 
     <section class="r-case-section" data-reveal>
@@ -292,11 +255,7 @@ const stickyGroups = [
       </div>
     </section>
 
-    <div class="wf-lightbox" data-lightbox hidden>
-      <button type="button" class="wf-lightbox-close" data-lightbox-close aria-label="Close">×</button>
-      <img data-lightbox-img alt="" />
-    </div>
-
+    <p class="r-chapter" data-reveal>03 · From research to structure</p>
     <section class="r-case-section" data-reveal>
       <SectionLabel icon="craft">Research to recommendations</SectionLabel>
       <h2>Seven recommendations, carried into the brief.</h2>
@@ -338,6 +297,49 @@ const stickyGroups = [
       <p class="r-sys-note r-wireframe-note">This was also the platform's first ground-up layout revamp.</p>
     </section>
 
+    <p class="r-chapter" data-reveal>04 · The design</p>
+    <section class="r-case-section" id="final-design" data-reveal>
+      <SectionLabel icon="craft">What a manager sees now</SectionLabel>
+      <h2>Exceptions and team context, without building a report by hand.</h2>
+
+      <figure class="r-impact" data-impact>
+        <div class="r-impact-img" data-parallax>
+          <img src={`${IMG}/tm-manager-overview-full.webp`} alt="Manager Time Management overview: pending requests, today's logged-in status, team attendance chart, upcoming time off, team insights, my team vs org, and reportee analysis" loading="lazy" />
+          <button
+            type="button"
+            class="r-impact-enlarge"
+            data-lightbox-src={`${IMG}/tm-manager-overview-full.webp`}
+            data-lightbox-alt="Manager Time Management overview, enlarged"
+            aria-label="Enlarge screenshot"
+          >
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M5.5 1H1v4.5M9.5 1H14v4.5M5.5 14H1V9.5M9.5 14H14V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="r-impact-dot" data-idx="1" style="--x: 68%; --y: 9%;" aria-label="Highlight: approvals, with context"><span>1</span></button>
+          <button type="button" class="r-impact-dot" data-idx="2" style="--x: 97%; --y: 9%;" aria-label="Highlight: who still needs a nudge"><span>2</span></button>
+          <button type="button" class="r-impact-dot" data-idx="3" style="--x: 68%; --y: 27%;" aria-label="Highlight: exceptions visible at a glance"><span>3</span></button>
+          <button type="button" class="r-impact-dot" data-idx="4" style="--x: 97%; --y: 39%;" aria-label="Highlight: patterns the manager didn't have to look for"><span>4</span></button>
+          <button type="button" class="r-impact-dot" data-idx="5" style="--x: 68%; --y: 69%;" aria-label="Highlight: a full reportee record, on demand"><span>5</span></button>
+        </div>
+        <ol class="r-impact-legend">
+          <li data-idx="1"><b>Approvals, with context.</b> Each leave request shows when it was applied for, so a manager isn't approving blind.</li>
+          <li data-idx="2"><b>Who still needs a nudge.</b> "Not logged in" is a filtered list, not something cross-checked against a roster by hand.</li>
+          <li data-idx="3"><b>Exceptions visible at a glance.</b> Absences and anomalies sit inside the same attendance view as everyone present.</li>
+          <li data-idx="4"><b>Patterns the manager didn't have to look for.</b> The system flags things like employees overdue for time off or repeatedly clocking in late, now surfaced automatically.</li>
+          <li data-idx="5"><b>A full reportee record, on demand.</b> Picking one person shows their attendance for the last month, average working hours, and what the system noticed, including someone consistently overworking.</li>
+        </ol>
+      </figure>
+    </section>
+
+    <section class="r-case-section" data-reveal>
+      <div class="r-film-frame">
+        <FilmPlayer src={`${IMG}/tm-hero-film.mp4`} poster={`${IMG}/tm-hero-film-poster.jpg`} label="A short animated film of the Time Management redesign: the module before, one front door, and the employee, manager and HRBP dashboards it opened into" />
+      </div>
+      <p class="r-film-note">About 55 seconds, with sound. The dashboards are rebuilt from the shipped screens; names are demo data.</p>
+    </section>
+
+    <p class="r-chapter" data-reveal>05 · Validation and impact</p>
     <section class="r-case-section r-wide" data-reveal>
       <SectionLabel icon="validated">Validated with clients</SectionLabel>
       <h2>Taken to enterprise clients before rollout.</h2>
@@ -407,6 +409,11 @@ const stickyGroups = [
       </ul>
       <p class="r-ai-link">I use the same approach in my AI work: work out what each person needs to decide before designing the screen. See the <a href="/ai-lab">AI Lab</a>.</p>
     </section>
+
+    <div class="wf-lightbox" data-lightbox hidden>
+      <button type="button" class="wf-lightbox-close" data-lightbox-close aria-label="Close">×</button>
+      <img data-lightbox-img alt="" />
+    </div>
   </article>
 </Base>
 
@@ -491,6 +498,17 @@ const stickyGroups = [
 
 <style>
   .r-case { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
+
+  .r-jump-link { font-size: 0.875rem; margin: 0 0 clamp(2.5rem, 5vw, 3.75rem) !important; }
+  .r-jump-link a { color: var(--color-ink-2); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-ink) 25%, transparent); }
+  .r-jump-link a:hover { color: var(--color-ink); }
+
+  .r-chapter {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3);
+    margin: 0 0 1.5rem !important; padding-top: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--color-border);
+  }
   .r-case-section > :is(p, h2, h3, blockquote, ul, ol, .rx-sub) { max-width: var(--measure); }
   .r-case-section { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
   .r-case-section h2 {
