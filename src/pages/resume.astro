@@ -336,6 +336,11 @@ const si = (icon: keyof typeof SECTION_ICON) =>
     body { background: #fff !important; }
 
     nav, footer, .dl-bar { display: none !important; }
+    /* The global noise-grain overlay (body::before, global.css) is a fixed
+       full-viewport SVG filter. Headless Chrome rasterizes it per printed
+       page, each page then carrying a ~2.3MB bitmap for a texture nobody
+       asked to print. */
+    body::before { display: none !important; }
 
     .rs-wrap {
       max-width: none;
