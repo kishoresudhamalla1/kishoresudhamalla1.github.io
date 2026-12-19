@@ -37,6 +37,7 @@ jobs:
           #   ASTRO_BASE = /your-repo-name
           ASTRO_SITE: ${{ vars.ASTRO_SITE }}
           ASTRO_BASE: ${{ vars.ASTRO_BASE }}
+          GATE_PASSWORD: ${{ secrets.GATE_PASSWORD }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
